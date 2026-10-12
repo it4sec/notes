@@ -1,0 +1,759 @@
+ABOUT
+================================================================================
+Title: Keeping your Milk Cool and your Tech Safe - Brad Voris
+Author/Channel: CYBRSECMedia
+Channel URL: https://www.youtube.com/channel/UCNwDnDnJVtV-_C1RVxurq8w
+Video URL: https://www.youtube.com/watch?v=m-csAUo_qR0
+Video ID: m-csAUo_qR0
+Published: 2026-06-20
+Duration: 23:27
+Views: 20
+Likes: Unknown
+Comments: Unknown
+
+Description:
+No description provided.
+
+
+MACHINE PROCESSED DATA
+================================================================================
+OpenAI model: gpt-5.6-luna
+
+# Keeping your Milk Cool and your Tech Safe — Summary
+
+## Bibliographic information
+
+- **Title:** *Keeping your Milk Cool and your Tech Safe - Brad Voris*
+- **Author/channel:** CYBRSECMedia
+- **Speaker identified in the transcript:** Brad Vorhees  
+  - The About section lists “Brad Voris,” while the transcript renders the name as “Brad Vorhees.”
+- **Channel:** CYBRSECMedia
+- **Channel URL:** https://www.youtube.com/channel/UCNwDnDnJVtV-_C1RVxurq8w
+- **Video URL:** https://www.youtube.com/watch?v=m-csAUo_qR0
+- **Published:** 2026-06-20
+- **Duration:** 23:27
+- **Description:** Not provided
+- **Author affiliation:** Not provided. The speaker refers to a previous employer that was the world’s largest supermarket but does not name the organization.
+- **Personal email, phone number, or other direct contact:** Not provided.
+
+## Author credentials and background
+
+According to the transcript, Brad Vorhees:
+
+- Has approximately **26 years of experience** in IT and cybersecurity.
+- Holds an **undergraduate degree in cybersecurity from Wilmington University**.
+- Holds numerous certifications, explicitly including:
+  - **CISSP**
+  - **CISM**
+  - **CCSP**
+  - **CCSK**
+  - A certification transcribed as **“Taze,”** which is unclear in the supplied transcript.
+- Has co-authored **three books**; the presentation originally stated two and then corrected this to three.
+- Has contributed to **Cloud Security Alliance training**.
+- Describes himself as a security professional rather than an expert.
+- Has experience in security architecture, threat modeling, conditional access, just-in-time access workflows, and industrial-control-system security design.
+
+## Overall summary
+
+The presentation describes a cybersecurity modernization effort for industrial control systems used in dairy-processing facilities. These systems monitored and controlled the temperature of dairy products through different stages of the farm-to-table process.
+
+The central problem was a highly insecure legacy environment. The industrial systems operated on a **flat network** with little or no segmentation, logging, monitoring, proxying, or firewall protection. Some systems fed into machines running **Windows 98 Second Edition**. Authentication was based primarily on basic Active Directory Domain Services, and physical access controls were weak or inconsistently enforced.
+
+The speaker frames the problem not merely as an IT-security concern but as a potential **public-health and operational-safety risk**. Unauthorized or untracked changes to temperature-control systems could cause product spoilage, bacterial growth, overheating, overflow, or other hazardous conditions. Because the systems affected large volumes of consumable products, the consequences of compromise could extend beyond financial loss to serious illness or death.
+
+The proposed and partially implemented approach applied zero-trust principles to the industrial environment. The design emphasized identity-first access, stronger authentication, conditional access, device restrictions, segmentation, monitoring, auditability, and tightly controlled just-in-time access. The work also included upgrading legacy platforms and improving the ability to determine who accessed a system, when access occurred, why it was needed, and what actions were performed.
+
+The speaker distinguishes between the technical design work and the physical implementation. He designed the backend architecture and helped deploy blueprints for just-in-time access and conditional-access controls, while onsite technicians handled activities such as replacing card systems, thermosystems, and front-end equipment. Physical segmentation was identified as an important requirement, but the speaker states that he did not personally complete that part of the work.
+
+## Technical innovation and authors’ ideas
+
+The presentation’s main technical contribution is the adaptation of zero-trust concepts to legacy industrial-control environments where conventional modernization is difficult. Rather than assuming that the systems could simply be replaced, the approach focused on introducing control, visibility, and accountability around existing operational technology.
+
+The key design direction was to move from implicit trust and unrestricted network access toward:
+
+- Identity-based access.
+- Conditional access policies.
+- Multi-factor authentication.
+- Device-based restrictions.
+- Logical segmentation.
+- Firewall-enforced policy.
+- Monitoring and auditing.
+- Just-in-time access through temporary or ephemeral machines.
+- Modernization of legacy operating platforms.
+- Integration between industrial systems and centralized security controls.
+
+The speaker also emphasizes that security architecture must begin with requirements gathering. The initial request from the operational security leadership was simply “VPN,” but the engineering teams identified broader needs: ease of use, limited logical and physical access, segmentation, modern authentication, accountability, and audit capabilities. The presentation therefore treats requirements discovery as a technical and organizational prerequisite for sound architecture.
+
+Another important idea is that **visibility is a safety control**, not only a compliance feature. Logging and monitoring enable investigators and operators to establish who changed a temperature, where and when the change occurred, and why it was made. In a food-production environment, this traceability can support both cybersecurity response and product-safety investigations.
+
+## Key technical ideas
+
+1. **Zero trust for industrial control systems**  
+   Apply zero-trust principles to operational technology by reducing implicit trust and requiring controlled, policy-based access.
+
+2. **Identity-first architecture**  
+   Use modern authentication, MFA, conditional access, and device conditions to determine who can access industrial systems and under what circumstances.
+
+3. **Segmentation of legacy environments**  
+   Replace flat-network designs with logical segmentation and firewall-based policies to limit movement and restrict access to control systems.
+
+4. **Just-in-time access**  
+   Use approval-based, temporary access workflows and ephemeral machines so personnel receive access only when needed and for a limited period.
+
+5. **Auditability and accountability**  
+   Build logging and monitoring into the design so the organization can determine who accessed a system, what they did, and when they did it.
+
+6. **Modernization of legacy platforms**  
+   Move away from highly obsolete platforms, including Windows 98 Second Edition, where feasible.
+
+7. **Operational usability as a security requirement**  
+   Design controls that engineers can use without excessive complexity, especially when managing old or poorly visible systems.
+
+8. **Integration of physical and logical controls**  
+   Treat facility access, card systems, equipment relocation, network segmentation, and identity controls as related elements of the security architecture.
+
+9. **Security tied to product safety**  
+   Protecting industrial temperature controls is presented as directly connected to preventing contamination, spoilage, equipment hazards, and public-health consequences.
+
+10. **Stakeholder-focused security justification**  
+    Explain security investments in terms relevant to each stakeholder. For example, financial leaders may focus on operating costs, downtime, modification costs, and the financial consequences of failure.
+
+11. **People and process are harder than technology**  
+    The speaker argues that technology is often the easiest part of security implementation. People, processes, and data quality require sustained attention, documentation, consistency, and organizational cooperation.
+
+## Limitations and unresolved areas
+
+- Physical segmentation was not completed by the speaker and remained a requirement for future work.
+- The presentation does not provide detailed architecture diagrams, product names, configuration specifications, performance measurements, or quantitative risk-reduction results.
+- The organization involved is not identified.
+- The transcript does not state whether all proposed controls were fully deployed across every facility.
+- Direct author contact information and additional professional affiliations were not provided.
+
+
+TRANSCRIPT
+================================================================================
+Transcript source: English transcript (automatically generated)
+
+Good morning.
+Hopefully everybody is recovering from
+their late nights out at the happy
+hours. I know I am.
+So my presentation my presentation today
+is keeping your milk cool and your tech
+safe.
+Okay, a little bit about me. I don't
+like gloating on me, but I'm Brad
+Vorhees, a whole shitload of acronyms.
+Um a security professional.
+I've been doing this now for about 26
+years.
+Um I've got an undergrad in
+cybersecurity from Wilmington
+University, numerous certifications,
+CISSP, CISM, the Taze, CCSP, CCSK, whole
+bunch of other things.
+Uh I've co-authored that says two books,
+but now three books.
+Um and I helped the Cloud Security
+Alliance
+uh with their training as a contributor.
+And
+I am not an expert.
+So
+>> [clears throat]
+>> I used to work for an organization, I'm
+not going to name that organization, but
+they are the world's largest
+supermarket.
+They came to me and they say
+we need to adopt a zero trust framework
+and we need to reduce risk in our
+environments. We have to develop a
+strategy,
+a design,
+and a road map based on what technical
+experts and subject subject matter
+experts
+have for requirements
+for zero trust architecture. Like, okay,
+cool. We'll figure that out.
+So we have a facility and in this
+facility are industrial controls that
+specifically monitor and manage the
+temperature of dairy consumable products
+in various stages. And I was like, all
+right, that's
+that's all cool and all.
+So essentially this becomes farm to
+table and what does that look like? You
+know, you've got farmers, they're
+working trying to get cow, you know,
+milk from cows that gets
+uh
+uh pulled and then pumped and then put
+into trucks. Those trucks go to a
+facility. The facility does all the
+management and the processing for
+whatever whatever that dairy consumable
+is.
+It gets prepackaged and then it gets
+shipped out to stores. Notice all the
+little milk cartons out there really
+expressing
+my love for the uh previous employer.
+So,
+when I went in and I was talking with we
+had a brand new OT security director. I
+was like, "Hey, you know, out of this,
+I'm going to sit down with your team and
+we need to come up with what your
+requirements are." And to me, if you're
+going to look at anything security
+architecture related, you have to have
+essentially a a bomb, a bill of
+materials. You're going to say, "What do
+you want? What are you trying to
+accomplish with this?"
+What was this
+one requirement? "I just want VPN."
+You You just want VPN? "Yeah, I just
+want VPN." So, you you don't want like
+logging or monitoring or MFA or, you
+know, integration into the rest of your
+environment. You don't want visibility
+from an auditing perspective. You don't
+want any of that. "No, I I just want
+VPN." I'm like,
+"All right.
+I mean, yeah, I can design around that,
+but that's not really the point of this
+whole exercise. So,
+what is our problem statement? Okay, we
+need to adopt zero trust framework,
+reduce risk in our environments, develop
+this I think I went
+Yeah. Here we go. This is better. What
+did security engineers specifically
+want? So, I went to the engineering team
+and I was like, "Look,
+this is your boss. He wants VPN. What do
+you want?" And they all pretty much had
+the exact same ideas. You know, we want
+ease of use. You know, ease of use is
+could mean a lot of things, but
+basically they don't want to jump
+through a bunch of hoops to manage
+something that's running on an old
+platform that they don't have a lot of
+visibility into, but they want it to be
+simple. Like, okay, that's fine. We can
+jump through
+jump boxes, not jump through hoops. I
+was like, cool.
+They wanted limited access, and
+specifically from a logical and physical
+perspective, they wanted better
+segmentation, which they didn't have.
+Now, to kind of
+I'll stop here and paint a picture of
+what these industrial control systems
+basically look like. They are
+uh thermal controllers on tanks that do
+pre-processing for, like I said, dairy
+consumables. So, they control thermos
+going up and down at a certain
+regulation.
+And what is what I would consider very
+challenging with that is these were on
+legacy tech, and they fed into machines
+that were Windows 98 Second Edition.
+Not necessarily secure, but, you know,
+it is what it is. This Hence the reason
+why we're like, you know, we need to fix
+this. We need to improve the
+environments. So, going back, uh limited
+access, segmentation, but what else do
+we want? Well, you know, we want
+identity controls that are modern,
+modern auth, MFA would be great. But, to
+have
+a level of accountability, which we do
+not have today, cuz if someone goes into
+one of these dairy plants, and they go
+access this machine because they need to
+change the temperature based on product
+that just came in,
+and if product just comes in, it's going
+to be at a certain temperature it was in
+the truck versus that temperature that
+it needs to be at for its sweet spot, so
+there's slight variances in that. But,
+we need to have someone
+have some level of control and
+visibility into that. And what else do
+we want? We want audit capability, cuz
+right now with these systems, there is
+no audit capability. Someone walks in,
+yeah, we kind of have a HID card system,
+but the guys at the plant, they, you
+know, put a rock in front of the door so
+they can get in. They walk in, they go
+check the thermos. Sometimes they print
+out a report, sometimes they don't, and
+then they leave and go do something
+else. So, yeah, not a whole lot from a
+security control perspective. And to be
+quite frank, when you're thinking about
+millions upon millions of down gallons
+of dairy consumable products, that's
+actually kind of frightening.
+Cuz who's to say who could just walk
+right into this plants have complete and
+total access and do anything that they
+wanted. You know, a temperature spike,
+they could boil milk, they can cause a
+fire that way cuz it'll overflow and
+spill out. That's that does have a flash
+point. They can bring the temperature
+way down and it would cause bacteria to
+flourish inside that dairy consumable
+product and that would be a serious
+problem because ultimately when that
+would get bottled, that would make
+people very sick and possibly kill them.
+So, current design,
+flat network, no logging, no monitoring,
+you know, basic ADDS authentication, no
+proxies,
+firewalls,
+zero security. It is just a flat
+network. You walk in, you access these
+computers, and you do what you need to
+do. Which was great for the people that
+were there, but when it came down to we
+have to have maintenance into the back
+end of these systems, we can't do that.
+We need to have a level of control and
+visibility into them.
+I was like, okay.
+So, when we talk about zero trust design
+as it specifically pertains to systems,
+I mean, especially when you're looking
+at modern auth, you want to design in a
+way that is simple.
+You want to design in a way that is
+auditable. You want to design in a way
+where you have identity first,
+and your logging and monitoring
+mechanisms are 100% visible.
+But that away, if you come into an
+instance where, say, something happens
+to that product, you know who, where,
+what, when, and why. Because at the end
+of the day, if a product becomes
+contaminated or compromised,
+it's not just one person losing their
+job. It could be millions of people that
+lose their health, that get sick, that
+die.
+To me, that was a very big thing. That
+was one of the eye-openers after looking
+at all of what we had in place, it's
+like, "Geez, this is kind of scary.
+Anybody can walk in, have access to
+this, do whatever they want,
+and there's nothing to it. There's no
+visibility."
+So, you know, again, this is like super
+high level, but
+what did engineering get based on the
+design? We can go back to the design if
+you want, but there were, you know,
+major authentication improvements based
+on conditional access. We got to have,
+you know, behavioral access that we
+built in. We got to have MFA that we
+built in. We got to have certain
+conditional requirements based on
+device, which was great because it only
+allowed certain individuals access to
+these machines. And we were we were able
+to lock them down fairly well. No longer
+Windows 98. We were able to put them on
+a newer platform, which did help.
+Um monitoring capabilities, which we
+didn't have before in the past, because
+again, there was no integration other
+than ADDS, and that you know, I mean,
+it's ADDS. So,
+oh,
+you know, we got to limit logical access
+to the industrial control systems, uh
+primarily policy-driven through
+firewalls, through uh Azure Active
+Directory at the time before it
+transitioned over to Entra or Entra ID
+or Entra ID, whatever you want to call
+it.
+And one of the big key improvements I
+feel for us was integrating JIT
+workflows. So, if you're not familiar
+with JIT, JIT is just-in-time. It's so
+that you can design ephemeral machines
+and deploy them to be able to access
+pretty much anything you want. You can
+leverage JIT inside of Azure, you can
+leverage JIT pretty much in GCP, AWS. It
+is
+acronym specifically for Azure, but
+I mean, it it it's a great technology,
+especially from a I need something now.
+I need to have approval for it, and I
+can go through this
+very fine-tuned process for approval. I
+know exactly who's going to get
+something, when they're going to get it,
+why they need to get it, and they have a
+limited amount of time to get to that
+resource,
+and it's good to go.
+>> [snorts]
+>> The only thing I didn't get to do was
+the physical segmentation. I mean,
+honestly, I'm a cybersecurity guy, not a
+physical security guy.
+But, for me, this was also something
+that I brought to our CISO and said, you
+know, we have to make sure that this is
+locked down. We have limited the access
+controls into the building, limited
+access controls. It's like, we're moving
+these silos, we're moving all of this
+equipment, all of that's going to
+change.
+So, that's less of a concern today, but
+it is a requirement moving forward. I
+was like, "Awesome. That's great." But,
+I still didn't feel good knowing that,
+you know, you still had access to these
+systems and processes that, you know,
+yeah, I designed around, but all right.
+How many milk cartons were there?
+Anybody?
+Uh actually, it varies. Some of them
+were like one per slide, some of them
+were two.
+Um you know, it varied, but total, there
+were 22.
+So.
+I know I kind of breezed through this
+pretty quickly, and I've got probably
+about another 20-ish
+minutes, but it is a short presentation.
+Um
+I'm going to open it up to Q&A. Anybody
+have any questions?
+Yeah.
+>> Yeah.
+Yeah.
+Oh, yeah. No, I mean and to be honest,
+you know, that goes back to a lot of
+when you're looking at farm to table and
+and really with any kind of consumable
+that we have
+regardless of where it's at, you
+have that that consistent flow where,
+you know, you you're just going to have
+to deal with it. It's like someone had
+mentioned in a previous
+presentation that I was at about
+wastewater. You know, it's not going to
+stop. It's going to keep coming. You
+have to adapt, you have to flow to that
+and you have to make adjustments on the
+fly.
+You know, and the same thing is with
+cybersecurity. You do what you have to.
+You
+At the end of the day, we all want to
+make things secure. We want to make sure
+that we're, you know, not opening and,
+you know, introducing additional risk.
+We're not providing an avenue for
+compromise.
+But, you know, it is what it is. Also,
+you have to worry about the business and
+what their side of it is, how much they
+want to spend, what the impact's going
+to be.
+Anyone else?
+Yes.
+So,
+I didn't have technicians that did that.
+All I did was the design on the back
+end.
+So, I did design on the back end. I
+helped deploy blueprints primarily for
+things like JITs, some of the
+conditional access cuz most of that
+stuff was pretty straightforward. But,
+we had technicians that went out on site
+and they had to do like whole new card
+system. They had to do whole new
+thermos, whole new front end. And then,
+that all got fed back into our back end
+where we set up the thermal systems.
+So.
+Did I wire the wireless?
+No, it was all wired. Everything was
+wired. Now, they were kind of sticklers
+due to some uh
+prior issues with wireless from thermos.
+Uh I think it had something to do with
+the fact that there wasn't a level of
+reliability in those, at least at the
+time. And these were systems that did
+date back quite some time. So, I think
+it's just a matter of comfort. So, yeah.
+Cool.
+Yes, sir.
+Yes.
+I mean, that is a really good question.
+So, what he had asked was, you know, how
+do you get people to buy into
+accountability? I mean, the reality is
+it's incredibly difficult, but you have
+to be able to speak to your
+stakeholders, understand what it is that
+they want,
+what it is that they need, what they are
+truly accountable for. And at the end of
+the day, if there are issues, there are
+compromises, and it's a product, a
+service that they are responsible for,
+they are also accountable for, then we
+have to do our very best to be able to
+explain that in a way that they
+understand. You know, and I like to put
+it in a sense of
+if I'm going to a CFO and I say, "Yeah,
+I know there's risk within this system
+and I understand how these are
+integrated." He doesn't care about that.
+What does he care about? He cares about
+the financial aspect of it. What's it
+going to cost to keep it up? What's it
+going to cost if it goes down? What's it
+going to cost to modify it, change it,
+integrate it with something else? That's
+what he's going to want. So, at the end
+of the day, it comes down to trying to
+make things as relatable as possible to
+those stakeholders so they understand
+this is why we're doing this. We
+designed this in a way to limit risk,
+to have better visibility into our
+environments. With better visibility
+means we do have a level of
+accountability. We know who is doing
+what and when they're doing it. So, if
+there is a problem with product, not
+just on the security side,
+we can pinpoint when this happened. So,
+if say a thermo is changed in maybe
+inadvertently, we're able to track that
+in real time and see when it happens and
+what happens.
+And they know, okay, well, this person
+came in, they had to change this based
+on what they had written down as notes
+for this particular reason. So,
+I mean, that's really it. It always
+comes down to
+know who you're working with, talk to
+them, understand them, make sure they
+know
+what their, you know,
+vested stake is in your project,
+what the impact is going to be.
+That's all absolutely important.
+Any other questions?
+No?
+Cool. Okay. I know this was pretty
+short. I got
+20-ish minutes, 25-ish minutes.
+Any questions about anything else?
+Yeah.
+Uh
+for me, I mean, personally from a
+background perspective,
+I've always taken security at heart.
+You know, when I was early in my career,
+you know,
+late '90s, early 2000s, security really
+wasn't much of a thing.
+You know, it was you just deployed
+systems and you wanted to
+keep them up as long as possible and try
+and provide a level of reliability.
+Uh you wanted to make sure that you were
+updating them, that you you know, you
+people had access to what they needed
+when they needed it. And we didn't
+always have internet access to things,
+which was kind of nice. But as I started
+developing as a
+professional, I'll use air quotes cuz
+sometimes I'm professional, sometimes
+I'm not. Um I I started looking at
+what can I do and what can I adapt
+myself to from the perspective of
+minimizing the amount of time and effort
+I have to put into things, so I can
+focus on other things.
+And it really came down to a level of
+documentation and consistency,
+looking at what trends were and what
+impacts would be,
+and staggering things like updates
+between systems and making sure it's
+like, "Man,
+what why isn't everybody doing these
+things? Why are we not reviewing logs
+for systems? You know, we had a problem.
+Why are we not reviewing the logs? Why
+are we not going back and doing this?"
+And I worked at the same place for about
+eight years, and it was really my first
+IT job. That's what really transitioned
+me more into that mindset of you know,
+while I'm logged in as an administrator
+in my own account,
+it kind of seems silly. Do I really need
+admin access every single time that I
+log in? No, not really. Probably need an
+alternative account, and then I can log
+into that.
+But I started thinking about
+the other technicians that I had, and
+they also had admin access, and I'm
+like,
+>> [snorts]
+>> "What happens if they do something
+wrong? What happens if they make a
+mistake?"
+So, I mean, that was
+I I won't say it was just one moment
+that was an aha. I would say it was
+throughout my career there was just a
+lot of things that's like, you
+we have to focus on this and we've got
+to do this right. We've got to make sure
+that you know we've got everything in a
+row, we're asking the right questions,
+we're bouncing stuff off of our peers,
+trying to get as much feedback as
+possible, looking at what industry
+standards are.
+You know, at the time we didn't have a
+little whole lot to go by, but as that
+grew I like to think that I also grew at
+least in some competency as a security
+professional. So.
+Any other questions?
+No?
+I know it's a uh
+rough day after being out to happy hour,
+so I totally get it.
+I [snorts] mean I can stand up here and
+talk for another 20 minutes about
+anything career-wise if y'all want to
+know. It's up to y'all.
+Yeah.
+>> [clears throat]
+[snorts]
+>> I mean
+to be honest being in IT IS and cyber
+now for 26 years, you know, threat
+landscapes have changed. I started doing
+threat modeling a
+a while back, probably about 20
+and looking at how you know
+organizations were being hit by threat
+actors, what security controls that they
+were using, what their capabilities
+were, what the impacts were from those
+incidents, and then how I can help.
+And it I think that also kind of shaped
+the landscape for doing things the right
+way.
+But also at the end of the day when
+you're going to an Oregon you're trying
+to justify spend for products, they
+really have to know what it is. You
+know, you got things like vulnerability
+management, you've got EDR, identity and
+access management solutions. They're not
+all-encompassing. All those capabilities
+are sparse.
+A lot of times you got multiple tools,
+same thing with like PKI.
+It it becomes just a giant nightmare to
+design around, to lift and shift, to
+manage.
+But,
+you know,
+I like to think that at least having a
+broad skillset does help and provides a
+good foundation for just about anything.
+Yeah.
+The biggest payoffs,
+um
+I can say what actually leads to the
+biggest payoffs, and what really leads
+to the biggest payoffs is an incident.
+To be quite frank, every single time
+I've come into an organization, I didn't
+cause the incident to be quite clear,
+but every time I've come in and we've
+seen organizations that have had a data
+breach, they've had some incidents,
+well, nothing lights a fire a lot like,
+"Oh my, we need to start having some
+policies in place. We need to implement
+better security controls. We definitely
+need MFA on all of our tools. All of our
+processes need to be clearly
+documented." I mean, the
+the reality is, you know, implementing a
+lot of these solutions based around your
+de facto standards, that stuff's easy.
+None of that stuff's hard.
+You know, I look at it like from a
+technical challenge perspective,
+IT IS and cyber, people, process, data,
+and technology, and it's always in that
+order. What is the most difficult thing
+to secure? What is the most difficult
+thing to work with? Tech's almost the
+easiest thing to work with. Almost every
+single time.
+Data, well, if it's clean,
+if it's formatted consistently, you
+know, process, if it's updated fairly
+frequently, consistently,
+meets,
+you know, best practices, aligns with
+other guides, but then people, we have
+to work on people. We have to work with
+people, and that's a challenge.
+>> [laughter]
+>> All right. Any other questions?
+No?
+Well, cool. I do appreciate you all
+coming. I know this is a little quick
+talk, but hey.
+Happy to uh
+you know, chat later if y'all want. I'll
+be here at least until about 11:00, so
+thank you for joining.

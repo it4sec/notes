@@ -1,0 +1,1441 @@
+ABOUT
+================================================================================
+Title: Infrastructure Susceptibility in the Age of AI Enabled Adversaries
+Author/Channel: CYBRSECMedia
+Channel URL: https://www.youtube.com/channel/UCNwDnDnJVtV-_C1RVxurq8w
+Video URL: https://www.youtube.com/watch?v=4dnxD5wvCe8
+Video ID: 4dnxD5wvCe8
+Published: 2026-05-04
+Duration: 46:36
+Views: 14
+Likes: Unknown
+Comments: Unknown
+
+Description:
+No description provided.
+
+
+MACHINE PROCESSED DATA
+================================================================================
+OpenAI model: gpt-5.6-luna
+
+# Infrastructure Susceptibility in the Age of AI Enabled Adversaries
+
+## Author, credentials, and contacts
+
+**Author/Channel:** CYBRSECMedia  
+**Channel URL:** https://www.youtube.com/channel/UCNwDnDnJVtV-_C1RVxurq8w  
+**Video URL:** https://www.youtube.com/watch?v=4dnxD5wvCe8  
+**Published:** May 4, 2026  
+**Duration:** 46:36  
+
+The presentation is delivered by **Sarah Freeman**, who identifies herself as:
+
+- **Chief Engineer for Critical Infrastructure Intelligence, Strategic Effects and Solutions at MITRE**, a role she abbreviates as “chief engineer of crisis.”
+- An MITRE employee for almost four years at the time of the presentation.
+- A former **Idaho National Laboratory** employee with approximately ten years of experience there.
+- Previously involved in **Russian cyber-criminal underground operations**, primarily focused on the financial sector.
+- Primarily focused throughout her career on **cyber threat intelligence**.
+- Experienced with foundational-model-based systems since approximately 2022.
+
+The transcript does not provide Sarah Freeman’s academic credentials, formal certifications, direct email address, telephone number, personal website, or social-media contact details. The only contact information provided is the CYBRSECMedia channel and video URLs above.
+
+## Summary
+
+The presentation examines how increasingly capable and accessible AI systems may change the threat posed to critical infrastructure. Sarah Freeman argues that the most important shift is not simply that AI can help adversaries process information or generate code. The larger change is that AI may enable attackers to move from post-processing stolen information toward the real-time orchestration of complex attacks.
+
+The speaker emphasizes that this transformation is not limited to expensive frontier models. Open-source models and commodity computing hardware can now provide substantial capabilities, including systems that can run locally on comparatively accessible devices. This reduces the economic and technical barriers to entry for potential attackers. An individual may be able to understand unfamiliar technical domains, process large amounts of data, identify exposed systems, correlate targets with known exploited vulnerabilities, and produce exploit-related code without having previously possessed significant engineering or operational expertise.
+
+AI-assisted attacks therefore threaten to reduce adversary costs, improve scalability, and shorten the time available for defenders to detect and respond. Historically, attacks against critical infrastructure often required extensive reconnaissance and long preparation periods. AI can accelerate the analysis of collected information and make complex targeting or synchronization more feasible. The speaker considers this especially important for attacks involving distributed energy resources, smart inverters, satellite-connected systems, and other coordinated infrastructure components.
+
+However, the presentation does not argue that the defender’s response window disappears entirely. Adversaries still need to learn the victim environment and establish the access or positioning required to achieve major effects. The central defensive challenge is that the time available for defenders to act is shrinking. Defensive planning must therefore focus on acting before or during the early stages of an intrusion rather than relying primarily on post-incident recovery.
+
+Freeman proposes a shift from conventional risk and vulnerability-centered thinking toward **infrastructure susceptibility analysis**. This involves examining how an organization’s technologies, dependencies, suppliers, interconnections, and operational processes could be used by an adversary. The analysis should not be limited to past attacks in the same industry or geographic region. Relevant attack paths may involve shared business technologies, suppliers, service providers, enterprise-to-OT connections, and other assets that provide attackers with transferable capabilities across many victims.
+
+A recurring theme is that criticality is often hidden in dependencies. Organizations generally identify their most important assets, but may overlook supporting data, business applications, management systems, vendor connections, or network paths whose unavailability could extend a disruption. The duration of a disruption is particularly important: an organization may tolerate the loss of a resource for minutes or hours but fail if the same resource is unavailable for a longer period.
+
+The speaker also questions simplistic approaches to quantifying risk and threat. Counting vulnerabilities or relying on the existence of a CVE does not establish that an asset is likely to be attacked or that it is secure after one vulnerability has been patched. Freeman suggests that organizations may be able to assess adversary **capability** more consistently than they currently do, including capabilities in targeting, enabling access, and executing technical operations.
+
+The proposed defensive direction is to build systems that remain survivable under attack rather than assuming that prevention will always succeed. Organizations should identify minimum operating requirements, understand which disruptions are catastrophic, establish degraded operating modes, and prepare isolation or segmentation procedures. Possible measures include severing unnecessary network connections, maintaining alternative technologies, restricting vendor access, hardening transit and field-service devices, using hypervisors or disposable environments, and designing systems so that compromise of one device does not spread broadly.
+
+Freeman further advocates designing infrastructure to reduce the attacker’s advantage. Dynamic network changes can force an adversary to relearn the environment, disrupting command-and-control relationships and attack synchronization. In safety-critical contexts, redundancy and voting arrangements can allow systems to tolerate a faulty or compromised input. More generally, infrastructure should be designed to operate in a contested environment, including the possibility that some data or components are compromised.
+
+The presentation concludes that technical measures must be combined with organizational coordination and training. Cybersecurity teams, engineers, operational-technology personnel, intelligence analysts, and leadership need to work together. Freeman argues that engineering teams should be involved directly in survivability planning, since they understand operational constraints and may be more receptive when defensive work also addresses their existing engineering priorities. Plans should be exercised in practice—for example, by considering whether an organization could operate temporarily without SCADA or with selected network connections severed.
+
+## Technical innovation and authors’ ideas
+
+The main innovation presented is a shift in emphasis:
+
+> From protecting individual assets against known vulnerabilities to analyzing how an entire infrastructure could be exploited, disrupted, isolated, or made survivable under AI-accelerated attack conditions.
+
+The presentation combines AI-enabled threat analysis with infrastructure resilience engineering. Its contribution is primarily conceptual and methodological rather than the description of a new software product or algorithm.
+
+### Key technical ideas
+
+1. **AI lowers the adversary’s skill and cost barriers**  
+   AI systems can help inexperienced actors understand technical domains, process data, generate messages, identify targets, and produce exploit-related code. This makes sophisticated activity more accessible to actors who previously lacked the required expertise.
+
+2. **Open-source and local models are strategically important**  
+   The threat is not confined to frontier commercial systems. The transcript emphasizes that capable open-source models can run on comparatively accessible hardware, including high-end laptops and devices such as Jetson systems.
+
+3. **AI enables real-time processing of victim information**  
+   Instead of downloading large quantities of information for later manual review, an adversary may use AI to analyze collected data during an operation. This could improve targeting, environmental understanding, and coordination.
+
+4. **Complex and synchronized attacks become more plausible**  
+   AI may make it more feasible to coordinate attacks involving distributed infrastructure components. The presentation specifically connects this possibility to distributed energy resources, smart inverters, satellite-based systems, and other complex technical environments.
+
+5. **The defender’s decision window is shrinking**  
+   AI may shorten the period between intrusion, environmental learning, and harmful action. Defensive systems should therefore prioritize early detection, rapid isolation, and preplanned responses.
+
+6. **Infrastructure susceptibility analysis**  
+   The proposed analysis examines:
+   - What has happened in previous attacks.
+   - Which technologies and suppliers are becoming attractive targets.
+   - How adversaries could combine known techniques into new attack chains.
+   - Which assets provide broad transferability across many victims.
+   - Which dependencies determine whether an organization can continue operating.
+
+7. **Analyze capability, not only vulnerability counts**  
+   A CVE is treated as a data point rather than proof of actual risk. The speaker recommends greater attention to adversary capability, including the ability to find targets, exploit enabling technologies, gain access, move through an environment, and produce operational effects.
+
+8. **Focus on enabling and transferable technologies**  
+   Attackers may prefer systems that provide access to many downstream organizations, such as widely used suppliers, service providers, business applications, and enterprise-to-OT connections. These may offer greater scalability than individually tailored attacks against a single PLC or specialized OT component.
+
+9. **Define minimally viable and survivable operations**  
+   Organizations should determine:
+   - Which functions are essential.
+   - Which assets and dependencies support those functions.
+   - How long each dependency can be unavailable.
+   - What operational conditions are acceptable during degradation.
+   - What constitutes catastrophic failure.
+
+10. **Use isolation and segmentation as active defenses**  
+    Organizations should identify unnecessary connections among enterprise, business, DMZ, operational, testing, and engineering networks. They should determine which connections can be severed and how rapidly isolation procedures can be activated.
+
+11. **Design for degraded operation**  
+    Critical infrastructure should be able to continue essential functions even when some systems, data, or inputs are compromised. The transcript mentions manual operation, temporary operation without SCADA in suitable sectors, and other forms of minimum-operation planning.
+
+12. **Use redundancy and voting mechanisms**  
+    In safety-critical contexts, multiple controllers or inputs can be combined through voting schemes. A two-out-of-three arrangement, for example, may allow the system to tolerate one incorrect or compromised input.
+
+13. **Limit compromise propagation through controlled field-service environments**  
+    Hardened laptops, hypervisors, refreshable systems, and controlled transit devices can reduce the chance that a compromised service asset spreads infection across many field devices.
+
+14. **Make the environment harder to learn and synchronize**  
+    Dynamically changing network conditions, configurations, or access paths can force adversaries to repeat reconnaissance and relearn the environment. This may interfere with command-and-control and synchronized attack execution.
+
+15. **Prepare alternatives instead of relying exclusively on patching**  
+    The presentation gives the example of replacing vulnerable technologies with prepared alternatives where practical. The broader idea is to maintain fail-safe or fallback options so that an organization is not dependent on completing emergency patching across every affected asset.
+
+16. **Exercise plans with engineers and operators**  
+    Training and realistic exercises are necessary to reveal operational constraints and reduce panic during an incident. Technical survivability plans are presented as organizational capabilities, not merely cybersecurity configurations.
+
+## Overall assessment
+
+The presentation’s central technical idea is that AI changes the economics, speed, and accessibility of cyber operations, while critical-infrastructure defense remains too dependent on postmortem analysis, vulnerability counts, and conventional prevention. Freeman’s proposed response is to combine threat intelligence, infrastructure dependency analysis, adversary-capability assessment, segmentation, redundancy, controlled environments, degraded operations, and repeated exercises.
+
+The desired outcome is not an assumption of perfect prevention. It is infrastructure that can detect and isolate threats earlier, limit the scale of compromise, continue essential operations under degraded conditions, and make successful adversary coordination more difficult.
+
+
+TRANSCRIPT
+================================================================================
+Transcript source: English transcript (automatically generated)
+
+So, I never really know whether or not
+anybody's actually going to introduce
+you at these things. Um, but I almost
+always have too many slides and not
+enough time to go through all of them.
+So, I start like sharp. You actually
+thought about starting a couple minutes
+early, but I thought that that would be
+a little bit weird even though it's a
+first of the day. Hi everyone. I'm Sarah
+Freeman. uh currently chief engineer for
+critical infrastructure intelligence
+strategic effects and solutions at
+MITER. And yes, that's a mouthful, but
+it shortens to chief engineer of crisis,
+which could either mean that I'm saving
+us from something or causing chaos and
+confusion. Uh it's probably the latter,
+honestly, but people are too nice to say
+that to my face. Um I've worked at MITER
+for almost four years, approaching my
+four-year anniversary. Before that, I
+had 10 years at Idaho National
+Laboratory. Before that, I actually did
+Russian cyber criminal uh underground
+operations. So, a little bit of a a
+segue there. Uh only touched the
+financial sector primarily. But in most
+of that time, I've been focused on cyber
+threat intelligence. But about a couple
+years ago, um yeah, I guess the first
+time I played with uh any sort of
+foundational model bases was 2022.
+And for many people um your first kind
+of experience you go through like these
+stages of grief. I have this distinct
+memory of realizing that I'd spent my
+entire career trying to memorize
+factoids about various actors and
+incidents events uh everything from the
+tactics and techniques if you're
+familiar with uh the miter attack
+framework. All of those tidbits for
+every single event so that I could like
+I guess pull them out of party tricks.
+The problem was I had this thing and it
+wasn't 100% right. It actually was more
+than a little bit wrong, but it was so
+capable of being able to pull in the the
+details that I immediately had, you
+know, that first visceral reaction,
+which is like, I am not going to have a
+job. But then, but then I thought, wait
+a minute, I won't have a job. This is
+the best thing I've ever heard. And I
+know that most people don't react that
+way when they start talking about these
+technologies uh and they start seeing
+kind of the the oncoming onslaught. I
+actually think um it's a wonderful idea
+to be able to have a system that will be
+theoretically this is theoretically
+compliant to my wishes uh as smart as
+your best new hire uh that you can
+theoretically train to do all of your
+scut work and then it always it never
+gives you kind of any like back talk or
+complains about the tasking you're
+giving it. So this is kind of in a
+perfect world what I hope we all have.
+Now, realistically, there's some
+challenges with that. Not the least of
+which if you actually play with these
+systems. The changes to the models
+themselves occur quite frequently. And
+one of the things that you're actually
+seeing is this this desire from the
+designers from the Frontier Labs to
+actually humanize them. So, actually it
+it's much more likely to give you back
+talk now, which is kind of annoying. Um,
+and it's it's a lot more like it was
+kind of funny. I was talking to my
+husband not too long ago and and he was
+talking to a work colleague. they're um
+over at Microsoft trying to replace
+themselves with AI and the conversation
+kind of went around like well I guess
+we're in the toddler years of of AI
+which is is one way to look at it. It's
+either the toddler years or the teenager
+years. But but in either case, it's not
+an ideal situation. From a cyber threat
+intelligence standpoint, there was a
+little bit when things were the the you
+know, the clouds parted, we could see
+the ray of sunlight or uh the oncoming
+thunderstorm, depending on who you
+asked. There was this initial
+conversation around what this would mean
+even uh going all the way back to 2024.
+I don't know if you've read this paper.
+If you haven't, I would recommend that
+you do. It's kind of interesting. Um
+it's there's this perception of course
+uh going back at that point that this is
+going to be a benefit but like the cost
+of implementation of using this
+technology is some going to be
+exceedingly high. And so there's this
+concept of this halves and have nots
+that it really didn't manifest itself in
+the way that we thought it would. There
+is a lot to be said for what a frontier
+model is capable of doing and what that
+means for your risk. But realistically,
+what we've seen is that even the open-
+source equivalents are unbelievably
+powerful. And from a commodity
+standpoint, the GPU, the computational
+power necessary to even run these things
+locally has changed dramatically as
+well. So when we thought what everybody
+was going to have to do was spend, you
+know, a million dollars plus per a
+special setup and basically run their
+own foundational models that they may or
+may not have paid an expert Frontier Lab
+to create for them. Now we're seeing the
+capabilities being able to be downgraded
+to something that runs on a laptop. It's
+an expensive laptop. You know, it's a
+MacBook Pro, but but between that and
+and even something like a Jetson, well,
+now you're only talking about $3,500. So
+the good news is this part of the story,
+this have and have not economic piece is
+not real. Um thankfully although there
+are lots of people that still want to
+push this model to you and there's lots
+of reasons for that. Um at the same time
+you can see kind of a history of
+adversaries very quickly realizing that
+this technology makes their workloads
+better. Uh so you'll see um everything
+from open AAI to Microsoft to Google
+they have a series of reports over the
+last few years that you can read about
+that talk about what these adversaries
+are doing in terms of just using again
+browserbased LLMs. So you know this is
+primarily what people are using for with
+chat GPT. How can they process data
+quickly? How can they understand a
+technical do domain for which they have
+no education or background? How can they
+craft, you know, depending on which
+group it was and and how much they rely
+on spear fishing as primary access, how
+easily can they access or develop um,
+you know, messaging that is attractive
+to the victim on the far end? And that's
+a big leap. I mean, for somebody who did
+Russian criminal operations because I
+spoke Russian, um, you know, that was a
+that was my only qualification at the
+time. Like, I knew nothing about cyber
+systems. my my one kind of uh
+qualification at that point had been
+like that I somehow managed to infect
+which is impressive nine root kits on my
+computer in college streaming movies
+illegally. So I mean there's kind of
+this weird justosition like oh I could
+speak the language so therefore I'm
+qualified. Well now you have a system
+that is unbelievably gifted at every
+language you could possibly want.
+But there's still a big leap from being
+able to understand the technical domain
+and then optimizing or automating your
+cyber operations.
+So if you weren't paying attention, the
+sky probably fell the first time that
+Anthropic caught somebody using their
+equipment, their their systems to
+actually conduct and orchestrate an
+entire attack. At the end of the day,
+this is, you know, depending on who you
+ask, this is a a a key moment. I think
+that this is not super exciting in the
+sense that if you watch how capabilities
+have developed over time, we've seen
+actors consistently try and develop um
+some some method of automation if only
+to attack things at scale. Having said
+that, lowering the barrier in terms of
+your skill set is pretty significant. So
+there's a there's a strong likelihood
+that the next cyber actor kind of going
+after your systems may not know anything
+about them from an engineering
+perspective may not be able to code
+without an assistant and and frankly may
+have never pulled off a cyber operation
+successful or otherwise in their entire
+life and so it definitely has reduced
+the cost on the adversary side which is
+a little bit scary. Uh I mean it's
+always interesting when you have one of
+these technologies that shows up and
+wildly changes everything. I think this
+one has the most potential um to be the
+thing that we talked about within
+critical infrastructure for a really
+long time. Every single time we talked
+about, you know, putting SCA in the
+cloud or big data analytics or uh
+industrial 4.0, there was this kind of
+promise of what was to come and it it
+never really arrived. But this is the
+first time where you can actually see it
+coming. So, this change is significant
+um in terms of just being able to make
+the jump, the leap from basically
+post-processing of victim information to
+be ableing to orchestrate an entire
+attack.
+But this also means that we have to be a
+little bit prepared about what we're
+going to see next. So, um the reality of
+this is a lot of the historical cyber
+attacks, uh particularly those against
+critical infrastructure took a long
+time. And the reason why people were
+willing to invest so much time was
+because they were considered strategic
+targets. So an organization, a country
+might have a program and they'd spend a
+lot of time collecting a lot of data
+about your assets. They would take a lot
+of time going through that data because
+let's be honest, when you've on on the
+victim's networks, you're actually not
+going to waste all the time to process
+the information to read it. Usually you
+just download everything that kind of
+sort of looks interesting. But when you
+start saying like what does the future
+look like? you now have a system that
+can do that processing in real time for
+you based on the specific data that
+you're looking to acquire. And so that
+kind of thinking really changes uh the
+ability of an actor to or actor set to
+even do things like the complex
+targeting or synchronization of attacks.
+So all of these theoretical things that
+if you go back in the last 20 years or
+so they we see them even in things like
+department of energy uh public papers
+where they talk about what does it mean
+to synchronize an attack? What does it
+mean to coordinate distributed energy
+resources, smart inverters, satellite
+based whatevers. The reality is this
+became just basically yesterday
+possible. Up until that point it wasn't
+really realistic.
+So given that somewhat dire prediction,
+where are we with all of this stuff,
+what do we do next? Well, I've spent the
+last 10 years or so kind of uh
+advocating for a system that some people
+in the room are probably very familiar
+with. This idea that in order to
+properly secure your systems, you have
+to bring together these different groups
+of people. So as a cyber security even
+operational technology focus so cyber
+professional you're not necessarily
+going to be able to implement solutions
+into an OT environment at bare minimum
+without the engineer say so but to be
+able to do it well um to do it in an
+advanced way versus just implementing IT
+solutions on top of the OT
+infrastructure that is challenging. Now,
+we've had a cyber threat intelligence
+industry for a long time, but by and
+large, they are not as professionalized
+as they perhaps should be. Part of that
+in the day was because we didn't have
+enough data. Um, you know, you're only
+talking about a handful of attacks,
+which is why I memorized every detail
+about them myself. Um but over time when
+you're seeing more and more data we're
+really talking about the need for being
+able to do things like trend analysis
+over time so that when a new event
+happens your response isn't im
+immediately fear uncertainty and doubt.
+So while we have seen a lot of effort
+that's gone into the cyerspace and the
+engineering domain to try and like
+bridge those gaps and to put together
+specific uh capabilities, techniques or
+even methodologies to help understand
+what's going on in these systems. The
+same thing hasn't really happened on the
+cyber threat intelligence side. If
+you're not familiar with this metaphor,
+we talk about left of boom and right of
+boom. Left of boom is good. Right of
+boom is bad. And the idea here really is
+like how quickly can you identify an
+adversary in your system and how quickly
+can you mitigate a risk? Right of boom,
+your lessons learned are usually in the
+post-mortem category. So you're you're
+really dealing with um you your cleanup
+phases at that point. And so everything
+we're trying to do in terms of threat
+intelligence, in terms of resiliency
+planning, in terms of training, it's all
+designed to push us as far left as
+possible. Uh the interesting thing about
+the booms is the booms generally refer
+to the second stage payloads that that's
+the big attack. So there's actually a
+window of time where the adversary
+operates on your system, but you may not
+have detected them yet. And that's
+because they also have to learn your
+environment in order to be successful.
+So there's this piece here where the
+threat from an AI perspective is that
+there's now tools that may make it
+easier for them to learn your
+environment, but at the same time like
+that window isn't completely
+disintegrated. It still exists.
+So kind of highlighting some of these
+pieces, if you do track cyber threat
+intelligence, you'll notice one of the
+consistent themes is um the amount of
+time that it's called the dwell time in
+the field. the amount of time that an
+adversary is on the networks and the the
+indications or the indicators that are
+identified postmortem. So, a lot of the
+stuff is like how long were they there,
+how significant uh was the activity, and
+a lot of it I it's it's understandable
+that we kind of highlight these
+failures, but the problem is nothing's
+really been improved up until this
+point.
+So given the fact that there's a
+possibility for the attacker to work
+more quickly now given just commodity
+tools and given the fact that we are in
+a position where we don't necessarily
+have the ability to respond in the same
+way, we really need to proactively
+change how we operate in these spaces.
+There's a couple of different ways to to
+do that. Um and many of these are
+building on things that we've been
+talking about for a long time. So, um,
+at a high level, if you need to survive,
+and I think survivability is the
+appropriate term here, if you need to
+survive through an attack, you want to
+be able to understand your systems,
+understand where the threat is coming
+and and what you're likely to see.
+Understand what those disruptions could
+be and particularly those that are going
+to be most devastating to you. Determine
+what your minimal operating parameters
+need to be. Sometimes referred to as
+cyber conservative operations, but I
+have kind of a broader view than just
+the the cyber piece on this. And then
+ultimately go out of your way if you can
+do those first three things successfully
+and you want to get bonus points. We
+need to be start we need to start
+talking about what does it mean to
+create an environment that does not
+favor the adversary anymore. So it's a
+little bit more complicated. We'll spend
+more time on that at the end. So at
+MITER um one of the things we do is a
+lot of work for NIST if you're unaware.
+And uh I think it's interesting because
+if regardless of which one you use and I
+I put two in here just because I figured
+the slides would go out at some point. I
+actually like this one better. Um but we
+have like this talk about things that
+could be corrected with an LLM. We
+actually have all of these
+inconsistencies in terms of the language
+of how we describe things like risk. But
+you can today take like the synthesis of
+all of those documents. You can take all
+those documents feed it into chatpt and
+get the synthesized version of all that
+output. But regardless, defining cyber
+risk, you really just want to understand
+what your dependency is on these
+individual resources. Um, the thing
+about this exercise is everybody's
+pretty good at identifying the most
+important stuff because it's the most
+important stuff. It's kind of obvious,
+but once you start peeling back the
+layers, there's almost always something
+that's been overlooked. And that's
+usually on the data dependency side and
+it's frequently related to the length of
+the disruption. the duration of this dis
+disruption actually impacts your ability
+to survive because there's certain
+things that you can pull off for a few
+minutes, a few hours and there's other
+things that are not uh reasonable for a
+long period of time. So when we talk
+about survivability or minimally viable
+operations, we're really talking about
+how long you can suffer before you have
+a catastrophic failure.
+So in terms of defining what's critical,
+um there are several different
+methodologies. Apologize for that really
+bright green. It looked better on my on
+my MacBook Pro, not going to lie. So, I
+think the color got skewed here, but um
+I can even barely read it. Uh that's
+okay. You can look it up. So, what we're
+really trying to understand again are
+those most critical assets. If you're
+not familiar with the TAM, the technical
+assessment methodology, it is um an
+interesting approach in that it is quite
+difficult to complete. It requires a
+high degree of certainty and assurance
+and just your information. Having said
+that, if you can make it through a TAM,
+you can pretty much make it through
+everything. You have an assessment
+material. You have an artifact after
+going through TAM that is so valuable as
+a resource for your organization because
+you have to compile so much information.
+Um, but there's the point really here is
+there is lots of ways to identify what's
+critical and depending on the size of
+your organization and how many people
+you have working with you, one or many
+of these might be attractive for just
+your use case.
+Regardless of which one you use, a lot
+of them are centered on this construct,
+the postmortem analysis that I alluded
+to earlier. Where have we seen attacks
+happen in the past? What do we need to
+be aware of? And uh I like this one in
+part because this is you know kind of
+highlighting an event that didn't happen
+in this country. So one of the
+challenges we do face is you have to be
+able to understand the events not just
+that are in your industry or in your
+region but also where you've seen other
+uh attacks that could be relevant
+against your ecosystem in your
+technology stack and that may be a
+completely different industry. um a lot
+of the technology is shared particularly
+when you start talking about business
+optimization technology which at its
+face value shouldn't be that critical
+because you know we're talking about
+we're at an OT conference you know
+everybody knows OT runs everything
+important in this world but the thing is
+there's that stupid application that
+somebody okayed that's moving data
+between your enterprise networks and
+your OT networks for whatever reason
+usually again it's a lot of business
+continuity stuff a fair amount of
+billing and accounting information that
+could be asset management. That one's
+usually less critical. But at the end of
+the day, that is either the access path
+or your death nail depending on what
+gets targeted. And those are the kinds
+of assets that are becoming increasingly
+targeted primarily because they provide
+a lot of transferability to the
+adversary. It reduces the cost of their
+operations if they can develop a
+capability and then deploy it uh against
+hundreds or thousands of victims. By
+comparison, somebody who's going after a
+core capability in your operational
+technology network, something like a
+PLC, you have to do a lot of work to one
+get that in a position and two optimize
+the payloads so that they're relevant
+for your organization and how you do
+business. That's not the same thing when
+we're talking about these kind of uh
+carb almost carbon copy solutions that
+get plugged into lots of places. also
+kind of um you know same way with the
+previous big data analytics trends when
+we talk about AI and the space and what
+could potentially be brought to bear in
+your environments it's possible that you
+will become more susceptible to data
+centric attacks and by that I mean you
+will become more dependent on this data
+you will become more dependent on these
+resources because you're using them to
+optimize all sorts of things and if they
+become unavailable well then you have to
+figure something else out which isn't to
+say you shouldn't do it. But it is 100%
+true that there's a lot of things that
+are about to change and you should
+re-evaluate what does it mean to be a
+critical asset in your environments.
+So almost everybody who's been around
+for a little bit has seen this in some
+form or another. Uh this is the risk
+calculation. There is I think actually I
+know of at least two other attacks that
+happened in yesterday that were trying
+to quantify risk and it's it's kind of
+fun because we it's a hard problem. Um,
+we've been doing we've been attempting
+to answer this question for a really
+long time. How do you define probability
+and impact? And who how do we calculate
+risk? I actually have another project
+that I'm doing right now. It's it's this
+again. Um, so it's it's this kind of
+question for an organization. What does
+their dependency look like actually on
+on critical infrastructure? So, they're
+trying to back calculate it. But the
+problem with this is if you're not
+familiar, you haven't played this game
+or didn't go to the talks yesterday, we
+don't really have any agreement on what
+the value should be in here. We have
+worked a long time and you know some of
+the methodologies I just mentioned are
+really good at getting you in the right
+place to calculate your relative impact
+or at least be able to describe it in
+English. Probability is something that
+lives in the space of uh actuarial
+tables and insurance companies. But
+probability is kind of a weird piece,
+which is why some of those other
+methodologies historically just set the
+probability to one. And I know what I'm
+saying there because I wrote one of
+those methodologies and I set the
+probability of one to one specifically
+so I didn't have to do hard math. Um,
+while that is a useful exercise, it does
+not help calculate probability in the
+least. It does help kind of focus your
+efforts on impact and being able to
+understand what your risk is. So, okay,
+that's cool. But what are we talking
+about here? Well, I already said
+previously the cyber threat intelligence
+piece could be uh more professionalized.
+We need to do this in a way that's not
+um necessarily focused on fear,
+uncertainty, and doubt or shiny object
+syndrome. And the best way to do that is
+to start talking about what does it mean
+to be consistent in how we calculate
+threat? Because if you're familiar with
+the risk equation, you may have also
+heard of the threat equation. There's a
+couple variabilities here, but generally
+described as capability, opportunity,
+and motivation, some combination
+therein. The reality is we uh are just
+as bad at being able to calculate this.
+Uh partially because people will also
+set motivation to one. Um that's because
+motivation can change very quickly and
+we don't want to try and calculate that.
+So we don't care. uh opportunity is
+frequently described as a vulnerability
+to include and I I have seen this on
+more than one occasion counting up the
+number of vulnerabilities CVEes in your
+systems. Um unfortunately the existences
+of a CVE means nothing. It is a data
+point. It's a historic artifact. It may
+or may not be something that an
+adversary uses to attack your systems.
+But I've been in the room where people
+have told me it's okay. the PLC is
+secure because the vendor patched the
+one vulnerability there. Um the
+concerning thing about that statement
+actually wasn't that like well one
+vulnerability means nothing about
+whether or not there are more
+vulnerabilities there. It was the
+vulnerability in question had actually
+been actively exploited in the wild by
+an AP and it had been a zero day when
+they were exploiting it which means the
+adversary was uh investing a
+considerable amount of time to identify
+the vulnerabilities and then try to
+attack those assets. Um, so you have to
+at least consider the fact that they may
+have found other zero days in your
+assets and trying to force vendors uh
+original equipment manufacturers into a
+perfect world where they never produce a
+vulnerable device is completely
+unrealistic even in today's uh AI
+enhanced world.
+They part of the reason why Microsoft is
+looking at trying to replace all of
+their security re researchers with AI is
+because the systems are actually quite
+capable of doing the scut work that no
+human would want to do. They can look
+for conditions uh poorly written code
+and run it against thousands of the
+individual trees and they will find
+every instance where that weird edge
+case is applicable. And so there is
+we're at a nobody's really talking about
+it publicly right now. But we're at a a
+crossroads where people are finding it's
+it's been a bit of a dry spell since
+like 2013, 2014, 2015. All the good
+bugs, if you talk to researchers, all
+the good bugs have been found there.
+People are finding hundreds of bugs on
+the weekend. And right now a fair number
+of them are actually turning them into
+bug bounty programs because they're
+making a lot of money on the side. But
+you have to be concerned that at least
+some people using the tooling are
+finding bugs and not disclosing them. So
+what do we do with this? Well, I would
+propose to you that we can actually do a
+much better job calculating capability.
+We just don't. Um, and so similar to
+talking about quantifying impact, being
+able to calculate capability is a much
+better place to start when you're trying
+to understand what the potential risk
+is. Coupled with that and the fact that
+we do track a fair amount of
+vulnerability information to include um
+known exploited vulnerabilities
+specifically in the Kev, if you're not
+familiar with that, DHS says it
+publishes a list of uh vulnerable assets
+and the specific vulnerabilities that
+are being exploited in the wild. That's
+that's something you should probably be
+aware of just even if you want to pull
+in a quick quick look when you're
+looking at a version of a piece of
+equipment that you're using.
+So when we talk about measuring the
+susceptibility and really adversary
+capability, we want to be able to
+understand uh capability in three
+domains, not just one. We tend to focus
+on the blue one a lot. That's just the
+fancy thing at the end that people get
+to write about, but a lot of the
+sophistication actually comes in in the
+other areas. So if you talk about some
+of the most wildly successful campaigns
+that didn't um result in a an obvious
+boom at the end of them things like
+Solar Winds or the Hafneium campaigns
+where you're talking about hundreds of
+thousands of victims there is a lot of
+intelligence that goes into the process
+of identifying those technical targets
+those enabling technologies that give
+the adversary access to the most number
+of downstream resources. And that really
+is a difference between an A team AP and
+a B or C or D team. I'm not going to
+name names because I don't want any of
+their feelings to get hurt, but some of
+these people are pretty much just using
+Showdan to identify resources on the
+internet, crossorellating it with the
+KEV, and then writing exploit code all
+with an LLM. And I can tell you they're
+doing that because I run the
+experiments. It's totally doable. So,
+it's extremely doable even with regards
+to just using um publicly available
+open-source non-closed
+models. And these are not sophisticated
+models. These are not expensive models.
+And these are models that can be run on
+your laptop.
+So, within that space, one of the things
+that we've been really advocating for
+over the last uh couple of years is is
+really trying to unpack what does it
+mean to have a real threat? um what does
+it mean to identify the capabilities and
+how do you compare it against your
+assets to do that we and you know kind
+of the hidden illusion in the title here
+we use something called infrastructure
+susceptibility analysis which I'm
+highlighting a little bit here but I'm
+not going into great depth but if you
+want to see other presentations or get
+other content on that we have a lot of
+material but you're really trying to
+understand what has happened in the past
+and where the adversary either is going
+or could reasonably go based on the
+technology I've been a cyber threat
+intelligence for a long time. Um, in
+cyber threat intelligence, the most
+underrated skill is a market trend
+analysis. Understanding where the
+vendors, original equipment
+manufacturers, where the market demand
+is going because almost every time that
+I identify a new opportunity for an
+adversary and I go check, they've
+already been there. I like to think that
+I'm a pretty good technical targeter,
+but I am not faster than they are. Uh,
+which is a little bit disappointing and
+humbling. But the point is you can
+almost guarantee as you're developing
+these technologies, as you're
+implementing them into your environment
+that somebody else will also have
+already looked at that stuff. And so you
+should really dawn that kind of mindset.
+What am I really giving away here? And
+it do the costbenefit analysis. I'm not
+going to say don't implement the
+technology. Implement the technology,
+but implement a contingency plan and a
+fail safe for when it becomes
+unavailable.
+And that really goes back to
+understanding your technology
+environment, what you're using the tech
+for more than what it is. Um although
+there is something to be said for the
+latent features problem that we
+sometimes have in operational technology
+because there are a fair number of
+actors that just leverage the tech as
+intended to their advantage. Um those
+are kind of solid B actors. you know,
+they're not really good at targeting,
+but they know how to use a third party
+library off Git GitLab to or GitHub to
+be able to write a parser to send
+commands to field equipment. Yes, those
+people. Um, that's actually much more
+common these days than the elegant
+attacks that are actually going after uh
+strategic or critical assets like your
+safety instrumented systems.
+So, there's a lot of parts and pieces
+that you can pull into this. And while
+ISA kind of lays out a pathway to do it,
+I highlight this not necessarily to say
+you should use ISA. Use ISA if you would
+like, but kind of understand that you
+don't have to wait on only the past
+details. You don't have to wait for a
+perfect representation of an attack
+against somebody in your industry in
+order to learn from other activities. So
+look at what's been done in the past,
+bring it together, see how it could be
+done, and and use a little bit of uh
+creativity in how you're putting
+together the chains.
+When we're talking about what the future
+holds, we really need to be thinking
+more along the lines of emergency
+situations, more and more organizations
+are kind of promoting things along the
+lines of and this does not work in every
+industry and every application. But I I
+know for example uh some people work
+primarily in the water sector. They have
+this one up probably on everybody else
+where they can practice things like a
+day without SCADA. Now if I were to say
+that in a refinery, they'd be like, "No,
+I'm not going to practice that." But but
+it's a good mental exercise because
+there is usually a lot of technology
+that you don't need in order to do the
+bare minimum survivable activities. So
+uh something to keep in mind. Oh, and
+one other kind of funny thing about
+this. So this is actually more common in
+uh oil and natural gas industry than
+anything else, but being able to segment
+or sever connections between your
+networks to include different levels of
+criticality. if you're thinking kind of
+uh almost extended Purdue ISA modelesque
+things but if you think about your
+enterprise networks your business
+networks your DMZs
+your core uh operating network and then
+probably something that you put the
+engineers on that's not operational
+maybe it's testing I mean you can see
+how you have this kind of complicated
+web of interfacing uh most of those
+things do not need to be connected in
+order for you to survive or to do your
+basic bare minimum operations and you
+should consider what the levels of
+separation should be and how quickly you
+can implement severing those
+connections. Um some companies refer to
+it as a uh isolation protocols. Um
+it's it's worth looking into. Uh and
+there's more and more technology to be
+able to implement this. And one of the
+things that I'm kind of investigating is
+the degree to which you can proactively
+uh apply this or set the conditions such
+that the machine speed implementation of
+something like this could be done very
+very quickly because when we talk about
+kind of that that time disadvantage
+right now that's slightly favoring the
+adversary. I don't think it will favor
+them forever. By the way, I'm kind of
+optimistic. The problem with the AI
+based technologies is we are shortening
+the window of time where you have the
+ability to make key defender actions. So
+we want to go uh we want to try and
+change the scale slightly, give you as
+much time as possible, kind of favor you
+the other direction. And one of the ways
+to do that is to talk about different
+types of innovative defense.
+So the I kind of alluded to this
+already, but when you talk about worst
+case scenarios, we have that uh tendency
+to look at past attacks, which is good,
+but you don't necessarily need to stop
+there. If you're talking about what's in
+the realm of the possible, there's no
+reason why you can't identify,
+particularly if you're talking about the
+endstage worst effect, just the worst
+case thing that could happen to you.
+Don't worry about the details about how
+people get onto the system. There's
+always a way that somebody gets onto the
+system. Um, there's always a person that
+gets paid off. There's always a vendor
+somewhere that touches a thing. There's
+always a supply chain attack. The point
+is that is less significant than
+understanding what the worst case day
+would be in your environment and what
+assets being lost make up that worst
+day. There are um there's more and more
+language kind of directing people to do
+this. Uh some of it is kind of dark in
+terms of like the the premise and at the
+far end you might call it persistent
+engagement. You know you got to assume
+the adversary is constantly trying to
+get in and eventually they'll be
+successful. The other one is kind of
+crafting systems engineers uh engineer
+networks and uh assets in such a way
+that they actually don't care if they
+get a certain amount of bad data or they
+have a certain amount of technology
+that's been compromised. So there's more
+than one way to do this, but one of the
+common and popular ways and kind of
+safety critical applications is to have,
+for example, voting blocks between uh
+controllers that are calculating values
+that go into making command decisions.
+So if you have three of these units,
+it's much more complicated for an
+adversary to compromise, particularly in
+a synchro synchronized attack, even with
+AI. But be able to compromise those
+three simultaneously is not very viable.
+But if you have a two to one voting
+scheme, even if one of those values or
+one of those uh inputs is incorrect for
+whatever reason, the system should be
+able to survive through that no problem.
+So that's there's some language and uh
+some work that's kind of this concept of
+surviving on a diet of poison fruit, but
+really understanding that this is a
+contested environment and the assets
+need to be built accordingly.
+So when we talk about removing the
+adversary advantage, we're really
+talking about uh trying to change the
+environment that enables their cyber
+operations. So severing the connection
+between networks is one way. Making
+resources that they're using to target
+or uh move laterally through your
+network unavailable is also another one.
+I remember talking to a utility owner at
+one point and uh you know, I thought
+this was so clever. you spent all your
+time trying to warn people about the
+imminent doom of like a specific
+vulnerability and people actively
+exploiting it. And this this uh utility
+said quite logically, you know, we have
+like 15,000 of those firewalls. Um we're
+not going to patch them, we're just
+going to rip them out like like they
+actually had already pre-prepared. They
+actually had a backup. Um, so you'll see
+that too where people have a different
+vendor technology that they can rep
+either replace or just switch over to
+the alternative path. And that's
+becoming more and more common. Like it
+doesn't necessarily make sense in every
+case to patch your systems or to kind of
+run around and test the functionality of
+some of your configuration setting and
+your firewall rules. But if you're
+concerned about kind of an imminent
+event and the government, for example,
+is requesting that you patch everything
+within a three-day window, that becomes
+very challenging.
+So, the other thing that is kind of uh
+key worth pointing out here, and I only
+have a couple of these in the deck, but
+when you talk about the most likely
+paths to access key resources in your
+environment or where the weak link is in
+your process flow, more and more
+adversary activity is targeting those
+suppliers, those either technology
+providers, original equipment
+manufacturers, or other service
+providers that have a lot of footprint.
+They're servicing not just your company,
+but the company down the street. They're
+servicing hundreds of thousands of
+different vendors. But when you talk
+about trying to limit the availability
+of those assets for compromise, being
+really restrictive in terms of what
+things get put into your environment,
+even from like what the vendor is
+allowed to plug into, is worth
+considering. Not every vendor is pro
+this for obvious reasons. Um, but it is
+something that from a contractual
+standpoint you should look at and you
+should definitely consider your transit
+and cyber assets or like the equipment
+the field equipment that's being used to
+configure your assets in the field.
+If you change the format and design of
+those systems, for example, by
+implementing hypervisors on assets that
+you control, hardened laptops, then it
+really makes it difficult for the
+adversary to be able to survive on those
+assets and compromise your equipment. If
+they do compromise your equipment,
+theoretically then they would be limited
+to one session. It's something we did uh
+doing criminal underground work where
+you your session just got blasted at the
+end of the day. So even if you'd
+successfully compromise yourself with uh
+nine uh root kits uh streaming movies
+from Russia, you would not theoretically
+none of those would get onto the the
+bare metal unless they could break out
+of the hypervisor. So the point here
+really is about limiting the damage.
+Even if you have a singular asset or two
+that's been compromised because that
+singular transit cyber asset was
+successfully compromised and something
+happened, theoretically you refresh the
+system quickly and you don't have the
+same piece of equipment infecting
+hundreds or over time potentially
+thousands of units of a thing.
+Uh more and more work going into this.
+This is kind of newagy in some regards,
+but a lot more companies are looking at
+what does it mean to have in a dynamic
+environment. When you create a payload
+or you create a capability and you put
+it into a critical infrastructure
+environment and you want it to be
+strategic, what you're really saying is
+I want to preposition and I want it to
+work in the future. Dynamically changing
+the environment breaks all sorts of
+things like command and control channels
+or triggering which may not be state or
+conditionbased. Everybody always talks
+about like that the uh ticking time bomb
+like that there's there's some date in
+the future. That's that's really not
+what you're worried about here because
+there's no utility or value in spending
+that much money developing capability
+and then just having it go off on a
+random Tuesday. Things have to be
+synchronized and they have to be
+controllable for them to be valuable as
+cyber weapons. So, anything that you can
+do to uh reframe or reorient the network
+requires just an uptick in the adversary
+being able to relearn everything in
+order to pull off those attacks.
+So what we're really talking about here
+and and something I want to pose to
+everyone is that there is a way that we
+can one understand what the minimal A
+operating requirements are for our
+systems, two implement technologies that
+may or may not uh start to favor you
+over the adversary, and three kind of
+allow us to survive in kind of a
+degraded state. A lot of this stuff was
+actually proposed originally as part of
+the Shields Up campaign, which was
+supposed to be a temporary condition at
+some point, but then turned it a bit
+into a marketing campaign, but but the
+idea was valid, right? So, if you had
+concerns um if you had a period of time
+where you were worried about an imminent
+threat, we'll say for the purpose of
+this conversation, you're worried about
+increased uh tensions over a 3 to four
+week period. What would you implement in
+your environment? What policies and
+procedures would you put in place? And I
+think being able to understand not only
+what those steps would be, but where the
+pain points are or the break points and
+what you'd be able to manage is is kind
+of key. Uh in 2016 and postmortem
+analysis after the Ukraine events in
+2015, there was a lot of conversation on
+the electric grid about whether or not
+any of the the mitigation the
+mitigations that worked after uh the
+boom happened in Ukraine would work
+here. And the general consensus was no
+because we don't have the ability to
+segment our electric grid or operate
+manually the way that they did. They
+just didn't have they didn't trust the
+technology anymore. So they just stopped
+using it. And there's there is a
+possibility that you can do that in your
+organization. I've talked to certain uh
+pipeline transport companies that can
+pull that off. I've talked to others
+that don't feel comfortable being able
+to do it. But proactively asking the
+question is the first step to figure out
+what the best way forward is to
+implement some of these technologies for
+your survivability.
+Train. That's the last thought. Like no
+matter what you're going to do, you need
+to be able to one have a plan, but two
+train on it because uh without the
+training, there's kind of a panic thing
+that happens. So be sure that people are
+cognizant of that and and kind of really
+working through all the problems because
+you'll identify the kinks that way and
+be able to smooth it out a little bit.
+works more effectively.
+And with that, I'll see if there are any
+questions.
+>> Sarah, thank you for your talk. It was
+fantastic. Um, but uh I would like to
+take you to every one of the asset
+owners that I actually have to have you
+do the same speech. The biggest problem
+we've always found is that the
+disconnect between the engineering side,
+even though I'm part of CIE with INL, um
+getting the engineers just to come to
+the table just to even talk to the cyber
+people anyway because it just seems so
+ownorous. Uh the only way we've been
+able to do it is get the attorneys to
+actually say you've got to do this. And
+that does fly in some places and it
+doesn't. And then of course you have the
+really big companies that are completely
+uncomplicated like Selines, which
+doesn't even have automation. So you can
+even talk to them about it even though
+there's a few things that they just
+don't realize that are automated. Uh
+getting the into those places is very
+very tough just because of uh the
+political stuff. So what would you
+suggest politics-wise that we can
+actually do with some of those kind of
+companies?
+>> Yeah. So I would say the first thing
+that I've seen work most successfully is
+um it's not my favorite, but I'm going
+to throw this out anyway. Uh the places
+where there's a lot of resistance, it's
+the easiest way to overcome the
+resistance is having an advocate.
+usually at the upper levels. Now, that
+the problem with that is people have to
+be really uh hardcore about what does it
+mean? Like if you I've worked with
+utilities and they were not towing the
+party line, so they basically fired the
+people in the organization that were not
+uh working with us, which is is pretty
+cutthroat, but under the right
+circumstances, I mean, I I guess I can
+understand it. I think more
+realistically, um is really getting on
+the good side of the engineers. if the
+engineers aren't going to work with you,
+you would definitely have a a critical
+issue because you're not going to
+necessarily have the ability to get the
+data you need to even understand what's
+going on there. But I don't know that I
+would be worried about the digitization
+piece in the sense that most of the
+engineers
+um are pro the engineering groups being
+in charge of the survivability
+solutions. So there's actually a lot
+less resistance. Um I've seen that
+working in multiple utilities where
+people actually thought that going to
+the IT teams IT teams first they'd
+actually got responses like well the OT
+engineering is never going to let you do
+this and then they go to the engineering
+team and they would be like this is a
+great idea we definitely should do this.
+So I think the real issue is kind of
+understanding where the friction points
+are um and why there's hesitancy. So a
+lot of people have hesitancy on the
+engineering side because they're busy
+and overworked which is difficult to
+overcome. Um the other part of this
+though is not seeing value but
+understanding what their challenges are
+um and then lumping those two things
+together in a way that's mutually
+beneficial is generally successful. So,
+if they need funding for a pet project
+that they've been advocating for and
+it's reasonable that that pet project
+would increase the survivability of the
+organization, that is almost always a
+way that helps. Um, I've also worked
+with companies that were pretty hesitant
+to give us the details on some
+architectures that frankly didn't look
+very good. Um, and it come to find out
+there's almost always somebody in the or
+that's just been disenfranchised because
+they were complaining about the same
+thing. And so they actually are really
+excited when you show up because they're
+like, "Yes, somebody else is going to
+talk about this for me."
+I I guess we have one minute.
+Uh just wondering if the software
+defined networking meant to make it
+harder for adversaries to gain an as uh
+what the network layout is. Would AI
+compromise the effectiveness of that in
+your opinion?
+>> So um an adversaries implementing AI
+could learn your network quickly. The
+problem is that they would need to be
+actively collecting data on your
+environment. So, is there a version of
+this when an adversary would deploy a
+capability into what's called gray
+space, but like onto your victim network
+and then try and keep tabs on your
+network configuration? Yes, that's
+theoretically possible, but the overhead
+from a cyber operation to be able to
+pull that off at scale is is makes that
+challenging.
+>> All right, I know we're uh close on
+time. So, I heard you talked a lot about
+how AI is going to make the opportunity
+cost to try to target more people go
+down. What do you think about using AI
+to increase the impact since like
+programming PLC's, analyzers, and stuff
+like that isn't common knowledge, but it
+can become more approachable with AI.
+>> Uh yeah. So, I I think that that that
+ship has already sailed. definitely
+using that to um you know compromise and
+understand that architecture develop
+capabilities to be deployed against
+PLC's they still have to get in position
+so one of the reasons why the making the
+impact worse is more achievable at scale
+with AI is because there's a subset of
+attacks that are and there was actually
+just uh one that was presented at S4 and
+I'm going to blank on the name but it
+was uh inverterbased so if you look for
+optive optiv
+and
+Uh the other gentleman is Brian Foster.
+You can see one of those. So it's the
+the challenge for impact the most
+devastating impacts come from being able
+to have kind of these edge conditions
+that are particularly problematic from
+an engineering perspective. The
+compromise of a single PLC is kind of
+insignificant in terms of the
+consequences. So the challenge you have
+to the scary scenario is being able to
+compromise all those PLC's. So I guess I
+would ask are your assets centrally
+managed in such a way that that is
+viable or do you have a vendor that's
+touching all of your stuff and it's
+usually that second one because people
+generally don't network all of their
+PLC's together because that's bad
+architecture.
+>> Yep.
+I hunt those people down indiv
+individually.
+But yeah, it's a it's a working problem.
+So I'm getting the the death cards in
+the back. So, I'm going to Thank you.

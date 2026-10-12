@@ -1,0 +1,793 @@
+ABOUT
+================================================================================
+Title: Maritime: Compliance Risk Trumping OT Cyber Risk
+Author/Channel: S4 Events
+Channel URL: https://www.youtube.com/channel/UC5MdLu7ji_eyGiTfigk75lQ
+Video URL: https://www.youtube.com/watch?v=D5C8dYZwoVs
+Video ID: D5C8dYZwoVs
+Published: 2026-10-01
+Duration: 23:46
+Views: 79
+Likes: 3
+Comments: Unknown
+
+Description:
+OT security has sprung to life in the Maritime Sector. While security risk is a driver, the bigger impetus is coming from new OT security regulations at the national and international level.
+
+Michael provides an overview of the regulations, how they will be enforced, and the early results on how the Maritime Sector is responding.
+
+Subscribe to Dale’s ICS Security: Friday News & Notes email here:
+https://friday.dale-peterson.com/signup
+Check out S4x27. Feb 8 - 11 in Tampa:
+https://s4xevents.com
+
+
+MACHINE PROCESSED DATA
+================================================================================
+OpenAI model: gpt-5.6-luna
+
+# Maritime: Compliance Risk Trumping OT Cyber Risk
+
+## Authors, credentials, affiliations, and contacts
+
+- **Author/Channel:** S4 Events  
+- **Presenter:** Michael — surname, credentials, role, and affiliation were not provided in the supplied material.
+- **Credentials:** No author or presenter credentials were provided.
+- **Contact details:** No direct author or presenter contact details were provided.
+- **Related links provided:**
+  - S4 Events YouTube channel: https://www.youtube.com/channel/UC5MdLu7ji_eyGiTfigk75lQ
+  - Video: https://www.youtube.com/watch?v=D5C8dYZwoVs
+  - Dale’s ICS Security newsletter: https://friday.dale-peterson.com/signup
+  - S4x27 event: https://s4xevents.com
+
+## Summary
+
+This presentation examines how maritime organizations are prioritizing regulatory compliance over the more uncertain and probabilistic risk of operational-technology (OT) cyber incidents. The central argument is that, although cyberattacks against maritime OT remain a serious concern, compliance failures produce more immediate, measurable, and enforceable business consequences.
+
+The presenter places this issue in the context of major maritime disruptions, including the loss of power associated with the **Dali** incident and the grounding of the **Ever Given**. These events were not described as cyberattacks, but they illustrate the scale of operational and economic disruption that maritime regulations are intended to prevent. Cybersecurity requirements are increasingly being incorporated into the same compliance structures governing vessel safety, certification, and operation.
+
+A key example is a ransomware incident affecting a vessel’s business systems in February 2019. The operational systems were reportedly not affected, but the vessel was detained for approximately three days while authorities conducted a cybersecurity investigation. The presenter uses this example to show that even when OT systems continue operating, weak cyber controls can still create substantial operational losses through detention, investigation, restoration, and reputational consequences.
+
+The maritime sector is undergoing an accelerated regulatory convergence. The presentation highlights:
+
+- **IACS UR E26**, concerning the cyber resilience of ships.
+- **IACS UR E27**, concerning cyber resilience at the level of onboard vendor systems.
+- **U.S. MTSA cybersecurity requirements** for U.S.-flag vessels and facilities.
+
+According to the presentation, UR E26 applies to new-build ships contracted after July 1, 2024, while the MTSA requirements were issued in January 2025 with implementation extending through July 2027. The scale is described as involving tens of thousands of vessels and facilities.
+
+The regulatory model distributes responsibility among ship owners, shipyards, vendors, system integrators, classification societies, flag states, and port-state authorities. This creates a practical challenge: asset owners may be accountable for the vessel’s operation but lack direct control over how cybersecurity requirements are designed and implemented during construction. The presentation emphasizes that shipyards, vendors, integrators, and certification bodies are themselves adapting to relatively new cybersecurity responsibilities.
+
+The presenter argues that compliance risk dominates executive decision-making because it is easier to quantify than cyber risk. A compliance failure can lead to audits, detention, delayed movement, loss of registration, loss of class certification, port bans, civil or criminal penalties, commercial penalties, and reputational damage. By contrast, cyber risk involves uncertainty regarding whether an incident will occur, who will cause it, how long recovery will take, and what the total cost will be.
+
+The presentation concludes with an open question: whether the maritime sector’s long-established compliance-driven safety model can be applied effectively to cybersecurity. The presenter notes that the existing maritime compliance regime has developed over approximately a century, while current cyber regulations took about a decade to enter effect. It is therefore uncertain whether the same model can adapt quickly enough to address evolving cyber threats.
+
+## Technical innovation and authors’ ideas
+
+The material does not present a new cybersecurity product, algorithm, protocol, or experimental technique. Its main technical contribution is an analytical and implementation-oriented framework for understanding maritime OT cybersecurity through the interaction of:
+
+1. **Regulatory compliance**
+2. **Vessel and facility engineering**
+3. **Vendor-system security**
+4. **Operational maintenance**
+5. **Certification and enforcement**
+
+The presentation’s technical ideas are primarily about organizing cybersecurity requirements across the maritime system lifecycle—from system design and ship construction through commissioning, operation, maintenance, testing, and regulatory inspection.
+
+## Key technical ideas
+
+### 1. Treat cyber resilience as a vessel lifecycle requirement
+
+The proposed regulatory structure requires cybersecurity to be addressed throughout the vessel lifecycle rather than added after deployment. The presentation identifies several lifecycle artifacts and activities:
+
+- Basic risk assessment
+- Asset and system inventory
+- Network diagrams
+- Network zones, conduits, and firewalls
+- Cybersecurity design description
+- Test plans
+- Cyber-resiliency plans
+- Policies and procedures
+- Training
+- Incident-response planning
+- Change management
+- Ongoing maintenance and operation
+
+The design documentation is intended to remain useful throughout the life of the vessel.
+
+### 2. Separate vessel-level and system-level responsibilities
+
+The presentation distinguishes between:
+
+- **UR E26:** Cyber resilience of the overall ship.
+- **UR E27:** Cyber resilience of individual onboard vendor systems.
+
+This creates a layered security model in which vendors provide systems that are secure by design, while shipyards and integrators securely connect and configure those systems within the vessel’s broader architecture.
+
+### 3. Use network segmentation through zones and conduits
+
+A vessel network is expected to use defined zones, conduits, and firewalls. This is presented as part of the vessel-level security architecture and is linked to IEC 62443-related requirements.
+
+The intended structure is:
+
+- Identify systems in scope through risk assessment.
+- Organize systems into appropriate network zones.
+- Control communication through conduits and firewalls.
+- Document the resulting architecture.
+- Test the implemented controls.
+
+### 4. Require secure-by-design vendor systems
+
+Under the E27 concept, vendors are expected to deliver systems with supporting cybersecurity evidence, including:
+
+- Asset inventories
+- System network diagrams
+- Software-development lifecycle documentation
+- Incident-response plans
+- Alignment with most requirements in IEC 62443-3
+
+The stated objective is for systems to arrive onboard secure by design and then be integrated securely by the shipyard.
+
+### 5. Validate security controls through testing and certification
+
+The framework includes formal testing and third-party verification. The presentation describes:
+
+- Test plans to demonstrate that controls work
+- Technical verification by classification societies
+- Class type approval for vendor systems
+- Annual testing or verification of continuing compliance
+
+This creates a chain from engineering requirements to documented evidence and external certification.
+
+### 6. Combine technical controls with organizational preparedness
+
+The MTSA requirements described in the presentation extend beyond technical defenses. They include:
+
+- Mandatory incident reporting to the FBI, Coast Guard, and CISA
+- General cybersecurity training
+- Additional training for designated incident-response personnel
+- Cybersecurity plans with 13 sections
+- Penetration testing once every five years
+- Incident-response plans
+- Drills and exercises, including exercises with port partners
+- A named designated cybersecurity officer for each vessel or facility
+
+The presentation therefore frames cyber resilience as an organizational operating capability, not only a network-security problem.
+
+### 7. Recognize multi-layered maritime enforcement
+
+The maritime enforcement model has three main layers:
+
+- **Flag states:** Register vessels, conduct annual compliance audits, and may revoke registration.
+- **Classification societies:** Perform technical verification, certify systems, and may withdraw class certificates.
+- **Port-state control:** Inspect vessels entering foreign ports and may detain, delay, or ban vessels.
+
+The technical security program must therefore satisfy multiple authorities that may interpret the requirements differently.
+
+### 8. Address the gap between regulation and implementation guidance
+
+A major implementation issue is that regulations often state what must be done without fully specifying how to do it. The presentation identifies unresolved questions, including:
+
+- How the Coast Guard will define a penetration test
+- How different classification societies will interpret the requirements
+- How older vessels and facilities will meet new requirements
+- Whether retrofits, waivers, or equivalencies will be necessary
+- How enforcement will actually be applied
+
+The result is a transitional environment in which some organizations are implementing early while others are waiting for more detailed guidance.
+
+### 9. Recognize interoperability and certification inconsistency
+
+Vendors serving multiple classification societies may face different interpretations of the same requirements. The presentation identifies the absence of a streamlined certification program as a major challenge. This could require vendors to adapt evidence, testing, or implementation practices for different certification bodies.
+
+### 10. Use compliance consequences as the immediate business driver
+
+The presentation’s overarching idea is that compliance creates a direct operational-security linkage:
+
+- Loss of registration can prevent a vessel from operating.
+- Loss of class certification can prevent sailing.
+- Port-state findings can lead to detention or movement restrictions.
+- Public deficiencies can damage the standing of flags and classification societies.
+- Commercial customers may impose requirements exceeding the legal minimum.
+
+Consequently, maritime organizations are currently directing budgets and executive attention toward compliance deadlines, even when the underlying motivation is broader OT cyber risk reduction.
+
+
+TRANSCRIPT
+================================================================================
+Transcript source: English transcript (automatically generated)
+
+[music]
+Now, if you don't work directly in
+maritime, you probably experience our
+industry in one of two ways. When that
+thing that you ordered gets delayed, or
+when something catastrophic happens.
+Now, we've all seen the headlines. The
+motor vessel Dolly, who hit the uh
+Francis Scott Key Bridge in Baltimore,
+Maryland, where I live, um crumpled that
+bridge like it was a Lego set. lost
+power, hit the bridge, um
+hundreds of millions of dollars to to
+respond to that incident, took that port
+out of commission for months. You may
+remember the motor vessel Evergiven who
+grounded and blocked the Suez Canal for
+six days
+uh tens of billions of dollars in impact
+to global trade. And I bring these
+incidents up because the burden of
+compliance in maritime is very heavy and
+for a good reason, right? We want to
+prevent these type of things from
+happening. Now, the Dolly in Evergiven
+was not the result of a cyber attack,
+although there was lots of fun
+commentary on the internet about it. Um,
+but the reality is today the
+requirements for OT cyber security are
+falling under that same compliance
+umbrella, which means if you fail to
+meet compliance, there can be serious
+consequences. Your operations can be
+stopped. uh your certific certificates
+to operate your vessel can be taken
+away. So the question lies you know we
+have there hasn't been a significant
+cyber incident of that magnitude as the
+dolly or the ever ever given um but the
+compliance risk is real. So where we are
+today does compliance risk trump where
+we're at with OT cyber security risk
+and because compliance updates can be a
+bit boring I want to start off with a
+little roleplay. I don't need you to
+actively participate but I want you to
+envision this uh from an asset owner
+perspective. So imagine for a moment you
+are the owner of a very successful
+shipping company been operating ships
+and building ships for 40 plus years. Uh
+the service that you provide is vital to
+the world's economy. So, you got the
+ship building process wired, right? And
+as you're sitting down, you're reviewing
+the design specifications for your new
+$500 million ship. Uh, the shipyard
+says, "Hey, as you're aware, there's new
+rules for maritime cyber security, and I
+need you to select your cyber security
+package. Would you like the basic
+version, the plus version, or the super
+premium pro version?"
+And so, you're a responsible ship owner.
+So, you say, "Of course." Um, I know
+there's new requirements and I know
+they're focused around OT cyber
+security.
+Um, I've implemented some policies and
+procedures in my fleet as per the IMO
+requirements back in 2021. Uh, and I
+have an excellent enterprise IT security
+team, but listen, I don't really have
+the team or the expertise to implement
+these requirements. So, shipyard, please
+tell me how this is supposed to work.
+Shipyard says, you know, that's okay. As
+the requirements are written, it is the
+shipyard and the vendors and the system
+integrators responsibility to implement
+these requirements. You see, okay, good.
+Well, shipyard, you have lots of
+experience doing this type of work,
+right? The shipyard says, well, you
+know, these are new requirements for us
+as well. We don't typically have to do
+this type of work in the shipyard, but
+don't worry, we're hiring some experts
+and we're training up our folks and
+we'll make sure we get all these things
+implemented for you. And when the ship
+is commissioned, we'll deliver you all
+the documentation, all the drawings, uh
+all the packages. So then you can take
+that and maintain and operate that
+throughout the life of the vessel.
+You say, "Okay, well, how do I know uh
+the work that you do that I'm going to
+pay you to do in a shipyard to implement
+these requirements are going to work?
+They're going to be successful. They're
+going to prevent uh my vessel from
+getting a cyber attack." The shipyard
+says, 'Well, don't worry about that
+because the certification bodies that
+certify your ships to operate from a
+safety and engineering perspective,
+they're going to come on and they're
+going to test everything before we
+deliver you the ship and everything will
+be fine. [snorts] And you say, "Okay,
+well, obviously these certification
+bodies have lots of experience doing
+this type of work, right?"
+And shipyard says, "Well, this is this
+is fairly new to them as well, but don't
+worry, they're hiring lots of experts
+and you're bringing in some people and
+[snorts] everything's going to be just
+fine."
+So, you can imagine yourself starting to
+feel like, you know, this young lady and
+captain on the screen, like, hey,
+there's these new requirements. I don't
+have full control over how these are
+going to be implemented. Uh, and these
+are real conversations happening right
+now. One more thing, imagine you're
+having that same conversation
+conversation with four different
+shipyards. One in China, one in Korea,
+one in Singapore, and maybe somewhere
+over in Europe because you're building
+lots of ships. So, it's a difficult
+situation.
+So, what's happening in maritime?
+Maritime is experiencing the regulatory
+convergence in cyber security that many
+other sectors have had to go through.
+This one is a little more accelerated.
+Um we're looking at three years from the
+start to implementation. Um we'll talk
+about all these in a little more detail.
+The IAX requirements UR26 and E27 that's
+international association of class
+societies not to be confused with ISA
+IEC definition of Ajax but these are
+hundreds of security requirements that
+have to be implemented at the new built
+phase and you have the MTSA cyber
+security requirements for US flag
+vessels and facilities. These came out
+in January of 2025.
+Um, and the implementation period runs
+through July 2027.
+The scale of this is huge. Uh, we're
+talking tens of thousands of vessels and
+facilities operating all across the the
+US and all across the globe. So, what is
+the difference? You know, you look at uh
+compliance regimes like NERK SIP, you
+know, that took close to a decade to
+mature. TSA pipeline, you know, took
+three plus years to evolve. And there
+really wasn't much teeth in the
+compliance. Um, letters of warning, some
+small fines here and there. [snorts] And
+we'll talk about maritime uh really has
+some teeth. Uh, it can really stop your
+operations dead in its tracks. And we'll
+talk about why that happens.
+So, both risks are real, right? We know
+that there's incidents happening in
+maritime. Um, I like to talk about this
+one that happened in February 2019. I
+happened to be on active duty at that
+time. And so when a vessel comes into
+port in the US or any other major port
+on the globe, a local pilot will get on
+board. The job of that local pilot is to
+safely navigate that vessel into port
+has all the local knowledge. They'll get
+on board and they'll ask basic
+questions. Um are your navigation
+systems running okay? Any engineering
+problems? Any safety or health issues we
+should be aware of?
+Well, in this particular case, uh that
+vessel was totally taken over by malware
+on its business systems. Uh ransomware
+all over the ship that triggered a
+massive response and this is very public
+uh re received a lot of public uh press
+coverage. Um they had DHS SIZA on board,
+Coastg Guard cyber protection teams, uh
+FBI, uh New York City cyber incident
+response team. They held that vessel for
+probably two or three days at Anchorage
+and they did a full cyber security sweep
+of that ship. Uh they found there was
+basically no cyber security controls in
+place.
+Luckily uh the ship could operate. None
+of the operational systems were
+impacted. It was purely on the business
+systems.
+But if you notice what was the
+operational risk? The ship got detained
+at Anchorage for 3 days. Now of course
+you had to respond. you had to restore
+your systems, but the real money came by
+not that ship not being able to operate
+for three days. All those teams on
+board, all the coverage and the press
+that came out. Um, and you know, this
+has been happening for a long time. Um,
+maritime cyber incidents just never had
+to be reported before. So, no one ever
+heard about them. And that event in
+particular kicked off a lot of the
+regulations that we're going to talk
+about today.
+So the compliance calculation, right? As
+we talked about, it's very easy to
+calculate your operational losses from a
+financial standpoint when it comes to
+compliance. You know how much it's going
+to cost if your vessel gets stuck in
+port and you can't make that next
+movement or that next shipment. Uh that
+number 50k to 100k uh daily revenue loss
+is very low. Think about a cruise ship
+that has thousands of passengers on
+board uh and they miss that cruise
+movement. So, they got to put everyone
+up in hotels or change flights for
+everyone. Um, if you're chartering for
+like a large oil oil and gas company and
+your ship can't operate, there's going
+to be major penalties there.
+So, when it comes, you know, at the
+executive level when you're trying to
+figure out where you put your money and,
+you know, how you're calculating the
+risk, um, it is very easy to calculate
+the compliance cost. The cyber risk,
+it's probabilistic. um it may or may not
+happen. You may um be able to attribute
+uh you know who did it. Um
+recovery costs, you know, you may be
+able to restore quickly or you may be
+down for several days. It's very hard to
+calculate that cost. But when it comes
+to compliance, you can absolutely
+calculate that cost. And that's what's
+motivating a lot of folks right now to
+purely focus on compliance.
+So compliance risk in my opinion wins
+every time. Cyber incidents, it's a lot
+of may. It's a lot of guesswork. It's a
+lot of subjectivity.
+Compliance failures, you know, you're
+going to get audited annually. You know,
+you're going to have random inspections
+when you pull into ports across the
+world. You know, they're going to
+document everything that happens on that
+vessel during that audit. And your ship
+can be stopped or detained or delayed
+movement. So, what is the response?
+you're going to address those compliance
+issues immediately.
+Okay, we'll talk about the the standards
+here for a little bit. So, the UR26
+cyber resilience of ships uh that is
+targeted at new build ships contracted
+um after July 1st, 2024. This is 53
+pages of requirements with references
+out to IEC 62443 and other standards. Uh
+you shall have that basic risk
+assessment that prioritizes what systems
+are in scope for these controls. Uh you
+shall have a a vessel network designed
+with zones of conduits and firewalls in
+place. Uh you shall have a cyber
+security design description that
+documents how everything works uh on the
+vessel so that can be maintained and
+operated through the life of the vessel.
+You need to have a test plan to prove
+out that these cyber controls are
+working.
+uh you have to have a cyber resiliency
+plan with all your policies, procedures,
+documentation,
+um training, incident response criters.
+Um it is a very very heavy lift and
+again as we talked about before a lot of
+that is put on the shipyards and the
+system integrators to put in place.
+E27 is the partner to E26 and that is
+really focused on the vendor systems on
+board. So it's everything we just
+discussed just at a system level. Uh the
+asset inventory, the network diagrams
+for those systems. It requires uh to
+meet most of the requirements in
+624433-3.
+[snorts] Uh full SDLC documentation,
+incident response plans. The idea is
+these systems are delivered on board
+secure by design and then integrated by
+the shipyard in a secure fashion.
+Now on paper these two together work
+beautifully together. You know ideally
+the suppliers and OEMs uh give um secure
+systems by design delivered to the ship.
+The integrators uh network those
+together. They implement network
+monitoring change management. They do
+all the integration. The owners and
+operators then implement their cyber
+resiliency plan um and maintain all
+those controls through the life of the
+vessel. Then the class your
+certification bodies come in play. They
+come out on an annual basis and test and
+make things these make sure these things
+are still working.
+Okay, let's talk about MTSA for a few
+minutes. Uh this is a lot, right? So
+imagine yourself as a vessel owner or
+facility owner. Um over the next few
+years these are the things you have to
+implement. I'll just touch on a few
+things. Uh the first thing is incident
+reporting mandatory incident reporting
+to the FBI, Coast Guard and DHS SISA.
+There's a training requirement that was
+due last month. Uh two key areas there.
+One is a general training um but not
+your standard uh fishing and you know
+don't plug in USBs here more tailored
+training to help understand you know
+what are the actual risks on a vessel or
+at a facility how to identify and
+respond to those risks. Uh the second is
+the key personnel training. So uh
+personnel designated to respond to
+incident at those organizations have
+another level of training uh that they
+had to complete by January 2026.
+Uh moving through up until July 2027,
+every vessel or facility needs to have a
+risk assessment. They need to have a
+cyber security plan. I think there's 13
+sections to that cyber security plan.
+There's technical controls that need to
+be in uh implemented as per the code of
+federal regulations.
+Uh pin testing once every five years.
+um incident response plans, uh training
+and drills and exercises, at least two
+two drills a year and one exercise with
+port partners.
+So, as you can see, it's a it's a lot.
+Um, and if you've ever read the Code of
+Federal Regulations, they're not very
+descriptive, right? It's you shall do
+this, you shall do that. So, Coast Guard
+is slowly trickling out guidance, but a
+lot of owners and operators are
+scrambling figuring out how they're
+going to meet these requirements.
+So let's talk about enforcement. It can
+really feel like alphabet soup at times
+and there's multiple layers in maritime.
+So on the vessel side, you talk about
+your flag states. That's your United
+States, that's your Panama, that's your
+Bahamas. Uh these flag states register
+the vessels for operation and they
+implement national cyber requirements.
+So we talk about MTSA requirements, that
+is a US flag state requirement. uh they
+they do annual compliance audits and
+they can take your registration away.
+Without that registration your vessel
+can't operate.
+The second layer that's your
+certification bodies, your
+classification societies. Um a lot of
+times compliance is delegated from the
+flag states to the classification
+societies. So they'll go out and they'll
+do the technical verification on things
+like uh E26 and E27. they'll ensure that
+the systems that the vendors put on
+board are certified. They'll actually
+provide a class type approval for those
+systems.
+Uh the power that they have, they can
+take away your class certificate and
+guess what? If you don't have a class
+certificate, again, your vessel cannot
+sail. The third layer of compliance is
+what we call port state control. Um
+think of that as your um border control.
+You know, um when you visit another
+country, you go through another
+screening. So this is additional layer
+screening. If your vessel enters a
+foreign port, they have teams that go on
+board and they check for documentation.
+They'll do a walk down of the ship and
+look for safety or security issues. Uh
+they want to make sure that the ships
+they're visiting, uh their ports are
+safe. Um and again, there's 27 different
+portate regimes globally. Uh US probably
+has one of the most strict regimes out
+there, but you know, every nation has
+their own style of port state control.
+And what can they do? They can detain
+your vessel. They can stop your
+operations. They can ban that vessel
+from coming back into port for certain
+safety or security violations.
+So what are the challenges? Um industry
+right now is kind of scrambling trying
+to understand what all this means. Coast
+Guard is working very hard. They're
+putting out frequently uh class
+frequently asked questions. class
+societies are taking those Ajax
+requirements and writing them into their
+class rules and providing guidance on
+what that means from each individual
+class society perspective
+and industry associations are, you know,
+starting to provide training, starting
+to provide assistance to to help meet
+these compliance needs. What we don't
+know is what enforcement is going to
+look like. We do know that there's a lot
+of power in the way that they can
+enforce these regulations, but it just
+hasn't happened yet. Um, there is
+waiverss and equivalencies per US Coast
+Guard rules, so you can apply to get out
+of some of these compliance
+requirements, and they're not cheap. Um,
+the the nice thing about the MTSA
+regulations is all laid out in the
+Federal Register. it's going to cost
+industry close to a billion dollars with
+a B uh to implement these requirements
+across the board. So, we have a gap. We
+have regulations. We have some
+implementation guidance. Um but industry
+right now, even though there's somewhat
+of a good leadin to the compliance
+deadline, um they still fully don't know
+how things are going to be regulated,
+what the actually, you know, what's the
+Coast Guard definition of a PIN test? We
+don't know that yet. Um, so there's a
+lot of waiting and some folks are
+getting ahead and some folks are waiting
+for that guidance to come out.
+So in terms of enforcement, right, it's
+not just fines. Um, you remember the uh
+the Costa Concordia, the ship that sunk
+off the coast of Italy, that captain
+went to jail, right? Because these
+mariners hold licenses, right? There is
+criminal and civil penalties that can be
+levied against them for negligence. Um
+administrative conditions of entry. Uh
+Coast Guard captain of the port has very
+broad authorities to ban vessels from
+coming into port that aren't meeting
+certain requirements.
+um commercials. If you're chartering
+under a large company carrying oil and
+gas, like we talked about earlier, um
+we're seeing a lot of these companies
+are requiring
+um
+companies to even exceed some of the
+basic compliance requirements. And then
+reputational, we talked about that port
+state control regime. This is all very
+public uh and tracked. So, if you're a
+um if you're a certain flag state or if
+you're a certain class society, as port
+state control issues deficiencies and
+findings against you, it's all it's all
+public and they start measuring these
+classification and flags and they kind
+of pit them against each other. There's
+black list, gray list, white list. Uh so
+if you're a flag state or a class
+society and you're not really enforcing
+these regulations, you can get on that
+list and that impacts where your vessels
+can sail.
+So industry response, where are they
+standing right now? Um there is a lack
+of these certified vendor systems for
+the ex requirements. Um the big
+companies are getting ahead of the game,
+but a lot of the smaller and midsize
+companies uh they don't have the teams
+uh or the experience to implement some
+of these requirements.
+Um no streamline certification program.
+Um what is happening is there's
+different interpretations of the
+regulations by different certification
+bodies. So, uh, if you're a vendor
+supplying, let's say, a navigation
+system and you're working with four
+different classification societies, they
+all may be interpreting those
+regulations in different ways. So, you
+can see how that can create a challenge.
+Um, on the MITSA side, you know, we're
+starting to see people to take care of
+those risk assessments. Uh, there's a
+requirement that has a to have a design
+designated cyber security officer, so a
+accountable person by name uh for each
+vessel and facility. that's responsible
+for these cyber security requirements.
+Uh but again, ships are old, some of
+these facilities are old. Um they're
+really not fit to meet some of these new
+requirements. So again, are they going
+to have to retrofit or apply for
+waiverss, equivalencies, etc.
+Facilities are having the same problem.
+Um you know, everyone seems to be um
+meeting the training program
+requirements. the cyber security plans
+are starting to develop that there's
+very little guidance on what that looks
+like besides there needs to be 13
+sections and cover you know the things
+that are in the code of federal
+regulations
+um as you know most people don't have
+good IT and OT asset inventories and of
+course budget's always a question right
+so I'll end with compliance risk is the
+business risk uh at this point in time.
+Um, when it comes to making executive
+level decisions, um, yes, we understand
+there's cyber risk in the industry, but
+the most immediate risk is the
+operational risk posed by these
+compliance deadlines. So, if you don't
+have a class certification, uh, you can
+operate your vessel.
+um if you don't uh if your vessel gets
+detained for port state control um the
+CEO is going to be on the phone asking
+why can't this vessel move. So again
+when it comes to budget um when it comes
+to priorities what we're seeing is
+across the board everyone is really
+focused on these compliance
+uh requirements and compliance
+deadlines. So, I'll leave with an open
+question, right? And I'm a little biased
+because I've [clears throat] worked in
+compliance for a long time. Um, Maritime
+[clears throat] has mastered this
+compliance-driven safety over the past
+100 years. It works. Uh, we still have
+incidents, but the the compliance regime
+really works. But can this same model
+work against cyber security threats? I
+mean,
+these regulations that you're seeing now
+took about 10 years to get into effect.
+So we can imagine trying to change uh
+what is currently written. So is this
+compliance regime going to work or is
+there another is there a better way?
+That's all I have. So questions
+[applause]
+All right, I think we're good.

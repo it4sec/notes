@@ -1,0 +1,1712 @@
+ABOUT
+================================================================================
+Title: Safe Use of AI in OT Environments: Gaining the Benefits Witout the Risks - Christopher Walcutt
+Author/Channel: CYBRSECMedia
+Channel URL: https://www.youtube.com/channel/UCNwDnDnJVtV-_C1RVxurq8w
+Video URL: https://www.youtube.com/watch?v=OnMXWjxad0U
+Video ID: OnMXWjxad0U
+Published: 2026-06-21
+Duration: 46:14
+Views: 30
+Likes: 3
+Comments: Unknown
+
+Description:
+No description provided.
+
+
+MACHINE PROCESSED DATA
+================================================================================
+OpenAI model: gpt-5.6-luna
+
+# Summary
+
+## Title
+**Safe Use of AI in OT Environments: Gaining the Benefits Witout the Risks**  
+*The title contains “Witout” as written in the supplied source.*
+
+## Author, speaker, and credentials
+
+- **Author listed in the About section:** Christopher Walcutt  
+- **Speaker name in the transcript:** Chris Walcott  
+  - The supplied materials use different spellings—“Walcutt” and “Walcott”—and do not clarify whether these refer to the same person.
+- **Author/channel listed:** CYBRSECMedia  
+- **Speaker’s stated position:** Chief Security Officer of Direct Defense, described as a boutique cyber firm working across IT and OT.
+- **Experience stated by the speaker:**
+  - Nearly 30 years in the OT field.
+  - Began on the help desk at Constellation Energy and later worked as a network engineer and network architect.
+  - Helped design an early advanced meter-reading infrastructure in the United States.
+  - Worked on power-plant infrastructure transitions.
+  - Was among the early NERC CIP practitioners and took plants through early NERC audits.
+  - Worked in governance and compliance and incident response.
+  - Ran threat and vulnerability management at SunGard for three years.
+  - States that he has handled more than 1,000 breaches.
+  - States that he serves on approximately half a dozen NERC CIP committees.
+  - States that he is an AWWA subject-matter expert and that his name appears in the J100 water standard.
+- **Other affiliations and credentials:** No formal degrees, certifications, institutional affiliations beyond those stated above, or additional credentials were provided.
+
+## Contacts and links
+
+- **Channel:** CYBRSECMedia  
+  https://www.youtube.com/channel/UCNwDnDnJVtV-_C1RVxurq8w
+- **Video:** https://www.youtube.com/watch?v=OnMXWjxad0U
+- The speaker refers to a LinkedIn profile and an email address shown during the presentation, but the actual LinkedIn URL and email address were not included in the supplied transcript. Contact details were therefore **not provided**.
+
+## Overall summary
+
+The talk argues that AI and large language models (LLMs) can be used safely in operational technology environments, but only when cybersecurity maturity, OT visibility, segmentation, containment, monitoring, and operational control are already in place.
+
+The central idea is that AI should not be introduced as an unrestricted system with broad network access. Instead, it should be treated as a potentially powerful and unpredictable component that must be isolated, monitored, constrained, and integrated through narrowly defined interfaces. The speaker repeatedly emphasizes that organizations should understand their OT processes and data flows before deciding what an AI system may access or do.
+
+The proposed applications include operational decision support, operational efficiency, predictive maintenance, cybersecurity monitoring and correlation, and advanced staff training. The speaker presents these not as autonomous control systems, but as use cases that can benefit from AI-assisted analysis of industrial data, documentation, configurations, and security events.
+
+A major technical theme is the use of local or offline LLM deployments. The speaker discourages sending OT information to unrestricted public services and instead discusses lightweight models and platforms that can operate on local hardware. Organizations can initially deploy such systems in a laboratory or air-gapped environment, then scale them as use cases mature.
+
+The talk also recommends feeding the model organization-specific material—technical documentation, policies, procedures, training materials, vendor documents, and device configurations—to create a model that understands the organization’s particular environment. This can support both operational analysis and customized training.
+
+## Technical innovation and author ideas
+
+The technical contribution of the talk is primarily an applied architecture and governance approach for using AI in OT safely. Its key innovation is not a new AI model, but the combination of:
+
+1. **OT-aware network segmentation**
+2. **Local and offline model deployment**
+3. **Strictly constrained data and system access**
+4. **Baseline-based anomaly detection**
+5. **Controlled integration through APIs and DMZs**
+6. **Use of organization-specific technical knowledge**
+7. **Emergency isolation and incident-response planning**
+
+The speaker’s approach treats safe AI adoption as an extension of established OT cybersecurity practices rather than as a separate experimental technology program.
+
+# Key technical ideas
+
+## 1. Security maturity must precede AI adoption
+
+AI should not be deployed in an OT environment that still lacks basic cybersecurity maturity. Before deployment, an organization should have:
+
+- Visibility into its OT infrastructure.
+- A baseline of normal traffic and system behavior.
+- Appropriate network segmentation.
+- Perimeter controls.
+- Monitoring capabilities.
+- Backups and recovery procedures.
+- A way to rapidly isolate or disable the AI system.
+
+The speaker warns that an inadequately secured AI system could create disruption that is difficult to identify because the organization might not initially realize that the AI itself caused the abnormal activity.
+
+## 2. Understand the OT environment and its data flows
+
+A general understanding that an organization produces power, moves gas, manufactures products, or operates water infrastructure is insufficient. Teams need to understand the specific functions of their SCADA or DCS systems, including:
+
+- Sensors and field devices.
+- PLCs and RTUs.
+- SCADA servers.
+- HMIs and operator consoles.
+- Historians.
+- Data-transformation servers.
+- Manufacturing execution systems.
+- Interfaces to ERP and business systems.
+
+This detailed process knowledge determines what the AI is allowed to access and helps distinguish legitimate process changes from suspicious behavior.
+
+## 3. Use segmentation to create visibility and containment
+
+Segmentation serves two purposes:
+
+- It creates controlled observation points where traffic can be monitored.
+- It limits where the AI system can communicate.
+
+The speaker recommends placing the AI or LLM in its own network segment, VLAN, laboratory, or offline environment. Data should be deliberately transferred to it rather than allowing it to discover and contact other systems on its own.
+
+Possible deployment stages include:
+
+- A separate lab environment.
+- A separate switch or firewall.
+- An air-gapped system.
+- A dedicated OT network segment.
+- A tightly restricted production deployment.
+
+## 4. Establish a baseline before applying AI analytics
+
+AI-assisted anomaly detection depends on understanding normal behavior first. Organizations should know:
+
+- Which PLCs communicate with which devices.
+- What normal traffic patterns look like.
+- How data moves from sensors through control systems and servers.
+- Which systems communicate with external or business networks.
+- What normal equipment values and operating patterns are.
+
+Without this baseline, the organization cannot reliably determine whether an unusual AI finding represents an attack, a process change, a configuration error, or normal but undocumented behavior.
+
+## 5. Use AI for predictive maintenance
+
+Predictive maintenance is presented as a practical use case. AI can analyze patterns involving values such as:
+
+- Voltage fluctuations.
+- Motor or generator RPM.
+- Compressor behavior.
+- VFD measurements.
+- Other equipment and sensor readings.
+
+The goal is to identify early indicators of equipment degradation, such as a bearing beginning to fail, before the failure causes an outage or creates a long lead-time replacement problem.
+
+## 6. Use AI to correlate OT and IT security information
+
+The speaker identifies a gap between OT-specific monitoring and traditional IT security monitoring:
+
+- OT tools can interpret industrial protocols and systems such as Modbus, DNP, PLCs, HMIs, and SCADA environments.
+- IT security tools can monitor operating systems, switches, routers, servers, and workstations.
+
+An AI system could correlate outputs from these different sources and identify relationships that individual tools might miss. A custom LLM could be trained to interpret OT security data and provide additional analysis before information reaches a security operations center.
+
+## 7. Build controlled digital twins and training environments
+
+AI-supported digital twins or models can extend beyond basic operator familiarization. The speaker suggests using them to simulate:
+
+- Cyberattacks.
+- Critical equipment failures.
+- Business-continuity scenarios.
+- Disaster-recovery events.
+- Emergency-response situations.
+
+This can provide a safer environment for practicing responses without affecting the live OT process.
+
+## 8. Deploy local and offline LLMs
+
+The talk discusses local deployment options including:
+
+- Ollama.
+- LM Studio.
+- Gemma.
+- Llama 3 used through LM Studio.
+- Commercial models that can operate offline.
+
+The stated advantages of local models are reduced external exposure, greater control over data, and the ability to operate without sending OT information to public services. The trade-offs include hardware requirements, setup complexity, and a learning curve.
+
+## 9. Train the model with organization-specific material
+
+The proposed knowledge sources include:
+
+- Technical documentation.
+- Policies and procedures.
+- Staff-training materials.
+- Vendor documentation.
+- System models.
+- Device configurations.
+- Operational information.
+
+A locally controlled model could act as an organization-specific assistant, identifying discrepancies between documented and actual configurations or helping staff understand specialized OT systems.
+
+The speaker also emphasizes that AI-generated findings may reveal long-standing undocumented problems. Leadership should be prepared to validate these findings rather than immediately dismissing or overreacting to them.
+
+## 10. Apply layered guardrails
+
+Guardrails should operate at multiple levels:
+
+- Network segmentation.
+- Firewalls.
+- VLANs.
+- Access-control lists.
+- Restricted ports.
+- Restricted services.
+- Restricted functions.
+- Read-only accounts.
+- Dedicated jump hosts.
+- Time-based access.
+- Host-based security monitoring.
+- Hardening and vulnerability scanning.
+
+The LLM should only be permitted to perform explicitly approved activities. The speaker recommends disabling unnecessary services and applying security controls such as vulnerability scans, Nmap or Nessus assessments, and, where relevant, DISA STIG controls.
+
+## 11. Prefer read-only and narrowly scoped interactions
+
+The safest initial integrations are limited to specific systems and specific data. Examples include:
+
+- Read-only access to SCADA information.
+- Pulling information from PLCs.
+- Reading data from a historian.
+- Receiving periodic data extracts.
+- Accessing an OPC or MES server.
+- Querying data only at scheduled intervals.
+
+The speaker recommends defining exactly which hosts, ports, services, systems, and times are permitted.
+
+## 12. Use APIs and DMZs for data exchange
+
+When data must move between OT, IT, or external environments, the speaker recommends controlled interfaces rather than direct system-to-system connectivity.
+
+A RESTful API can:
+
+- Expose specific data.
+- Limit what consumers can retrieve.
+- Prevent consumers from gaining broader access.
+- Use keys, encryption, and digital certificates.
+- Restrict access to one or two approved hosts.
+
+The API should be published in a DMZ rather than directly inside the OT network, and it should be tested through vulnerability assessment and, where appropriate, penetration testing.
+
+## 13. Maintain an emergency shutdown capability
+
+The AI deployment should include a rapid containment mechanism, such as:
+
+- A dedicated switch port.
+- A preconfigured control to disable network access.
+- A monitored shutdown procedure.
+- A security-operations or network-operations response capability.
+
+The speaker’s operational recommendation is to make emergency isolation simple enough to function like a clearly marked “kill switch.”
+
+## 14. Plan for incident response and recovery
+
+AI deployments should be incorporated into an incident-response lifecycle based on:
+
+- Preparation.
+- Detection and analysis.
+- Containment.
+- Eradication.
+- Recovery.
+- Post-incident review.
+
+Preparation should include documentation, monitoring, baselines, containment options, backups, current PLC configurations, firmware copies, and spare hardware for critical systems.
+
+## 15. Scale hardware and use cases gradually
+
+The speaker recommends starting with a limited use case and scaling as needed. He states that local LLM systems can be expanded through additional or more capable hardware rather than requiring a complete replacement.
+
+The approximate figures given in the talk include:
+
+- At least 64 GB of RAM.
+- A modern processor.
+- One or more GPUs.
+- Approximately $10,000–$15,000 for an effective hardware platform.
+- A starter NVIDIA platform at approximately $5,000.
+- Consulting costs of approximately $8,000–$18,000 per week.
+- Potentially high token costs for some commercial services.
+
+These figures are presented as rough estimates in the talk, not as a formal cost study.
+
+## Conclusion
+
+The talk’s main message is that AI can provide meaningful value in OT environments, particularly for predictive maintenance, security correlation, operational analysis, and advanced training. However, the speaker’s proposed model is deliberately conservative: deploy locally where possible, begin in an isolated environment, understand the industrial process, use read-only and narrowly scoped access, enforce layered technical controls, and maintain the ability to observe and immediately disconnect the system.
+
+The authors’ principal technical idea is therefore a **controlled, segmented, locally operated, OT-aware AI architecture** in which the model is useful because it understands the organization’s systems, but safe because it is prevented from acting beyond explicitly authorized boundaries.
+
+
+TRANSCRIPT
+================================================================================
+Transcript source: English transcript (automatically generated)
+
+Try to wake everybody up if this is the
+first session of the morning for you.
+Um, if you've been here then I'll try to
+keep you awake until lunch or at least
+until the next
+uh, speaker.
+So, uh, my name is Chris Walcott. I'm
+Chief Security Officer of a boutique
+cyber firm called Direct Defense. We're
+IT and OT both.
+Um, but I'm almost 30 years in the OT
+space. And this morning we're going to
+talk about everybody's favorite topic,
+AI.
+So, um,
+contrary to popular belief and what some
+of my friends and colleagues might say,
+there's some disagreement on this,
+but um, it is my belief that there is
+safe use, there are safe use cases for
+AI and OT environments.
+So, we're going to dig into that a
+little bit this morning. Um, there are
+some very specific things
+that you need to have in place and that
+you need to do to be able to do this
+safely, but the use cases are pretty
+compelling. So, for the organizations
+that have gone down this path
+uh, or for the ones that are interested
+in doing so, we'll dig into that a
+little bit.
+Um,
+now, I tend to move around a lot. Uh, I
+will be happy to take questions while
+I'm doing this. So, some people prefer
+not to be interrupted. I don't have any
+problem if something comes up and it's
+on your mind, I'd rather have you bring
+it up and let's talk about it as opposed
+to just um, skipping over it maybe you
+forget it at the end. So,
+with that,
+uh, really five things I want you to
+take away from this today. Um, the first
+thing is that in order to do this really
+you need to have security in place. And
+we'll talk a little bit about what that
+means, but
+using AI in an OT environment is not
+something that is good idea for an
+organization that is still struggling
+with their cyber security maturity for a
+lot of reasons.
+This is something that has a very high
+potential for misuse.
+And if it goes off to its own devices
+and isn't secured properly, can cause
+significant disruption.
+And you may end up having to hunt to try
+to find the disruption not realizing
+that it's your AI.
+So, um we don't want this to become
+Skynet.
+We want to have complete control over
+it. And I we're going to talk about
+that. The next thing is understanding
+your environment. So, if you were on the
+IT side
+or the cybersecurity side or
+uh executive space business owner side
+within the organization, but not in the
+OT space,
+you need to really have a thorough
+understanding or someone involved in the
+project needs to thoroughly understand
+what the system does.
+And that isn't just
+we pipe oil or we compress and move gas
+or we drill or we manufacture or
+whatever. It's much more specific than
+that. You need to be specific about what
+functions exist within your SCADA or DCS
+system
+because that's going to be really
+important part of
+why and how you allow
+your LLM or your AI to do specific
+things.
+The next piece is um what are the what
+are the use cases? Why would we choose
+to do this?
+We'll dig into I've got, you know, four,
+five, maybe six really common ones uh
+that people are interested in and give
+you maybe a couple you haven't thought
+about. It's also possible to have more
+than one use case. Once you have this up
+and running and it's yours to own, uh
+you can do what you what you want with
+it. But, the choices you make might
+require different types of segmentation,
+different types of security. So, we'll
+get into that.
+Uh
+how to safely train and deploy it?
+Um it's, you know, it's not quite a
+sentient being, far from what some
+people would want you you believe. But,
+they do have the ability sometimes to
+interact with other systems that you
+haven't explicitly told them to.
+So, because of that, you have to be
+careful how you train them.
+And then you have to put guardrails up.
+So, you know, think about bowling and
+the little bumpers for the kids.
+You want it to be able to bounce back
+and forth and do cool things for you,
+but within a contained space.
+And that all comes down to how it's
+deployed and how it's trained.
+And then the last thing is how are you
+going to maintain control? How do you
+know what it's doing in the background,
+and how do you keep reins around that?
+This is the important one. Why are you
+here?
+Why do you care? Why are you listening
+to me?
+>> [snorts]
+>> So, what I've listed up here is all the
+different roles that I've had
+in IT and OT.
+So, I started on a help desk
+for Constellation Energy, uh then the
+parent company of Baltimore Gas and
+Electric.
+We had at the time
+uh Baltimore Gas and Electric 37
+merchant power plants, including three
+nuclear.
+Um we had gas pipeline infrastructure
+for about a 800,000 customers. We had
+energy infrastructure for 1.2 million
+customers.
+And then we were involved in a trading
+floor operation that was similar to
+Enron, but less crooked.
+And uh there were 23 trading
+counterparties at the time that all
+traded on the energy futures markets
+with Enron. Um when the SEC
+investigations happened, two came out
+completely clean, and we were one of the
+two.
+So, um think of a football field of
+energy traders, really high stress, lots
+of caffeine, and the IT group trying to
+support that, where you know, they're
+just as likely to swing a keyboard at
+you as as uh tell you what's going on.
+So, fun place to learn, high stress
+environment, but I learned a whole lot.
+And in my downtime, I would go and sit
+at the gen dispatch desk. Uh they were
+trading real time, moving energy around,
+moving gas around,
+uh in some cases controlling AGC,
+turning on and off peaker power plants.
+So,
+a really good place to start to learn
+about the fundamental world of OT and
+what it meant to be able to remote
+control things to do stuff with a
+computer.
+For anybody, I we probably don't have
+people here who don't know what OT is,
+but that's how I always describe it for
+people who don't know. If I'm in an IT
+conference, if I'm in a business
+conference, what is OT? It's when a
+computer controls a thing to do stuff.
+Um Nest thermostat in your house is my
+favorite example, right? App on your
+phone, the screen, there's the HMI, the
+controls within the thermostat, it's the
+PLC, and then the sensors, vibration,
+humidity, temperature, those are the
+RTUs.
+So,
+support staff, I went from there
+eventually um network engineer, network
+architect for the company, um helped
+design one of the very first advanced
+meter reading infrastructures in the US.
+Um BGE was doing AMR in 2003 when nobody
+else was really.
+Um went from there to a transition of
+power plant infrastructure,
+and then into being one of the first
+NERC CIP people involved. Uh and took
+some of my plants through some of the
+very early first NERC audits. We
+volunteered to go early uh in the west.
+We had nine plants in California,
+two in Nevada, two in Utah, and uh going
+early gave us some advantages. So,
+before it was even fully implemented, we
+were in that space.
+So, from there that led into governance
+and compliance, incident response, all
+these other things that
+people in the room might want to
+understand where I'm coming from.
+So, I went [snorts] from Constellation
+Energy to SunGard, ran threat and
+vulnerability management there for 3
+years.
+Um I've handled over a thousand breaches
+in my career. So, if I tell you stories
+about things that have happened,
+incidents, some of it's truth is
+stranger than fiction. I've seen some of
+this stuff.
+Uh we had a hurricane hit the mouth of
+the Chesapeake Bay in 2003, Hurricane
+Isabel,
+pushed a storm surge up the bay.
+We had the uh energy operations and
+trading floor on the fifth floor of a
+building in downtown Baltimore.
+We had a full day's worth of UPS. We had
+a generator on the roof that was a full
+megawatt. We could run forever, we
+thought. Diesel tank was in the
+basement. Three-foot storm surge came
+in. It flooded the basement. The
+pressure differential ruptured the
+diesel tank. So, now the entire building
+was a hazmat site because of the fumes.
+So, we're in the big yellow bubble suits
+and carrying 100-lb servers down five
+flights of stairs in the dark.
+That is not something you want to be
+doing.
+But, it gives you insight into the types
+of situations that happen and exist. And
+when you've gained that experience, you
+have specific insights into why things
+might work or not work in the
+environments.
+>> [snorts]
+>> Okay. Security first.
+If we're going to talk about using AI in
+OT spaces, it's very important that you
+have the ability to contain it
+and see what it's doing. You also need
+to have a firm understanding of what
+your system is and does on a normal
+day-to-day basis. If you don't have a
+solid baseline of what's normal,
+you don't have a shot of spotting an
+anomaly that might be a problem. It
+might not be a problem, but it might be.
+And it also allows you to validate the
+training you're doing. So, if you want
+to use an LLM, one of the use cases
+we're going to talk about is uh
+predictive maintenance.
+Predictive maintenance is one of those
+areas that a lot of organizations are
+very interested in. They want to know
+when things are starting to go weird, if
+you're seeing values that don't seem
+right in something like a VFD or a
+compressor motor um or a generator.
+You want to be able to take those values
+and understand that across a pattern of
+things, maybe you've got some voltage
+fluctuations and you're seeing RPM weird
+things in a generator. Uh those might
+lead you to an early maintenance on
+maybe bearings
+before they come apart and now you've
+got to hunt down long lead time parts
+that mutual assistance may or may not be
+able to help you with.
+>> [snorts]
+>> So, the first is segmentation.
+Do you have the ability to have your OT
+infrastructure split apart so that you
+can see what's happening? The reason
+segmentation is so important is all of
+the visibility tools that exist out
+there, the Dragos's, the Claroty's, the
+Nozomi's, the SCADAfence's, the Insane
+Cyber's, all of those require the
+ability to get the information from your
+system to a specific spot. You have to
+be able to send it to a sensor.
+And if you can't send it to a sensor,
+then you can put the system in, and we
+do a lot of this work. We do a lot of
+segmentation work. Companies go and they
+buy a Dragos or a Claroty, and they put
+it in,
+and 6 months later they're like,
+either one of two things, either, "Yay,
+we're great. Nothing bad's happening."
+or, "Why aren't we seeing anything?"
+Well, they're both symptoms of the same
+problem. The information's not getting
+there.
+The segmentation allows you to force
+through choke points where you can see
+it, or it allows you to take a copy of
+it and send it to the sensor. Either
+way, that segmentation will allow you to
+establish your baseline, and it also
+allows you to say, "Hey, we're going to
+take this AI, we're going to take this
+LLM, and we're going to stick it over
+here.
+And I want it to stay over here.
+And if if I want it to talk to
+something, usually I'm going to take the
+information from here, I'm going to send
+it over here. I don't want it coming out
+and introducing itself around. It's not
+necessarily a friendly neighbor. We
+don't want to go that route.
+>> [snorts]
+>> So, that's segmentation, and that's
+visibility.
+Perimeter, most organizations are doing
+pretty well.
+I don't typically find OT environments,
+even some of the smallest ones, that
+don't have at least a basic firewall. If
+I do, they've already been in the news,
+and if they're calling me, they've got
+other problems.
+So, usually we don't find that, but it
+is important to understand what the
+perimeter is.
+Really [snorts] famously we find uh
+vendors that you're relying on and have
+dropped their own access in. I don't
+nobody's ever run across that. Hey, this
+vendor came in. We've got this new
+contract, this new great piece of
+equipment. Hey, it's got a cell modem in
+it. Let's not.
+I was at a large 2 million square foot
+manufacturing facility in the height of
+COVID
+>> [snorts]
+>> and they had brought in these vending
+machines and the vending machines had
+PPE in them and COVID tests. So, an
+employee could walk up and swipe their
+badge and get a test or get a new pair
+of gloves or get a mask. Everybody loved
+the masks.
+And um
+we I walked up to it and it had a big
+panel on the front.
+I don't know look at it. It looks an
+awful lot like a tablet. I start
+clicking around. It was running Windows
+8. Anybody that knows anything about
+Windows 8 knows how bad an idea that is.
+And it was plugged into the shop floor
+network.
+So,
+I navigated through, went to Google
+Chrome, pulled it up, went to CNN and
+here I am reading the news.
+>> [snorts]
+>> On a tablet sitting on a machine that
+belonged to another company that was
+plugged into the same shop floor network
+as the as the DCS.
+They had no control over it. They had no
+visibility into it and they didn't
+realize it was there.
+So,
+make sure that what you're doing with
+your perimeter doesn't just keep
+the outside out but it allows you to
+block the inside from going out. Because
+in this case, that's one of the things
+we're really concerned about. There are
+some business use cases um in almost
+every OT environment I ever see for data
+to go from inside to out, but there's
+very specific ways we want to do that
+and we want to be very safe about it.
+Lot of times it's historian application,
+things like that. We don't just want it,
+once again, going and introducing itself
+to the outside world. Then you have an
+end up on Shodan.
+Show of hands, who knows what Shodan is?
+Okay, good. At this point I'm happy to
+see that. As an OT pen tester, that
+makes me happy. Right?
+Shodan is one of my favorite tools, but
+you don't want to be on Shodan.
+Um for anybody who doesn't know, it's a
+website that shows connected OT devices.
+It's a public website. You can just go
+there, you can search by company name,
+you can search by region, you can search
+by device type, and it'll show you every
+known publicly available OT device. One
+of our favorite ways to break in is
+through um insecure physical security
+controls. Usually the video recorders,
+the NVRs.
+Um I speak at some of the physical
+security conferences, and the
+integrators in the room always cringe
+when I talk about it, because they're
+only worried about the video system.
+They fire and forget. They get it
+installed, they walk away.
+Good way to cause a lot of problems.
+All right. And then the last thing is
+making sure that you have some defensive
+capabilities.
+And that is if you are going to put this
+system in, and you've got your
+perimeter, and you've got your
+visibility, if something goes wrong, how
+do I shut things down quickly?
+So, if the LLM is sitting someplace
+where you have control over it,
+ideally that architecture should come
+with something like a single switch
+port, right? Cut the cable in case of
+emergency type situation.
+And if you have real-time monitoring, OT
+SOC, IT SOC, if you don't have those,
+come talk to me. Uh but
+that organization, whoever it is, you
+almost want them to have like the big
+flashing red button, like hit here to
+kill it.
+You actually could do that, you know,
+you could get the the Staples easy
+button. There's smart ones, you program
+it.
+Hit that button, it's going to go to the
+switch, log in, and shut down that port.
+You almost want it to be at that level
+of if we really have a problem, I want
+to be able to kill it fast.
+Defensive capabilities are things you
+want to explore and have prepared before
+you deploy this kind of thing.
+So, as we dig into this a little deeper,
+baseline what's normal.
+That goes back to your visibility. If
+you have your visibility, you have your
+tools, it's going to allow you to
+understand what's there. The next is
+understanding what's normal. So, from a
+traffic perspective,
+what is my normal day-to-day operation
+look like?
+This PLC is always talking to these
+groups of devices, right? If that PLC
+starts talking to something else,
+um either we've got a new process,
+we've got change control gone wild or
+nobody said anything and made it change,
+or the Russians are taking over your
+coffee maker.
+So, you really want to make sure that
+you know what your normal operation is
+because if you don't, you won't be able
+to spot the weird stuff.
+How does the data flow? And this comes
+down to what is that normal operation.
+But, how does the data flow is more
+important than just these actions are
+normal for this production line or this
+well or this rig or this power plant.
+This gets into, okay, the data flows
+from the sensors to the PLCs to
+the servers, right? So, we've got our
+SCADA servers, we've got our operator
+consoles, we have our historian,
+um you may have some sort of data
+transformation server if you're in the
+manufacturing space, MES is common.
+Taking that data out, feeding it to the
+outside world so that it interfaces with
+your ERP.
+We've got acronym soup this morning,
+that's okay.
+Um
+that's basically for the
+non-manufacturing people how the
+manufacturing world says, "Okay, we have
+these inputs, we've got these raw
+materials,
+we've got these finished products.
+Sales says, "We got an order for this,
+we need to produce more of these." The
+system says, "Okay, the system is
+operating to do this, we'll have it
+finished in 3 days." It provides an
+update. We've got all the raw materials
+we need in inventory. New stuff comes
+in, it goes in inventory. Finished
+product goes out, it goes out of
+inventory. It's that interface so that
+stuff is not a manual process.
+In the critical infrastructure space, it
+might be something more along the lines
+of, "Okay, are we producing this power?
+We've got 15 peaker plants.
+It's April, the weather's cool, we're
+not going to run the peakers.
+Um or in the oil and gas space, you
+know, are you meeting your requirements
+for movement of product? What are the
+pressures in the pipeline? Things like
+that.
+>> [snorts]
+>> Understanding where that data is flowing
+and what talks to the outside world is
+part of really what's really important
+to understand. So that if your AI does
+decide to go meet the neighbors, uh you
+can see it and spot it and say, "Nope,
+bad. Bad. Don't do that. Get your squirt
+bottle."
+And then do you already have a safe
+space to put your LLM?
+So, and that's
+might just be its own network segment,
+its own VLAN. You might choose to do it
+offline at first in a lab environment
+with a separate switch or even a
+separate firewall.
+Uh it really comes down to what the
+architecture is and how much effort and
+time and money you have and then the
+staff that's available to support it.
+This is one of those cases where if
+you're an OT organization that doesn't
+have a strong network engineering
+background
+and you're fighting with IT over who's
+running your firewalls,
+you might actually want to invite them
+in here because you don't want to be the
+one that makes the mistake and screws up
+the configuration and allows that LLM to
+run wild. I would rather have them come
+in and say, "Look, we're going to do
+this. We need your support. We need
+rules in place that say you agree in
+writing that you're not going to make
+any changes that we don't design and
+approve."
+But at the same time, we want the most
+expert hands that we have making these
+changes and watching this stuff.
+So, don't get stuck in that pattern of
+it's mine, right?
+Um you don't want to be the the THE
+SEAGULL. "MINE! MINE!" You want to be in
+that space where you know that it's
+being taken care of effectively.
+>> [snorts]
+>> Okay.
+Use cases.
+Decision making.
+Operational efficiency.
+Predictive maintenance, cybersecurity,
+and training.
+>> [snorts]
+>> These are five of the most common use
+cases for AI across any space, but
+particularly in the OT space. So, the
+decision-making and the operational
+excellence, those generally get tied
+together.
+It's around looking at the data
+and having correlations that are more
+advanced than what you can do manually.
+It's about looking at values and outputs
+from machinery and equipment and sensors
+and maybe even who's buying what and
+what you're producing and how and when
+and why.
+And being able to determine uh how that
+can allow your business to be better.
+Um good example out of the power
+generation space in the base load, this
+goes back a ways, but in the base load
+coal-burning power plant world as cap
+and trade came into play for emissions,
+companies started to play games with,
+"Okay, we have gone through this much
+sulfur output for the year burning coal.
+We're nearing the cap on that, but we're
+low on our mercury or we're low on our
+carbon dioxide." They might choose to
+get coal from a different place in the
+world because different coal pockets
+have different outputs when they're
+burned.
+And so, that type of analysis would
+allow them to say, "Okay, we don't want
+to go over this cap for this particular
+area, so we go to our traders or our op
+staff and say, 'We need to source coal
+for the next 3 run months maybe from uh
+Europe instead of West Virginia.'"
+And it would be for specific reasons
+like that.
+But operationally, there's lots of
+different use cases for why you might
+want that. Predictive maintenance I
+mentioned earlier, catching anomalies,
+being able to catch a bearing when it's
+starting to go bad before it really lets
+loose.
+Those are the types of things where
+having the ability to have advanced
+analytics on your data could be really
+valuable.
+Cybersecurity.
+There is an enormous use case for being
+able to take the data that's coming out,
+and even if you have a Dragos, a
+Clarity, or a Nozomi,
+>> [snorts]
+>> uh SCADA fence, on and on and on, right?
+I just pick on them because they're some
+of the most common. But, to be able to
+take those outputs
+and run them through an AI before you
+feed them over to a sock.
+Or maybe you don't have a sock and you
+want to be able to do some correlations
+and have somebody looking at it and say,
+"Okay, this doesn't look right. This
+looks weird. Why is this system all of a
+sudden trying to do this?"
+It's like something that exists in a lot
+of the SIM platforms that are used for
+log aggregation and event monitoring in
+the IT space.
+But, in the OT space, you end up with
+the platforms that are built for OT
+visibility, which is what I call those,
+they can look at the different
+protocols, they can look at the Modbus
+and the DNP, and they can evaluate
+what's happening in them.
+But, they don't necessarily at the same
+time look at the Windows operating
+system or the Linux operating system on
+the servers and the workstations.
+Because that's not what they're built
+for and that's not their job.
+So, you end up effectively needing two
+different platforms in the OT space.
+You need one to monitor the security on
+the operating system level on the
+switches and the routers, and you need
+another to watch specifically the SCADA
+system, the HMI, the PLC. Okay, is that
+an S7 attack? Do we have a Modbus attack
+over here?
+Uh last week at RSA, we did some work
+with a company called Insane Cyber that
+has a sensor in this space, and we had
+we stood up a small OT network and we
+were doing a live attack and defense in
+real time with two screens you could
+actually watch. We had a couple of PLCs
+and an HMI.
+Understanding that data flow, aside from
+just seeing graphs, is really valuable.
+And so, it's possible to take and train
+a custom LLM in this space to be able to
+give you that feedback and do
+correlations you can't get from a lot of
+the other off-the-shelf tools.
+And then the last is trading, and that
+is you can
+set up effective digital twins and
+models that are
+um
+copies, basically, of different parts of
+your system using an LLM and then train
+use cases beyond so a lot of the
+existing systems that will give you a
+training copy of your OT environment
+are for basic operator maintenance,
+right? They're basically how does this
+system function? What is this do? What
+are the normal values? Here are the
+screens you see. Here's where you click
+and go and generate your logs and
+everything else.
+>> [snorts]
+>> When you set up your own version, you
+can do things like inject a fake attack
+into that
+or
+show a critical failure
+and then have training that goes beyond
+just the basics and practice your
+business continuity, your disaster
+recovery, your emergency response. It
+gives you some more advanced abilities
+to do those types of things.
+Uh we start to get into the meat of
+things a little bit here and talk about
+choosing an LLM and what you might
+choose and why. So
+effectively
+there are a lot of different LLMs that
+can be run in an entirely offline mode.
+Um you know, feel free to just open the
+world of chat GPT and let it do its
+thing.
+No, don't do that. Please don't do that.
+The ones the three of the ones that we
+most commonly see uh in the for a
+variety of reasons. One is that they're
+uh relatively easy to set up. Two is
+that they can run on hardware that is
+not the most expensive thing in the
+world and we will touch on that.
+Uh and then three is that they are set
+up with some of the tools you need to
+make good use of them out of the box.
+Ollama
+LM Studio and Gemma. Now LM Studio can
+be used to set up multiple different
+kinds. You can you can stand up LM
+Studio and run Llama 3 on top of that or
+run Gemma on top of that. Um there are
+commercial versions that can be run
+offline of some of the other platforms.
+You can use Anthropic. You can use
+Claude. You can use There's a chat GPT
+version that's available for offline
+use.
+Um they tend to be bigger, heavier,
+require more hardware, and they're more
+expensive.
+So, these are specifically designed to
+be a little bit lighter weight and a
+little bit more flexible. That's the
+upside.
+The downside is there's a learning
+curve. So, uh if you are
+engineering-minded and this is a fun
+side project for you, great. If it's
+something you might consider bringing in
+a summer intern, like a college student
+who's computer engineering who might
+already have a background in some of
+this, has done some programming, maybe
+is comfortable with some of the
+scripting languages,
+um like like Pearl or PowerShell,
+you're probably going to get more
+effective use out of them off the bat.
+You also can partner with somebody to do
+this stuff.
+Um or you can look across your
+organization and say, "Hey, over in IT
+we've got some people that are already
+working on business analytics projects
+in this space. Let's bring them in and
+get them a thorough
+discussion around the security and why
+and how, but then talk about how they
+might be able to help us."
+Architecture generally is pretty simple
+off the bat.
+You can buy a single box and you can
+install this
+and get it up and running and then just
+start to play with it.
+Uh I recommend that if you are going to
+do that and you have
+uh let's say a workstation at your desk
+that normally is on the IT space, maybe
+you use secure remote access to jump
+into the OT space,
+set up something separate to get into
+the environment where the LLM is,
+especially in the beginning.
+Don't use the same functionality because
+you don't want the LLM to have access to
+that OT space until you're ready.
+Because of that, if you just jump from
+your corporate space into OT space and
+you can get to the LLM,
+you've already got segmentation
+problems. So, be aware and it you might
+just want to set it up in an outside lab
+separately. Completely air-gapped. You
+could even run it entirely offline, get
+a switch under your desk. Please talk to
+your IT staff before you do that. They
+hate it when you do that if you don't
+talk to them first cuz they'll see a
+rogue device pop up. And then you don't
+want to cross-connect that switch into
+your network. So, that means don't Hey,
+I'm going to download this software.
+I'll just connect this switch into that
+and bad idea. Bad idea.
+>> [snorts]
+>> Now, you've got this nice new LLM.
+You've got to feed it. What are we going
+to feed it, right? The souls of your
+colleagues?
+That's not a good choice.
+So,
+one of the most effective ways to use
+the LLM if we're talking about things
+like predictive maintenance and how to
+function and have it give you
+operational excellence or even for
+cybersecurity
+is to have it thoroughly understand what
+your environment does.
+You can feed it all your technical
+documentation.
+And if you have complete control over it
+and it's completely contained and it
+doesn't touch the outside world, you can
+take your training documentation, you
+can take your policies and procedures,
+you can take the
+models that you have for training your
+staff and the technical documents that
+you have from the vendor that nobody's
+touched in 20 years.
+And you literally can feed all of them
+to the LLM and you now have created a
+custom trained model.
+And if you're thinking about something
+like and then this is everyone's
+favorite buzzword, agentic AI, right?
+All that means is a little agent, a
+little chat agent, right? Think Clippy.
+Nobody wants Clippy [snorts] anymore.
+But basically, you can have your very
+own Clippy.
+And we're going to have our OT Clippy
+and we're going to build it for
+ourselves and we've got our LLM and
+we've fed it all of our documentation.
+And it might pop up and spit back at you
+that you've got problems because you've
+got things configured in a way that
+doesn't match the documentation.
+Uh in order to get there, you would have
+to be pulling configurations out of your
+devices and feeding that information to
+it as well.
+But the more it learns and the more you
+give it the better the chance in the
+beginning it's kind of like walking into
+that the home you haven't been in a
+while and flipping on the lights, you
+might see the bugs scatter.
+There might be a little bit of that. So
+along with these efforts and along with
+approval and buying to use this, you
+want to have a frank discussion with the
+leadership on both OT and the business
+unit and say, "Look,
+we might find some things in the
+beginning that don't look good.
+We won't know if they're accurate until
+we do some validation.
+They might be accurate and things have
+been running that way forever and they
+haven't caused problems, but they're
+things we need to get around to
+addressing and that's one of the values
+of having this. But just make sure
+everybody's prepared because you don't
+want people to freak out
+if the system produces some output that
+says, "Hey,
+you've been messing up or here you've
+got a problem or why is Jimmy running
+his own server out of your OT
+environment?"
+Damn it, Jimmy.
+And then training, we talked about that.
+Um but training goes both ways. You can
+use your training documentation to teach
+the LLM, but once it's in place, you
+also can use it to teach your staff.
+So [snorts] you can have it generate
+video-based, computer-based content. You
+can have it generate um
+PowerPoint slides. You can have it
+generate all kinds of things that give
+you the ability to do advanced or very
+specific training for your staff. Maybe
+you've got one training program for new
+people that come into the OT side of the
+organization. Once it's all fully
+functional, you could say to it, "I need
+a small training module for
+just system operators. I need a small
+training module for just maintenance
+staff, for just I&C techs, for just the
+engineers." And have it break down a a
+lot of manufacturers have waste water
+treatment on site. The waste water
+treatment is such a one-off thing that a
+lot of times it's run by a third party
+or a separate team and nobody else knows
+about it. So you might need a separate
+training for that.
+Or maybe your your environmental health
+and safety people want some training so
+that you know, I've been to power plants
+that have anhydrous ammonia tanks on
+site.
+When that alarm goes off, the big the
+big thing is look at the windsock, know
+the direction it is. You might have 30
+to 60 seconds before that stuff can
+literally kill you.
+So some of the really important health
+and safety things, you might be able to
+have more of an emphasis on it if you
+have really customized training and not
+just somebody walking around with, you
+know, the old webcam camcorder. We did
+our own.
+>> [snorts]
+>> Now,
+bad LLM. We want no llama drama.
+So,
+this is where our constraints matter.
+Once you start to put this in place, you
+need to make sure you understand very
+specifically what you want it to do,
+what you're allowing it to do,
+and stop it from doing anything else.
+And there's a couple of layers to that.
+So one of the most basic is the network
+layer, the perimeter. Wherever you've
+put it,
+whether it's completely offline or it's
+in the OT environment, its own segment,
+it might have its own firewall, its own
+VLAN,
+you want the network controls around it
+to be able to say it can't talk to
+anything or it can only talk to me or
+I'm going to put a separate jump host in
+that environment so that I can jump to
+it and it can only talk to the jump
+host.
+But you want those capabilities and this
+is where you might need some IT
+cybersecurity tools running on the same
+server that you bought for this LLM
+because you want to know that it's not
+being attacked or that it's not trying
+to do unusual things.
+You want to get to the point with this
+platform in this environment
+where you are specifically allowing only
+certain ports and only certain functions
+and only certain services. This is not
+one that you just do a basic
+installation and let it run. You want to
+harden it, you want to get everything
+shut off that doesn't belong there.
+You can use tools like Nessus or Nmap or
+if you've been in the DoD space the DISA
+STIGs and apply these security controls
+to that system when the LLM is installed
+and lock it down tight.
+>> [snorts]
+>> Maintaining that control and permitting
+access in the specific ways that you
+choose is how you're going to maintain
+control over this environment. And once
+you decide that you wanted to interact,
+say okay, we've decided we're going to
+allow it to interact with the SCADA
+system. We're comfortable with it. We're
+going to give it a read-only account.
+We're going to allow it to pull and pull
+information from the PLCs or maybe we're
+going to allow it to take 10-minute old
+data scrapes from the historian.
+Uh for those predictive maintenance,
+those operational efficiencies, right?
+You're going to give it that capability.
+It should only be able to talk to
+exactly where you want it to, whether
+it's the PLCs, whether it's the SCADA
+server, whether it's an OPC or a data
+transformation MES server or the
+historian.
+And maybe only at specific times.
+Right? Maybe you want to let it touch
+once a day.
+Maybe you want to let it touch every 10
+minutes. But that's all stuff that can
+be configured. It can be configured in
+firewalls, it can be configured in
+access control lists, and it's all the
+type of stuff that you really want to
+have that control over before you do
+this.
+And then you need to understand what are
+safe interactions.
+So if you have a use case, if you get to
+a use case where maybe your organization
+has large data lakes in the IT side and
+they want this data for business
+purposes, whether it's manufacturing,
+whether it's power generation, water and
+waste water, whatever that is.
+And I've been involved in all of those.
+So I'm on a half a dozen NERC CIP
+committees. I'm one of AWWA's SMEs. My
+name's in the J100 water standard.
+When you start to look at those things
+and sometimes there is data you have to
+get out, there are safe ways and there
+are not safe ways to allow an
+interaction.
+So things like instead of allowing a
+system to connect one to the other, you
+use a restful API.
+And the API allows very specific
+integrations.
+It allows one system to say, here, I've
+got some data that's advertised. And
+consumers of it can grab it. But they
+can't get through that API and do
+anything else.
+Now, once you get to that point, you
+have another responsibility and that is
+making sure that you're testing the
+security of it. And once all of this is
+up and running, you do want to do some
+vulnerability scans. Maybe consider a
+pen test from some people that know what
+they're doing. If you're going to
+integrate an API and allow that data to
+move maybe from the inside to the
+outside.
+Um
+Let me be clear, you would publish that
+API in a DMZ. You wouldn't publish it
+inside and you would allow very specific
+one, two, three hosts. And APIs are
+relatively easy to secure, right? You've
+got a set of keys, you've got encrypted
+data, you've got digital certificates.
+You can very specifically lock down.
+We've got one or two access points that
+are allowed to grab data from that API.
+You want to be very specific about it if
+that's a valid use case for your
+organization.
+But those safe interactions need to be
+designed and planned. And they don't
+have to be planned up front, but before
+you allow data to move anywhere outside
+from that one system,
+you need to plan them. And if you don't
+know what you're doing in that space,
+find someone who does.
+And if you need help with that, you can
+reach out to me.
+But
+our organization does this kind of
+stuff.
+But you likely have some people
+somewhere in your organization who
+already deal with applications and
+websites and APIs and who have a solid
+understanding of what that's supposed to
+look like.
+So, pull them in, help them understand
+what you're trying to do.
+And make sure you don't have a bad LLM.
+All right. How are we on time?
+All right.
+Other considerations. The costs.
+>> [snorts]
+>> A lot of these models are free.
+Some of them have costs associated once
+you start to build them into something
+useful.
+But Ollama, Llama 3, LM Studio, either
+free or very small cost for the
+software. And then, if you need support,
+you can get support. You might have to
+pay for the support, or you might need
+third-party help.
+But a lot of the the software itself,
+there's not a lot of charge for it.
+Unless you move into something like
+Claude, right? Claude, you use tokens.
+Tokens you buy in bundles. They get
+expensive fast. So, the way Claude
+tokens work is every I think it's every
+six words that you send to the LLM, to
+the AI, is a token.
+And you might buy 10,000 tokens, and it
+might cost you a couple hundred dollars.
+But it can it can ramp up quickly. So,
+you need to have constraints on it. It's
+easy to blow through 10, 20, 30,000
+dollars in tokens in a month
+for an organization that isn't watching
+this, or doesn't understand what they're
+getting into.
+Um
+a lot of the private ones, they're not
+going to function that way, right?
+They've got different capabilities. But
+just know, if you're going to go down
+that path, you need to understand what
+the consumption model is for your AI,
+your LLM.
+>> [snorts]
+>> What kind of hardware do you need to run
+this? You're not going to run it on a
+NUC. You're not going to run it on your
+laptop. You're not going to run it on a
+business workstation. You do need some
+specialized hardware.
+These LLMs need a GPU. They need a
+gaming card.
+They need, you know, the Nvidia 5090s
+that are four and five thousand dollars
+on their own, just for the gaming card,
+to run.
+Uh
+generally speaking, 10 to 15,000 dollars
+will get you
+uh a hardware platform that will do this
+effectively.
+So, it's a lot of money, but it's not in
+the grand spend of IT and OT world,
+right? It's it's cheaper than paying,
+you know, Siemens or uh
+Allen-Bradley for some of their stuff,
+right?
+Everybody wants you to buy more points.
+Now,
+so, [snorts] you know, the NVidia the
+NVidia platforms, the OnLogic's
+platforms I've got up here,
+Generally, you're going to need at least
+64 gigs of RAM.
+You need a modern processor. It's not as
+important as the GPU is. Sometimes
+you're going to need multiple GPUs. Some
+of this comes down to what you're trying
+to do. You can get a starter platform
+from Nvidia that that DGX platform. You
+get one for about 5,000 that'll give you
+a starting point.
+And then you just need to monitor the
+memory usage and the GPU usage and the
+processor usage and your storage and
+you'll figure out pretty quickly whether
+or not it's going to be able to do what
+you want. And it might be that you need
+to scale it.
+So, you might start with one and then
+scale to more or start with one that's
+expandable and then build out the
+capabilities it has.
+But, that's a rough ballpark. You can do
+all of this in that space, let's say
+under 15k.
+Software licensing, it all depends on
+what you pick and how you're going to
+use it.
+Consulting generally is going to be
+somewhere between
+8 and about 18,000 per week of
+consulting in this space and it really
+depends on what you're after.
+Um
+this is one of those cases where
+something like an intern might be a
+really good way for you to have uh cheap
+use of resources when you're first
+starting out.
+And then
+has anybody ever
+had a vendor that wants to sell you
+something
+and they come and they offer you, you
+know, lunch or dinner, they take you out
+for some cocktails,
+have a good time, they're trying to get
+you to buy your stuff.
+The next thing you know, if you're not
+really careful,
+you contracted a vendor transmitted
+disease.
+Nobody [snorts] wants a VTD.
+So,
+be careful in your interactions. If
+you're going to have somebody come in
+and they're doing development work for
+you in that space,
+make sure you control secure remote
+access, make sure you have total control
+over the platform, the environment. You
+decide when they come and go.
+Don't give them don't start to train
+your LLM and then allow them to take a
+copy of it offsite, um you might
+consider that this is a case where you
+want someone to actually come on site to
+do work for you. I know that's a thing
+that we don't see as much anymore, but
+this is one of those use cases where it
+might make sense.
+So, just be mindful of those
+interactions and how they're happening
+and make sure you're in control of them.
+All right.
+>> [snorts]
+>> What happens if it goes wrong?
+So, for anyone not familiar, this is the
+basic incident response model from NIST
+special publication 861.
+Like I said, I've worked in over a
+thousand breaches in my career.
+This is the common model that IT uses
+when a breach happens.
+Right? Preparation is your documentation
+and your baseline and your capabilities.
+Detection and analysis is actually being
+able to see what's happening. That's why
+you have to have your baseline, you have
+to have your containment options, you
+have to have your monitoring, your
+visibility.
+Containment, eradication, recovery all
+come down to disaster recovery, business
+continuity
+and what types of tools you have,
+whether or not they can help get you
+back to where you were, making sure that
+you have backups of everything before
+you start a process like this.
+So, if you have a tech running around
+with a laptop that's got all of your PLC
+configs on it and that's the only place
+they sit, now's the time to start doing
+some automated backups and putting them,
+you know, into a separate SharePoint or
+separate NAS or someplace where you've
+got fresh ones and you know and you've
+got copies of the firmware and maybe if
+you've got critical PLCs, you have spare
+hardware.
+And then post incident is why did this
+happen, how did this happen, and what
+are we going to do to stop it in the
+future?
+All right.
+I promise the QR code is not malware
+this time.
+That is my LinkedIn.
+Um my email is up there.
+Any questions?
+>> So, we talked a lot about large language
+models.
+>> Yep.
+>> training
+And as you move to
+multi-modal models,
+It can. The nice thing is that the
+hardware investment can be re-tasked for
+multiple things. So, [snorts] if you
+size for growth um when you make the
+initial purchase, you know, let's say
+you buy one of those boxes that's $5,000
+and you've got one use case. You develop
+another use case, you wanted to get into
+things like that that are going to
+require um more horsepower.
+You can add they're designed to be
+scalable. The systems are designed to be
+scalable. The LLMs are designed to
+function across multiple hardware
+platforms. They're built that way. So,
+you can add another box or you can
+replace the box effectively and not have
+to rip and replace the whole system
+because of the way they're built
+modularly.
+So, from that perspective, um with a
+couple of exceptions, you can get away
+with starting small and scaling.
+Well, I think that answered your
+question. Yeah, okay.
+>> [snorts]
+>> Large? No.
+Uh the question was is there a large
+adoption in what I'll call the large
+merchant energy space or the bulk
+electric space, the NERC CIP world,
+basically. Power generation, energy
+transmission as opposed to distribution
+where you've got smaller municipal. Uh
+there's not large adoption. Everybody's
+afraid of NERC CIP. Like I said, I'm on
+half a dozen NERC CIP committees. I've
+been on CIP 13, which is supply chain
+working group since the very beginning.
+There's some white papers that have been
+put out. Um
+if it's entirely self-contained, you can
+do what you want.
+You're not going to be allowed to put
+one in that space and really have it
+communicate with even the business side,
+typically. You might be able to take
+outputs and put outputs someplace and
+then have have outputs pulled and dumped
+into something else.
+>> And have you seen utilities already?
+I know there's not a large adoption
+>> Yeah.
+Yes.
+Yes.
+Yeah.
+Um I've got some clients who are doing
+that kind of stuff. Not something I can
+chat about. Um if you work with one,
+let's chat afterwards and I can put you
+in touch with them and if they're
+willing to share, then
+that's on them, but yeah. There are
+some. Some of the big ones.
+Anybody else?
+It's not designed on its own, but what
+happens is when you start to build
+things on top of it, when you start to
+build applications on top of it, when
+you have use cases, and let's say you're
+going to point it at data sets for
+training and things like that, then um
+its ability to go and do things with the
+data sets that maybe you didn't
+consider,
+that's where it starts to get complex.
+So, the typical home use case or the
+typical small use case, it's not
+designed for that.
+But it's once you start to do
+integrations with other pieces, and
+maybe you buy some commercial modules
+that you plug into it, or maybe you have
+it interfacing with other things, that's
+where it begins to become problematic.
+You're right, on its own it's not going
+to.
+No.
+No. [snorts]
+Um
+I uh
+Depending on the industry and what the
+process changes, I would say never.
+But it really depends on that. If it's
+something minor that won't have a large
+operational impact, it might be
+something that you choose to do, right?
+Say maybe you've got some maintenance
+activity that happens that has to happen
+a couple times a day. Maybe it's
+automated meter reads from an AMI
+infrastructure, you know, there's
+there's differences in what those
+changes are, but in most use cases, no.
+Anybody else?
+All right, we're at time. The last
+question.
+Okay. So, I'll stick around for a few
+minutes. Um thank you for your time very
+much. I appreciate your attention.
+>> [applause]

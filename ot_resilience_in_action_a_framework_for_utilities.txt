@@ -1,0 +1,1233 @@
+ABOUT
+================================================================================
+Title: OT Resilience in Action A Framework for Utilities
+Author/Channel: CYBRSECMedia
+Channel URL: https://www.youtube.com/channel/UCNwDnDnJVtV-_C1RVxurq8w
+Video URL: https://www.youtube.com/watch?v=QuDGmNW_T-M
+Video ID: QuDGmNW_T-M
+Published: 2026-05-04
+Duration: 42:53
+Views: 12
+Likes: Unknown
+Comments: Unknown
+
+Description:
+No description provided.
+
+
+MACHINE PROCESSED DATA
+================================================================================
+OpenAI model: gpt-5.6-luna
+
+# OT Resilience in Action: A Framework for Utilities
+
+## Authors, credentials, and contacts
+
+The presentation identifies two principal speakers as **Sid** and **Bill**. Their full names, formal job titles, affiliations, degrees, certifications, and personal contact details were not provided.
+
+### Sid
+- Reported **25 years of experience in IT and OT cybersecurity and compliance**.
+- Reported that **20 years were focused on utilities and critical infrastructure**.
+- Works with Bill and a team at **Integrity**, described as helping clients understand and implement cybersecurity, compliance, and resilience objectives.
+- No academic credentials, professional certifications, full name, direct contact information, or detailed organizational title were provided.
+
+### Bill
+- Reported **20 years of service in the U.S. Navy**, including flying Tomcats.
+- Subsequently moved into cybersecurity advising for critical infrastructure.
+- Reported experience as a **chief security officer** and as director of the **E-ISAC**.
+- Mentioned work involving **GridX** and **GridSecCon**.
+- Works with Sid and the team at **Integrity**.
+- No academic credentials, professional certifications, full name, direct contact information, or detailed organizational title were provided.
+
+### Source and available contact links
+- **Author/channel:** CYBRSECMedia  
+- **Channel:** https://www.youtube.com/channel/UCNwDnDnJVtV-_C1RVxurq8w  
+- **Video:** https://www.youtube.com/watch?v=QuDGmNW_T-M  
+- No author email addresses or other direct contact details were provided.
+
+## Summary
+
+The presentation proposes a practical approach to improving **operational technology (OT) resilience** in oil and gas organizations and electric utilities. The authors emphasize that OT cybersecurity differs from conventional IT security because failures can affect **physical safety, operational reliability, public health, economic security, and national or regional infrastructure**.
+
+Their central argument is that compliance alone does not produce security, resilience, or reliability. Utilities often face a large and fragmented set of requirements and guidance, including CSF 2.0, NERC CIP, ISO 27001, TSA security directives, IEC 62443, SANS guidance, CIS controls, GDPR, state privacy laws, AI-related laws, and critical-infrastructure information protections. Rather than implementing each requirement separately, the authors advocate identifying common controls and designing them to satisfy multiple frameworks simultaneously.
+
+The proposed OT resilience approach is based on the idea of using a common framework or “lens” through which an organization can organize controls, assign ownership, prioritize investments, and coordinate activity across IT, OT, engineering, physical security, human resources, vendors, and business operations.
+
+A major concern is **fragmented ownership**. OT assets may be managed by OT personnel, IT, engineering, vendors, or other departments, creating uncertainty over who is responsible and accountable. The authors recommend formal role definitions, including responsibility, accountability, consultation, and information-sharing. They also stress that governance should establish decision rights before an emergency occurs—for example, who can isolate part of a network, declare an incident, contact leadership, or coordinate with law enforcement.
+
+The framework is organized around the familiar resilience functions of:
+
+1. **Govern**
+2. **Identify**
+3. **Protect**
+4. **Detect**
+5. **Respond**
+6. **Recover**
+
+The authors describe these functions as active, operational verbs rather than static categories. Governance extends throughout the framework, while the “before the boom” portion covers preparation and the “after the boom” portion covers response and recovery.
+
+The presentation places particular emphasis on the quality of asset and dependency information. The authors describe cases in which asset inventories were substantially inaccurate or incomplete. They argue that organizations cannot protect systems they do not know they possess, and that identification must include more than a list of devices. It should also include operational dependencies, network relationships, criticality, recovery requirements, and the way systems interact across the environment.
+
+Automation is encouraged, particularly for asset visibility, monitoring, evidence collection, and reporting. However, the authors caution that automation cannot eliminate the need for human judgment, organizational coordination, or specialized OT knowledge. IT tools may not see all OT assets, and many OT systems cannot directly provide logs to conventional security monitoring platforms.
+
+Detection should combine protected logging, centralized analysis, security information and event management, security orchestration, automation, response capabilities, and—where appropriate—AI. The authors recommend looking for abnormal behavior and “living off the land” activity, such as unusual virtual-machine creation or unexpected use of existing administrative tools. They also emphasize that logs should be protected from alteration by an attacker.
+
+Response planning should include secure, out-of-band communications because adversaries may be monitoring enterprise email or other normal communication systems. The authors recommend tabletop exercises, code words where appropriate, coordination with law enforcement and emergency responders, and clear escalation procedures. Exercises should be realistic, repeated, and followed by documented improvements.
+
+Recovery is presented as more than restoring a system. In OT, systems must be restored **safely**, with consideration for worker safety, process stability, and operational consequences. Recovery also needs a feedback loop: organizations should learn from incidents and exercises instead of simply returning to the previous state. The authors warn that restoring compromised systems without addressing the original cause can allow an attacker to regain access.
+
+Finally, the authors identify organizational change management as a major determinant of success. Even technically sound frameworks may fail because of poor adoption, operational friction, cultural resistance, or change fatigue. They recommend five change-management levers:
+
+- Explain why the changes are necessary.
+- Train people for adoption in the context of their actual roles.
+- Maintain visible leadership support.
+- Empower local champions.
+- Reinforce the program through measurement, monitoring, tracking, and reporting.
+
+## Technical innovation and authors’ main ideas
+
+The presentation’s technical innovation is primarily **integrative and operational**, rather than the introduction of a new cybersecurity tool or algorithm. The authors’ contribution is a method for translating multiple existing standards and control sets into an OT-specific resilience program that utilities can implement and operate.
+
+Key innovative aspects include:
+
+- **Cross-framework control consolidation:** The authors recommend mapping standards and requirements together to identify common controls and avoid duplicative work.
+- **OT-specific application of a resilience framework:** The framework adapts established cybersecurity functions to environments where digital events can cause physical and safety consequences.
+- **Dependency-aware identification:** Asset inventory is expanded into an understanding of operational relationships and interdependencies.
+- **Governance as an operational capability:** Governance is treated as the mechanism that enables rapid coordination, ownership, escalation, decision-making, and third-party management.
+- **Integration of cyber and physical security:** The authors emphasize that cameras, sensors, physical access systems, networks, PLCs, safety systems, and operational processes are interdependent.
+- **Phased implementation:** Organizations should first address foundational, high-value issues—especially asset visibility—before adopting more advanced capabilities such as threat intelligence.
+- **Evidence-oriented compliance:** Controls should produce accurate, reusable evidence that supports multiple audits and reduces audit fatigue.
+- **Human-centered resilience:** Policies and controls should be developed with the personnel who must operate them, rather than simply imposed as abstract requirements.
+- **Recovery with learning:** Post-incident and post-exercise analysis should improve the organization’s future resilience rather than merely restore prior operations.
+- **Cautious use of AI:** AI may help with analysis and control mapping, but the authors warn that it should be treated as “trust but verify,” particularly because general-purpose models may lack sufficient OT-specific training data.
+
+## Key technical ideas
+
+1. **Compliance is a baseline, not a complete security strategy.**  
+   Meeting regulatory requirements does not necessarily protect all operationally important systems.
+
+2. **OT risk includes physical and operational consequences.**  
+   Safety, reliability, process continuity, and public infrastructure impacts must be assessed alongside confidentiality, integrity, and availability.
+
+3. **Know the environment before protecting it.**  
+   Accurate asset inventories, dependency maps, criticality information, and recovery requirements are foundational.
+
+4. **Use one control to satisfy several requirements when possible.**  
+   Crosswalk standards and frameworks so that controls are reusable rather than duplicated.
+
+5. **Establish governance and decision rights in advance.**  
+   Organizations should know who owns risk, who can declare an incident, who can isolate systems, and how third parties are managed.
+
+6. **Combine IT, OT, physical security, engineering, business, and HR perspectives.**  
+   OT resilience depends on coordination across traditionally separate organizational silos.
+
+7. **Automation improves visibility but does not replace expertise.**  
+   Specialized OT sensors, tools, and human validation remain necessary, particularly for lower-level operational systems.
+
+8. **Monitor for abnormal behavior and protect the monitoring data.**  
+   Centralized, tamper-resistant logging supports detection of attackers who use legitimate tools and credentials.
+
+9. **Prepare alternative communications.**  
+   Out-of-band communication may be necessary when enterprise systems are compromised or monitored.
+
+10. **Recover safely and learn from failure.**  
+    Restoration must account for physical safety and operational stability, followed by structured learning and improvement.
+
+11. **Make exercises realistic and recurring.**  
+    Tabletop exercises should test roles, escalation, communications, coordination, and recovery—not merely document that an exercise occurred.
+
+12. **Organizational change management converts plans into practice.**  
+    Adoption, leadership visibility, local champions, role-based training, and measurement are necessary for the framework to function in reality.
+
+
+TRANSCRIPT
+================================================================================
+Transcript source: English transcript (automatically generated)
+
+ladies and gentlemen.
+Hi all. Um we'll tell you about
+ourselves here in a little bit, but we
+just wanted to thank you for coming. Uh
+we're going to talk about OT resilience
+in action. Um talk about specifically
+from a oil and gas electrical utility
+perspective. um but could also be
+translated over to water uh financial
+services etc. Uh but we really uh come
+from a great background with uh oil and
+gas and electrical.
+So
+[sighs] you know obviously uh if you're
+here protecting utilities already
+matters to you. Um they operate the
+systems that keep our you know TVs on
+our air conditioning in Houston. Uh
+that's very necessary and uh we all are
+very familiar with OT risk. So the
+things that we need to do though are
+often uh you know a lot of different
+things converge. Um compliance
+requirements you know the regulator uh
+the regulators are there to uh to hammer
+the utilities if they're not in line but
+then also there's a lot of different uh
+standards frameworks guidelines best
+practices that are out there um which
+really can sometimes go uh headtohead
+but in other cases you can take great
+efficiencies and do several of those
+together. So you know uh the asset
+systems networks uh physical and virtual
+are valuable to these organizations. So
+um some of the the places that we help
+defend are on the national scale. So if
+they are impacted that's not just them
+and their customers out that might be a
+state or a government uh you know
+federal government here in the United
+States and Canada um getting uh having a
+bad day. So you know security, national
+e economic security, uh public health or
+safety, those kind of things are uh
+where we concern ourselves with critical
+infrastructure.
+So just checking my mic. Hello.
+So the big thing about risk and we're
+going to kind of talk about this at the
+bottom um and we've been asked a couple
+times to provide a certificate of
+assurance of security and the honest
+truth is there's no way to ultimately
+remove all risk right what you try to do
+and I I feel is kind of cutting in and
+out a little bit
+>> okay so I'll try to do this a little bit
+better okay
+you have your inherent risk for
+whatever.
+Uh, this is still not I'm going to shut
+it off. I'm going to reboot.
+There we go. So, OT risk is slightly
+different. Uh, obviously everything's
+got risk, especially when you're talking
+about blinky blinky things. OT risk, the
+biggest difference is the fact that
+we're dealing with real world
+implications. Health and safety uh is
+kind of that middle bullet right there
+and it has operational reliability
+impacts. So one of the things that you
+want to keep in mind is that it extends
+beyond security and compliance. It is
+much more nefarious and much more
+complex. And so we're going to try to
+provide a lens through which to uh
+analyze and address those risks.
+So, if you've done this at all ever and
+looked at the risk landscape, you're
+going to see that very first bullet.
+Compliance does not equal security. You
+can go backwards. Security does not
+equal compliance. I'm sure everybody in
+this room has kind of felt that. Um,
+but compliance really is a good way to
+get money. you know, in in the Nerk SIP
+world or the utilities, one of the areas
+that we play, if it's in SIP scope, it
+gets funded,
+but there's a ton of stuff out there on
+the OT landscape that is critical in
+operations that might not be SIP
+compliant and it gets overlooked. So,
+the other thing is you've got uh in
+especially in OT, highly fractured
+ownership. So OT owns some stuff, IT
+owns some stuff, vendors own some stuff,
+and uh you know, engineering owns some
+stuff. Who's got responsibility for it?
+Right. A good racy chart uh
+responsibility
+um
+accountability. Thank you. Consulted and
+informed uh is is a really good way of
+just laying this stuff out to know who
+to talk to and help address this tools
+in OT. can't see everything that an IT
+tool can. IT tools can't see everything.
+And so what you run into is ultimately a
+lack of visibility to your environment.
+Uh which presents a unique challenge. Um
+and ultimately automation is is going to
+help but it's not going to get you
+there. And structure and providing a
+lens through which to apply some of
+these controls is going to help.
+So [clears throat]
+about this whole OT reliability
+framework
+it comes from world experience like we
+who are we to tell you about this
+whisbang thing right this was developed
+uh by folks who have done this who have
+seen this from my part got 25 years of
+experience in IT and OT cyber security
+compliance 20 of those have been spent
+uh focused on utilities and critical
+infrastructure. I've also watched the
+movie Top Gun multiple times. So, I like
+to think that that will help me deal
+with and work better with
+people who may or may not have been uh
+former uh F-14 Tomcat pilots. Bill,
+>> thanks for that lead in, Sid. Um,
+so yeah, I spent uh 20 years in the
+Navy, uh, flying Tomcats, pointing nose
+stuff, uh, blowing critical
+infrastructure up. So then after I got
+out, um, I wanted to do something to
+protect our critical infrastructure, uh,
+and landed in cyber and been an adviser
+now here for a while. Uh, got uh, some
+battle scars there from Nerk, uh, both
+as a chief security officer and then
+director of the uh, the EISAC.
+um did Grid X, Grid Seccon, lot very
+familiar with that kind of thing. But uh
+working with Sid and the team at
+Integrity, uh is really where um a lot
+of our uh expertise has come together so
+that we're able to help uh our clients
+understand what they're trying to
+accomplish and do it in a most efficient
+and least painful way. That also does
+check the box, like Sid said, for
+compliance.
+So
+here's the laundry list, right? you
+you're familiar with probably every
+single one of those on there, maybe to a
+different degree or another, but just
+going down from the top, you know, CSF
+2.0 that's out there, uh, adding some
+layers, which we'll talk about here in a
+second. Nerk SIP has has, you know,
+built up over the years to really become
+more risk focused, but hey, it's also a
+very laborious process in the fact that
+they're just now starting to get that
+whole cloud thing addressed. So, uh,
+watch for changes there. You know,
+27,01,
+uh, TSA security directive. Sid
+mentioned, you know, reputational risk
+on his slide. Uh, Colonial Pipeline.
+Hey, congratulations. You're the the
+father of the TSA compliance regime, uh,
+despite your best efforts. Um, and we've
+seen that morph and and change over time
+over the last 5 years. Uh, 882 is
+obviously there for the OT flavor. SAN's
+top five, you know, they've got a good
+report out there. you do this these five
+things your risk will reduce a great
+deal but a lot of those are basic
+blocking and tackling same thing with
+the CIS top uh CIS top 18 you know GDPR
+is bigger and bigger you know if a
+European even decides to look at your
+website you should be GDBR uh GDPR
+compliant these days and then state
+privacy laws and AI laws Texas and
+California are really in the lead in
+those areas so we're paying close
+attention to that and then CII uh you
+know FK has a designation that they can
+place on certain information coming from
+the utilities to better protect that
+from public disclosure. So, knowing what
+those controls are. Um, and then I'm not
+even going to talk about DFARS and CMMC
+and uh, uh, I'm not even going to talk
+about that. So, what we're trying to say
+here is there's a lot of
+really good information out there.
+There's some good best practices out
+there. Some of them have regulatory
+teeth such as TSA, such as NERK.
+Depending on your organization and where
+you sit, um, you may have to pay
+attention to these more than others.
+>> Well, and before you go to the next
+slide, and I think it's going to tie
+into your next slide, it's important to
+look at all of those things and know
+that there's a bunch of commonality,
+things like flat networks and user admin
+credentials and, you know, default
+settings that are going to really be
+pervasive throughout. And so one of the
+challenges is, you know, taking a
+holistic approach, finding those things
+that you can do once and reduce your
+redundancy and save yourself some time
+and effort.
+>> That's a great point. Uh yeah, control
+redundancy, too. Um why make a control
+that only works to uh satisfy one of
+those regulatory requirements when you
+can make something maybe just a little
+bit tweaked and then satisfy everything
+and get some best practices from some of
+those other standards and frameworks.
+um your your folks don't want to keep
+coming back again and again and tweaking
+things. They want to have something to
+kind of set and forget and then take
+advantage if you have automations with
+that audit fatigue. Uh yeah, if you've
+sat through an audit uh on either side
+uh you know sometimes they get very
+latigious and the lawyers are in the
+room. Well, that's no fun for anybody.
+Um, so if you can demonstrate accurate
+and thorough uh evidence for an audit in
+the in the beginning, the auditors are
+often, you know, relieved that they
+don't have to go waiting through your
+your uh back office there as much as
+they thought. Um, but different
+standards require different checks in
+the block there, too. And then
+reporting. Um, you know, everybody talks
+about, hey, one single pane of glass,
+we'll be able to look at everything and
+as long as it's all green, we're good.
+Well, green according to what? and what
+are you drawing from? Where are your
+logs? What are you actually getting out
+of that? Uh AI is there to potentially
+help us with that. But still, um if it's
+green and it prints out a a gibberish
+report for you, uh you're still looking
+bad in front of the auditors.
+So, one of the
+nuances of the OT landscape, and this is
+this is true, uh honestly, I don't know
+why I was given this slide. If y'all are
+paying attention, there's a little
+yellow star down there at the bottom.
+Um, it's cuz I was kind of brought in
+last minute. One of our uh colleagues
+was not able to present, so we starred
+the ones that I'm supposed to speak to.
+Just a little background.
+Bill assigned me this slide at another
+conference. He gave an entire
+presentation just on this topic. We're
+not going to go into all of that. And
+this is a longstanding thing. This is
+not brand new. I think the real takeaway
+here is it is just becoming more
+profound. Especially in OT, your cyber
+and your physical interdependency is
+just more profound. When these funny
+little things like the packs and the
+cameras and the sensors uh go down, they
+affect your visibility. when your IT and
+your OT go down, I mean you'll have a
+network outage which will reduce your
+ability to monitor your, you know, your
+valves and your PLC's etc. So they are
+just so intertwined
+that it is in everybody's best interest
+to address them collectively
+and the places we've seen too um address
+ownership differently as the siso uh
+reporting to the CIO or equal do they
+have OT and OT security and IT and you
+know working with the HR so depending on
+your organization
+uh who owns what and how it affects your
+your bonus at the end of the year um
+might be completely different than the
+next utility down the road. So something
+to do there if you don't own something
+but you know that you need that you got
+an interdependency there. The best way
+to bridge that gap is coffee and donuts
+and talk to those people on a regular
+basis. So then they'll know your pain
+points to be able to help you especially
+in extremis. So, uh, Sarah, uh, Freeman,
+last, uh, speaker, just gave a a great
+presentation. Um, did mention about
+taking a bunch of these things and
+throwing in a chat GPT and and and
+seeing what comes out.
+It's getting better at that, but I tell
+you for a fact, AI models were not
+trained on OT, uh, the corpus of
+information that's out there. Yes,
+they're language models, but everything
+that went into them was not the stuff
+that we work with on a daily basis. So,
+in the end, a lot of the stuff we pulled
+out of 853, 882, CSF 2.0, TSA, Security
+Directive 02, we put into a spreadsheet
+so we could actually see the words
+ourselves, look across for the
+commonalities, and then start turning it
+into something more usable for us and
+our our clients. Um so aligning those
+physical controls um getting them into
+bodies uh and groups that would work
+that were able to kind of plug and play
+and we'll uh and figure out what the
+gaps are too. You know TSA is all about
+segregating your networks and uh being
+able to operate under a cyber attack. Um
+not everybody else has that viewpoint in
+mind but if you are subject to TSA
+authority uh you need to definitely look
+at those kind of things. Uh, one real
+quick point on the AI integration, and
+I'm sure you have seen this, but AI
+loves you. It wants desperately to agree
+with everything you say. And so, if you
+ask it a question, it'll probably say,
+"You're right. This is uh, you know, my
+mistake because it makes mistakes all
+the time." It was also not really
+trained on foreign stuff. So, if we're
+talking about OT in another country, it
+gets even worse, right? I found myself
+on a metro in another country and I
+asked Chat GPT I said hey what what
+train do I need to take and it said you
+need to take the number one and I said
+great and I got on the number one and I
+said chat GPT that stop is not on the
+number one and it said you're right that
+was my mistake right you need to take so
+just you know chat GPT and AI in general
+is absolutely the Reagan trust but
+verify and just know that there's that
+um inherent need to want to please you
+>> and uh you know investment decisions.
+What technologies are you going to get?
+What can they do? What are you already
+paying for that does this and this does
+this and this does this those uh you
+know redundancies there um that can
+affect the business's bottom line in a
+lot of cases.
+So um CSF 2.0 know like we talked about
+there um it doesn't talk about specific
+tools and technologies but it does give
+you some structure and language around
+how to speak uh you know apples to
+apples with folks in your organization
+um helps you determine which systems are
+really critical to your business
+processes and then uh also my favorite
+part is the uh the resiliency and the um
+uh the restoration. How do you recover
+from an incident? Because something
+probably is going to happen, whether
+it's just somebody kicking a a cable in
+the server room or an actual adversary
+on your systems, you want to have the uh
+ability to uh to work on that. And then
+uh a big piece that they added is
+why thank you Bill uh govern is is new
+and uh one of my one of my colleagues uh
+gentleman who was going to speak, he
+loves to talk about the governance
+portion. In fact, you'll notice that
+each one of these things is a verb. It's
+definitely active. The expectation is
+that we are going to govern. Uh he loved
+setting up a governance organization. He
+was in charge of IT and OT. When things
+went wrong, when things were difficult,
+he got blamed. Soon as the governance
+organization was established at his
+company, he was able to say, "It's it
+it's not me, it's it's them." So, it's a
+huge benefit right off the bat. But
+governance in general is what makes this
+resilience stuff possible. It is cross
+department. It is honestly the uh you
+know not just structure but what enables
+fast and effective coordination across
+across the enterprise, right? It talks
+about who owns the risk. It talks about
+making the call during an event. It
+talks about who deals with your third
+parties. If that's not in place, you're
+still going to be operating. And I know
+that there's another slide there in
+these multiple silos. And if you're in
+those multiple silos, you're just not
+going to be as resilient in the OT
+environment or it honestly, but
+especially in OT because it is so much
+fra so heavily fractured.
+>> Yeah. One of the key things on that
+slide is really uh security governance
+structure under physical security. I
+mean, who's in the role? They probably
+know it by their job title, but do they
+know how to escalate in a uh an event
+and then determine if the event is
+really an incident? And have they
+practiced that too? Are they scared to
+break glass because they might wake up
+the the seniors in, you know, asleep in
+the middle of the night when they should
+be waking them up? And then who has
+decision rights? Hey, this part of the
+network needs to get isolated right now,
+boss. Okay. Well, I can't make that
+call. Well, who can? [laughter]
+So
+>> it's not we we see not just a lack of we
+don't go to a company and see a lack of
+controls. The controls are right there
+in a big binder somewhere, right? It's
+ultimately about defining who has
+visibility and responsibility for
+implementing and maintaining and um
+effectively operating those controls.
+>> Right? So identify um that's you again
+gold star
+>> identify. Yeah. Again a verb uh
+different than identity, right? which is
+a big kind of component of cyber
+security. This is that s's top 20 cyber
+security controls number one know
+thyself know what you got identify it
+but it's more than that especially in OT
+it's not just identifying a list of
+cyber assets and we have gone into
+so many organizations to look at the OT
+environment and popped out one
+organization was uh 15,000 assets we
+walked down 70% of them were wrong in
+some capacity. Wrong IP address, wrong
+vendor, whatever it was. Another 20% got
+added. Another 3,000 assets were
+ultimately discovered and added to their
+inventory. So, it just illustrates this.
+You know, it you're not looking at a SIM
+tool that has visibility to all this and
+is able to report back. I mean, you can
+get some of that from some of the IP
+connected devices, but in a lot of
+cases, you just don't know what you
+have. And that underscores the
+importance of this. If you can't if you
+don't know it, you can't secure it. And
+this forms the foundation ultimately. Um
+everything else uh protection,
+detection, everything becomes so much
+easier if you know what you have. And I
+know we're kind of going through the the
+NSF stuff. We're trying to bring a
+little bit of clarity and focus on the
+OT, but the [clears throat]
+OTRF is largely built on the NSF
+framework. It is a a pure application of
+that framework to the OT environment.
+>> Yeah. And like uh if I remember
+correctly, Colonial Pipeline was a
+unsecured uh uh VPN with a password that
+got discovered and then that's a back
+door and then boom, they're ransom and
+and everybody's paying for that uh years
+down the road. So uh got to know your
+assets. um protect definitely you know
+figure out now that you know what you
+have uh what's critical what's more
+defensible than others what's less
+defensible what systems you have in
+place to do that what kind of redundancy
+do you have with those systems because
+like hey uh Solar Winds happens and all
+of a sudden you know you're uploading
+bad juju into your own networks based on
+a trusted thirdparty provider so getting
+that access identity control uh set
+across the network uh training your
+folks on how to do that efficiency
+efficiently and well lets them scale
+that uh there and then um you know just
+doing the the physical stuff uh a lot of
+organizations we go through the the
+electrical wires are all fantastic and
+then you look into a server closet and
+it's just a mess. So you can tell right
+away from an organization if they've got
+their uh their uh stuff and uh all
+together if they can they can make their
+server rooms look as nice as the
+electrical systems.
+detecting. Okay, now you know what you
+got. You've done your best to protect
+it. Somebody's going to be either
+rattling your doors or jumping around in
+the networks. Um, NERK with the new INSM
+uh inter internal network security
+monitoring that's coming out for the
+highs and mediums with ERC U and
+eventually probably for mediums without
+ERC and the lows uh for the impact
+ratings.
+That is a recognition that you can't
+just put a fence around the hen house
+and think that you're going to be safe.
+The fox is probably going to get in
+there and you need to be able to look at
+those tracks. So being able to get
+logging to the right places so that the
+logs can't be touched by anybody trying
+to cover their tracks, but also so that
+you can aggregate them and then use the
+magical technologies you've got in terms
+of SIMs or soarses or or AI uh to to do
+some analysis on that and then looking
+for that abnormal behavior uh things
+that just don't make sense because a lot
+of the organizations that get onto and
+into the networks want to live off the
+land and just use those tools that are
+already there, but hey, did they really
+need to spin up another virtual machine?
+Nobody else in the company's doing that.
+Why is this all of a sudden running?
+Little things like that that you can
+detect with that kind of uh monitoring.
+>> Well, and it's it's important if if I'm
+just kind of pulling on a thread on
+detect uh kind of going back to identity
+and identify. Um I probably should have
+said this on the slide, but it's
+important to remember that, you know, an
+asset list and having a list of all the
+stuff that you have is important.
+Identify is really more about more than
+that. It is also about identifying those
+interdependencies, right? Because you
+have so many OT devices that simply
+can't provide the log to the sore and
+the SIM. And how do you detect
+abnormalities if you don't know about
+interdependencies between your systems?
+So identifying is not just your asset
+list. It's identifying how the entire
+operational picture kind of fits
+together.
+>> And just to be to
+falling down equin a little bit more. Um
+if you've seen the Olympics and you've
+seen the fantastic drone displays, you
+know what they're capable of. and drone
+detection is becoming more and more of a
+challenge, especially if they uh are
+doing something to your infrastructure
+or even if they're just planting another
+hot spot that pretends to be on your
+network or trying to get on that way.
+So, the physical security aspect of
+detect is becoming uh a bigger challenge
+as the drones get out there and uh and
+do their worst. And then responding um
+break glass, let somebody know, share
+it. Uh there was one electricity
+electricity utility I did know that in
+the respond piece of the business the
+adversary was on their their systems and
+they were reading the emails that
+they're sending back and forth. So don't
+necessarily rely on your enterprise
+systems for responding to things. Have
+an outofband uh capability already set
+up to that. Um you know work through
+these things. This is where uh tabletop
+exercises come in huge. Um, this is
+where knowing somebody's voice on the
+other side of the phone and maybe even
+in this day of voice changing, having
+code words, we're using code words. Um,
+it might have to come to that if you're
+extremely uh valuable to the
+organization and the organization is
+extremely valuable to uh, you know, the
+national security or uh, economy. um law
+enforcement, emergency coordination.
+Some of the best utilities at this
+brought their law enforcement folks into
+the substations and said, "Look, if
+somebody comes here and starts doing
+like the metaf substation and starts
+plinking on uh you know uh transformers,
+we're going to tell you, but if these
+fences are not open, if we're not
+wearing a helmet and a badge, you do not
+go in there after them because you will
+probably get fried." And they they
+totally got that. So they're staying on
+the outside of the fence and waiting for
+the bad guys to get fried. Um, so
+anyway, yeah, business continuity. Are
+the things that are getting affected
+going to knock out your business? Can't
+you continue your mission that way? So I
+mentioned secure incident
+communications. Big foot stomper there.
+>> I I can't actually see the slide back
+there, so I'm not reading off of any of
+it. Um, but recover I'm super excited
+about this slide, y'all. The the big
+thing that people will look at with
+recovery is just pulling a system back
+up and running. And recovery is so much
+more than that. Especially,
+somebody needs to count the number of
+times I say especially in OT. Uh we can
+make it a drinking game. Uh in any case,
+especially in OT,
+it's more than just recovering a system
+or a or a cyber asset. it is doing so
+safely because of the implications for
+safety and operational impact. This is
+also
+one of the best opportunities for any
+organization to become more resilient.
+We've we've seen a lot of companies that
+are able to recover quickly,
+but if you're not putting a feedback
+loop in there and learning from your
+mistakes, you're missing a really big
+opportunity to make your company better
+overall at responding to threats, which
+you know continue to evolve. So, one of
+the reasons I love this recovery
+one of this this recovery slide is the
+fact that it insinuates so much more
+than just what you might take at face
+value. Learn from your mistakes. It's
+one of the biggest opportunities. Um,
+and I I can't really say more than that.
+>> Yeah. And the other thing too is the
+adversary um and we'll call it say uh
+FSU not Florida State but former Soviet
+Union now Russia uh has made malware
+that will affect SEC uh safety
+instrumented systems or SIS like the
+Triton Tris malware in 2017 in Saudi
+Arabia petrochemical plant. They
+attacked the safeguards in the plant
+that if the plant went out of limits it
+would have blown up. A lot of luck
+happened and it didn't blow up, but we
+found that. And yes, this is an attack
+against your worker's physical security
+and uh you got a guard for that, too.
+So,
+pretty picture. Um, so this is the uh OT
+resilience framework. Um, like Sarah
+before us and like us now, uh, you got
+your event, the incident, whatever
+happens. Uh, we like stay keeping
+everything at the event level. It's an
+event. We're going to figure out if it
+actually rises to the incident level. We
+have to make declarations, but we're
+going to take our time if if we have it
+to figure that out. So, left of boom are
+the things you can do beforehand. Right
+of boom are everything that has to
+happen once you start figuring out that
+things aren't normal. You know, it might
+be uh you know, uh maybe you're not
+getting any logs out of things anymore
+and that might be a good enough event.
+Or it might be, hey, the CEO was
+captured and held for ransom. that's
+kind of an incident right away. So, um
+you do that that stuff beforehand, you
+do the training like Sid talked about,
+you do the repetition through exercises
+after and then you get governance uh all
+throughout that. You get your policies
+and your procedures ready to go and you
+work through those with the people who
+actually have to live them. Don't just
+hand it out and give it to the folks and
+say this is how you thou shalt uh
+perform. Let them get their input in.
+Let them tell you I can't do this. I
+need this tool or this training or
+whatever in order to perform this. And
+then you can figure out implementation
+phases too. uh you don't have to for for
+example take threat intelligence and
+cram it right up there as the first
+thing you do at your organization
+because if you're just trying to ingest
+threat intelligence and you don't do
+that number one like we said asset
+inventory, you might just be taking in
+information you don't even need and then
+having to parse it and then figure out,
+wow, I don't have that type of tool.
+It's not going to affect me anyway. So
+that's what we mean by implementation
+phases. um basic uh issues to address
+first. BIAF, I think that's a Gartner
+term. Those things that you can hit and
+hit early and often to get the biggest
+bang for your buck right away and then
+uh get your folks on the other stuff
+that matters.
+>> But but Bill, why are those things
+grayed out underneath?
+>> Oh, yes. Um so you can see the the gray
+stuff in there. Those were actual
+control things that we set up for a uh
+oil and gas utility. It varies, you
+know, it must be this tall to enter for
+the ride, but it's going to be a
+different ride for everybody inside.
+Meaning, we can take uh the knowledge
+that we gain from the experts at that
+organization and build something that
+makes more sense for them, not only in
+terms of what their personnel can do,
+but where their roadmap is going with
+their current training and technology.
+Yeah. And and obviously this is a pretty
+picture, but that's ultimately what a
+framework is, right? It is a framework,
+a lens through which to view very
+complicated uh scenarios. And there's
+very few, especially in the uh blinky
+blinky world, scenarios that are more
+complicated than an OT environment. I
+mean, they're just
+>> What was the phrase I was supposed to
+use for the drinking game? Especially in
+a OT. There you go.
+Uh, this helps, right? It's not a
+one-sizefits-all. It's not a panacea.
+It's not a magic blue pill, but it is I
+can't believe I just said that without
+Bill chuckling.
+>> I am chuckling.
+>> Um, but it does provide that framework
+for you guys to view that complicated
+environment through and apply your
+controls more effectively. So we're
+going to talk about a few areas that
+come together and uh you know like
+peanut butter and chocolate and make
+great taste. So OT acid inventory, we
+already talked why that's so essential
+for an organization and you walk into a
+place and even something multi-state
+uh you know several thousand personnel
+they don't have a handle on this uh for
+whatever reason and it's probably
+because uh you know a person just got
+rotated or promoted and they used to
+maintain the database for whatever and
+uh it just wasn't something that was
+institutionalized. It was more you know
+kind of a personal pep project. Um, and
+then you know like Sid said, don't just
+base it on what you got. What's more
+important is it a printer on the network
+or is it that u, you know, PLC over
+here? So figuring out those kind of
+things and how Tong, you know, maybe you
+got a gold disc sitting right next to
+it. Have you trained to actually recover
+it with that? You a lot of organizations
+haven't, so they don't really know what
+a recovery time really is going to be.
+>> I love the fact that Bill stole this
+slide from me.
+Um, you see the the yellow star. Um,
+that's that's great. I think one of the
+things to to kind of keep in mind, you
+got the kind of Purdue model over there
+with your different network layers. It's
+really easy to kind of keep track of the
+upper two.
+In order to keep track of the the lower
+two, they use specialized systems or
+specialized sensors to get the data that
+you need in order to automate that
+stuff. Automating it is super important.
+We can't stress that enough, but it's
+not going to get you all the way there.
+There are some really um difficult
+challenges getting vendors access to
+some of this stuff. You know, you can't
+just necessarily do it through a VPN.
+You might have to specialized again
+either specialized tools or specialized
+jumposting
+in and out. I'm about to put the
+microphone down and just holler super
+loud. My kids tell me all the time. Um
+>> you can trade here. It's probably a
+user. improving this asset visibility is
+one of the biggest things that a company
+can do to get bank
+>> and then also uh Purdue model awesome up
+and down hey I got zero we even there's
+a level zero conference right level zero
+going all the way through level five
+what it doesn't necessarily talk about
+are that uh east west travel that the
+adversary can do and the micro
+segmentation that needs to happen
+between devices uh routers access
+control lists all those kind of things
+you can make it a little bit more
+difficult and uh de uh increase their
+need to be on there longer so you can
+increase your chance of catching them
+with detection. So uh we talked about
+backup and restoration. There's no gold
+star there, so I'll keep going. Um yeah,
+those key and critical systems, not only
+is it sitting there ready to use, but
+you've exercised them, you've trained
+your people on them, they know how to do
+that almost in their sleep. Uh they can
+bring it right back up. The challenge
+there is though, if you're using
+something that the adversary or some
+badness already happened to and you're
+just reloading it back onto that device,
+you might not have solved the problem
+well enough that they can't just get
+right back onto it. So, it might be a
+game of whack-a-ole. So, you have to
+take a holistic look at it and try and
+figure out uh what's going on. How did
+the uh how did the badness get there in
+the first place?
+I think we're doing pretty good on time.
+No gold star. So connecting those
+operations. We mentioned the silos
+before and definitely organizations that
+um you know have and we've we've seen
+the turf wars sometimes with uh various
+folks getting out there and uh and
+directors you know almost at loggerheads
+with each other either fighting over
+battle uh fighting over uh not battle um
+what they call budget. It begins with B.
+It's close enough. Uh but IT, OT, HR,
+all those things are interrelated. You
+got the business, you get the cyber
+security piece. Some people break it out
+between it and OT. Um some people keep
+uh you know, lump it all together. Um it
+just depends on where people are getting
+a paycheck for a a title and what they
+actually can do within the organization.
+So you want to make sure you know a lot
+of those things on there. um maybe
+you're all gung-ho with security, but uh
+that's going to impact operations if you
+keep doing a lot of things that you're
+doing. So, you have to have a balance
+there that the business will uh will
+live with. Uh Sid mentioned
+interdependencies a lot. Um
+and really that coordinated execution
+across teams. Um
+we've seen more and more organizations
+you know actually use Microsoft Teams
+and Zoom or whatever they're using and
+actually doing video calls now so that
+uh it's harder to spoof those but then
+also you get to see the people the
+nuance there uh when you're going
+through stuff and that can be really
+handy in Extremis um if you're looking
+at somebody and badness is happening and
+you know that Bob on the other end or
+Sally over
+uh has worked with you before. So that
+helps.
+Uh oh, you can have this one. I I'll
+give you one back. You want it? Okay.
+So, yeah. Uh roles and responsibilities.
+Um it's not just one thing to have those
+titles and have the uh the the personal
+relationships built. You need something
+institutionalized. So, you know, hey,
+Bill wins the lottery tomorrow, goes off
+to the South Seas. Somebody needs to
+step into my boots and say, "Hey, I've
+got this. These are the things I'm
+responsible for." You know, I think I
+said I didn't say accountable.
+Responsible, accountable, consulted,
+informed. Um, and then also thirdparty
+risk management. Holy cow. Uh, we could
+spend all day talking about that, but
+just the organizations that you're
+paying money to provide their tools or
+technology. Um, racking and stacking all
+that in terms of criticality. Uh, what
+do you do in case of badness there? Are
+they going to inform you even if they're
+having problems or do you have to read
+about it, you know, see it on a a Chiron
+on a uh a news program? Um, and then,
+uh, you know, that role-based training
+too. Um, don't put your people in a
+situation that they're unprepared for
+and expect excellence. Put them in
+something with your guard rails around
+it. Train them to say, "Hey, I need to
+speak up if this is abnormal." And then
+uh and they will speak up then as
+opposed to other people who get crushed
+by some businesses where you know oh
+well you woke me up in the middle of the
+night.
+>> I'm having so much fun up here, Bill.
+I'm I'm glad you used the word
+inextremist. Um that really kind of
+helps me out.
+>> That's my second time.
+>> So we're in case you missed it, you
+know, obviously you have kind of set the
+whole presentation up in the before the
+boom after the boom. before the boom
+were kind of all the challenges that are
+are in IT OT uh the framework is a lens
+by which you do this we're talking about
+the challenges overall in implementing
+the framework itself and organizational
+change management is one of the main
+challenges right it is possibly the most
+important uh
+challenge so so many companies
+[clears throat] will spend a lot of time
+and money putting getting a framework in
+place and then not uh effectively do
+change management. So the three
+challenges is one they lose value
+through poor adoption. They spend a lot
+of money, don't get their value, they
+have operational uh friction. I just got
+the five minute thing that's why I'm
+starting to speak really really fast. Um
+[clears throat] they don't get uh a
+clear picture of what they're supposed
+to do. So they
+kind of slow down. Then you have
+cultural resistance, especially if it
+slows down and you're seeing things not
+be as proficient as they used to be.
+You're going to go back to the old way.
+So they'll cultural resist and then
+change fatigue. I mean, especially we've
+been in organizations that have gone
+through three or four iterations of
+trying to implement controls and they
+fail. And then every time it fails, it
+gets harder to do the next
+transformation. So how do you fix that?
+You got five levers. One, you got to
+communicate the why. You got to tell
+people why they're doing what they're
+doing and coordinate that back,
+correlate that back to real world
+examples. Two, you've got to train for
+adoption. Bill touched on that. It's not
+just awareness. Put people in realworld
+training directly responsible for their
+role. It will help. You've got to three,
+engage leadership and make sure
+leadership is visible. Visible
+leadership is critical. Uh it helps set
+the tone for the whole thing. Four, you
+got to empower champions. Local
+champions make things so much more
+effective. And five, you've got to
+reinforce this stuff. Track it, measure
+it, monitor it, report on it, right? Uh,
+OCM ultimately is where it turns the
+plan into actual action.
+>> So, yeah, exercises, tabletops. I mean,
+if you want to talk war stories with
+Grid X, I'd be happy to do that all day.
+But, uh, really, you can even bring in
+your board, but don't do it until you've
+actually done this kind of stuff. if you
+kind of know what the answers are going
+to be. Um, do something that's a snippet
+of what you want to test and then build
+from there. Uh, do it regularly though
+and also make it realistic. Uh, you
+know, set up a media room with lights
+and cameras and get your crisis
+communicator out there to pretend to
+give a real world message. Um, you know,
+definitely, uh, compliance regulators
+love tabletops. They love seeing that
+you're doing them. Some of them even
+enforce that. So, keep that on your
+radar. Um, and then you know post
+incident and post exercise reviews.
+Don't just do what you do and put it on
+a shelf somewhere and analyze it. Figure
+out ways to get things to be more
+better. Technical term.
+So some takeaways um definitely you know
+safety, reliability, operations, your OT
+uh risk uh lies in all those areas.
+being able to analyze that and then take
+the best of the the brightest minds out
+there with all these frameworks and
+standards and boil it down so that you
+can make them usable at your
+organization. Um yeah, compliance
+doesn't get security, doesn't get
+resilience, doesn't get reliability, and
+vice versa. But it gives you a baseline.
+Nerk's official word, yeah, will give
+you a baseline of security with
+compliance. Going above and beyond that
+is what's going to keep you a little bit
+more secure that way.
+um exercises we already talked about. So
+the ROF really uh we want to get that
+the completeness of program the accuracy
+the things in there uh to get the
+regulatory and security controls in
+place that an organization can use. I
+think we are we're right at time pretty
+much
+>> close enough.
+>> Are there any questions? And I got to
+hand off my microphone which seems to be
+ironically working well now uh to this
+gentleman in the green.
+questions.
+>> All right, right now we got one more
+minute. So,
+all right. Well, thank you guys so much
+for
+app.
+>> Thank you very much.
