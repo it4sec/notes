@@ -1,0 +1,1724 @@
+ABOUT
+================================================================================
+Title: BalCCon2k26 - Zoz - Manufacturing Minesweeper!
+Author/Channel: BalCCon - Balkan Computer Congress
+Channel URL: https://www.youtube.com/channel/UCoHypmu8rxlB5Axh5JxFZsA
+Video URL: https://www.youtube.com/watch?v=vppUxDakF1Q
+Video ID: vppUxDakF1Q
+Published: 2026-10-18
+Duration: 52:54
+Views: 172
+Likes: 1
+Comments: Unknown
+
+Description:
+BalCCon2k26 - Dead Reckoning - Zoz - Manufacturing Minesweeper!
+
+
+MACHINE PROCESSED DATA
+================================================================================
+OpenAI model: gpt-5.6-luna
+
+# BalCCon2k26 – Zoz – Manufacturing Minesweeper!
+
+## Author, credentials, and contact information
+
+- **Speaker/author identified in the transcript:** **Zoz**
+- **Formal full name:** Not provided.
+- **Credentials:** The introduction describes Zoz as a “friendly neighborhood Australian hacker.” No formal degrees, job title, institutional affiliation, or other credentials were provided.
+- **Author/channel listed in the About section:** **BalCCon – Balkan Computer Congress**
+- **Channel:** https://www.youtube.com/channel/UCoHypmu8rxlB5Axh5JxFZsA
+- **Video:** https://www.youtube.com/watch?v=vppUxDakF1Q
+- **Personal email, website, or other direct contact details:** Not provided.
+- **Additional authors:** Not provided.
+
+## Summary
+
+This presentation examines the practical difficulties of turning hacker-built prototypes into manufactured products. Zoz frames manufacturing as a game of “Minesweeper,” where the mines include financial risk, manufacturing defects, vendor dependencies, design constraints, post-deployment failures, repairs, and customer support.
+
+The central argument is that building a prototype for personal use is fundamentally different from producing something for other people. A product must account not only for its technical function but also for manufacturing yield, pricing, supply continuity, repairability, documentation, shipping, returns, staffing, and long-term support.
+
+The talk uses two projects as case studies:
+
+1. **The Bee Sodomizer**, a small electronic device that could generate a fake blue screen of death on a monitor and was later expanded conceptually into a physical penetration-testing tool.
+2. **The CamGlide**, a mechanical/electronic camera slider designed for professional film production and distributed through an agency rental model.
+
+The Bee Sodomizer illustrates the risks of bootstrapped, low-volume retail manufacturing. It used a Parallax Propeller microcontroller to generate an XGA video signal, together with a video switcher, VGA connectors, and a battery. The product was manufactured and assembled in China in a run of 100 units. Although the bill of materials was approximately \$50, a retail price of roughly \$100 proved difficult to justify for a nonessential novelty tool. Fifteen units were returned nonfunctional, largely because of failures involving the fine-pitch QFN-44 Propeller package. Parts shipped from the United States also became stuck in customs, causing the product to miss its initial sales opportunity at DEF CON. The remaining units were eventually sold at or below cost.
+
+The CamGlide demonstrates a more complex product-development path. It combined mechanical components, electronics, motor control, feedback, a user interface, and a rental-based business model. The units were largely manufactured in the United States and assembled by the developers. Instead of selling directly to users, the team worked with a rental agency that handled most support while the developers handled repairs.
+
+The CamGlide’s development revealed how early design decisions constrain later revisions. The enclosure fixed the available internal geometry and forced later additions—including a redesigned power supply, encoder, acoustic isolation, replacement display, and custom gearbox—to fit within the existing physical envelope. The design also depended on several external components: a brushless DC motor controller, a motor with planetary gearbox and Hall sensors, a 4D Systems resistive touchscreen, and Arduino Pro Mini modules. These choices reduced development effort and cost but created dependency and compatibility risks.
+
+Field use exposed problems that were not apparent in the prototype. The planetary gearbox introduced backlash and could allow a vertically mounted camera to move under gravity. The motor was also noisy for some filming situations. The team replaced the planetary gearbox with a custom worm-drive and bevel-gear arrangement, which improved both holding behavior and acoustic performance. Mechanical end stops were insufficient because a heavily loaded carriage could carry enough inertia to damage the system even after triggering a limit switch. The design therefore gained optical encoder feedback and magnetic Hall-effect limit sensing. A further failure occurred when magnetic tape used to trigger the Hall sensors demagnetized over time.
+
+The presentation concludes that product development requires planning for more revisions, failures, and costs than initially expected. Outsourcing and reuse of existing components can provide economies of scale and save engineering effort, but they exchange development effort for reduced control. Vendor parts, software tools, supply chains, and manufacturer documentation can all change unexpectedly. Zoz recommends preserving repair-part inventories, leaving expansion and debugging provisions on production boards, carefully evaluating production-run sizes, considering licensing as an alternative to direct manufacturing, and incorporating contractual protection when licensing products.
+
+## Key technical ideas
+
+- **Prototype-to-product transition:** A device that works for its creator may require major changes before it is usable by nontechnical customers.
+- **Manufacturing as a systems problem:** Product success depends on funding, assembly quality, supply continuity, testing, support, repairs, pricing, and timing—not merely circuit or mechanical design.
+- **Low-volume manufacturing risk:** Small runs may have poor economies of scale while retaining substantial risk of unusable parts and assembly defects.
+- **Manufacturing yield must be measured:** The Bee Sodomizer experienced a reported 15% nonfunctional return rate, demonstrating that an experienced contract manufacturer is not automatically reliable for every small production run.
+- **Component reuse versus control:** Off-the-shelf modules such as motor controllers, touchscreens, motors, and Arduino Pro Minis can reduce cost and development time, but introduce vendor, form-factor, firmware, and availability dependencies.
+- **Enclosure-driven design constraints:** Once an enclosure is manufactured, later improvements must fit within its fixed geometry. This can force compromises or expensive redesigns.
+- **Design for field misuse:** Equipment should account for how users actually behave, including operation at maximum speed, ignoring limits, improper packing, and rough handling.
+- **Mechanical protection through sacrificial elements:** The CamGlide used a breakaway linkage to limit damage when the carriage hit an end stop.
+- **Feedback and position awareness:** Encoder feedback was added because motor pulse counts alone could not reliably determine carriage position, particularly during slow movement and under mechanical backlash.
+- **Sensor selection and hidden failure modes:** Magnetic Hall-effect sensing avoided some mechanical-switch limitations, but demagnetized magnetic tape created a difficult-to-diagnose failure.
+- **Mechanical redesign for multiple objectives:** Replacing the planetary gearbox with a custom worm-drive system addressed both backlash/back-driving and excessive noise.
+- **Production-board flexibility:** Zoz recommends adding pin breakout rails or similar provisions to production PCBs so that later software or hardware changes can be accommodated.
+- **Vendor lifecycle risk:** A display module was discontinued and replaced by a nominally similar part with different mounting points, pin assignments, serial API behavior, and visual characteristics.
+- **Software-tool dependency:** The shutdown of Eagle’s license server forced migration to KiCad, showing that development tools can become production risks.
+- **Documentation is not infallible:** The motor’s actual mounting pattern differed from the relevant manufacturer data-sheet information because the purchased motor and gearbox configuration did not match the assumed version.
+- **Support is part of product engineering:** Documentation, questions, shipping, repairs, returns, staffing, payroll, and regulatory work must be included in the product plan.
+- **Funding-model tradeoffs:** The talk compares bootstrapping, advance funding or crowdfunding, licensing, direct retail sales, and agency rental. Licensing and rental can reduce direct support obligations but introduce dependence on partners.
+- **Planning multiplier:** Zoz presents the humorous rule that manufacturing can take approximately “pi squared” times as long and cost approximately ten times as much as expected, especially when uncertainty is high.
+- **Timing and pricing matter:** Even a technically successful product may fail commercially if the market opportunity has passed or the achievable price is too low.
+
+
+TRANSCRIPT
+================================================================================
+Transcript source: English transcript (automatically generated)
+
+[music]
+[music]
+[music]
+[music]
+>> Okay. Hello everyone. This next speaker
+probably doesn't need an introduction,
+but we'll do one anyway.
+>> Who the [ __ ] is that guy?
+>> Your friendly neighborhood Australian
+hacker.
+Zoz will be talking about manufacturing
+Minesweeper. Say hello to Zoz.
+>> [applause]
+>> All right.
+Thank [cheering] you. Thank you
+everyone. Thank you.
+No. No applause, please.
+Oh yeah. So this this talk
+is about manufacturing and uh
+If you read the very brief description
+in the schedule, it's basically about
+how much of a pain in the ass
+manufacturing is and all the ways that
+you'll [ __ ] it up. So like it's a
+Basically it's a minefield and so the
+Minesweeper is all the mines that you
+might encounter when you manufacture a
+product and hopefully
+after you see this talk, you won't make
+the exact mistakes that I did. But
+anyway, you you probably will make some
+of them. But anyway, this is just
+in case you're ever thinking about
+making your own stuff.
+And basically the the point of it is
+that you know, we're all hackers and we
+like to hack stuff and that stuff is
+usually other people's stuff, right? The
+stereotype is vendors make stuff and
+hackers break it.
+But hackers
+like El Cantaro said in his keynote
+they also like to build stuff, right? We
+we all are building things all the time
+and often it's like tools and things
+that
+we find useful. Um and
+sometimes you're like, "Yeah, I find
+this thing useful. Maybe other people
+will find it useful, too."
+Uh so, some really classic examples that
+should be familiar to everyone here, um
+hacker keyboards, right? There's a whole
+subculture of it. We've had people
+present them here at BalCanton. Um and
+often people will open source them or
+make them for sale. Um and then the
+whole badge life thing, right? Like
+badges became a huge thing and that's
+small volume manufacturing, right? It's
+like for a number of people at a
+conference. Might be everyone at the
+conference. Uh like Barris's badges this
+year or it might just be for a select
+few at the conference, but this whole
+badge life thing, right? That's That's
+manufacturing. Um
+maybe not assembly, but uh that's where
+you're like, "Oh, yeah, this here's a
+cool thing that I made and I want other
+people to to use it, too."
+Um
+so,
+you know, you're often going from this
+one this one-off thing that you made for
+yourself or maybe a couple, so a
+prototype and going to a product and
+there's a lot of challenges uh that
+you'll encounter. So, um throughout this
+presentation, I'll sort of uh flag four
+classes of challenge. So,
+one is funding.
+Uh one is the actual manufacturing
+process itself.
+Um then there's everything like post
+manufacture where you're making sure
+that it actually works, the reliability
+and the quality control.
+Um and then support. Support is
+something that uh a lot of people can
+forget, right? But if you're actually
+selling a thing and people going to use
+it, they're going to have problems and
+they're going to complain about it and
+you're going to have to support it.
+Um and I'm going to leave out uh here
+the whole I you know, like how do you
+get people to buy the thing, the whole
+marketing, but that's a whole other
+universe, too, right?
+So, I'm going to sort of uh cover two
+examples uh here from my own experience.
+Um and so, they sort of cover some of
+these some some different aspects of
+these categories. So, the first example
+uh is something that's all electronic.
+Um, and in terms of the manufacturing,
+and then the other example is mechanical
+and electronic hybrid.
+And then two funding models, different
+ones for these products. One is straight
+up sales,
+and the other is a rental model.
+Um,
+there's there's there's been some
+problems run into in both of those both
+of those aspects.
+Also, let's let's talk about money for a
+second.
+Um, there
+I see like basically three different
+funding models you can have for your
+product. Um, you can bootstrap it, so
+that means you pay for everything in
+advance, and then you go out and you try
+and sell it and hopefully try and make
+your money back, maybe with some profit.
+Um,
+or you can try to get the money in
+advance. You can do some fundraising, or
+you can sell them in advance, right? And
+so a big popular aspect of that these
+days is crowdfunding.
+Um,
+and you know, you can have problems
+there, too.
+And then the third category, and maybe a
+lot of people might not be familiar with
+doing this,
+but this is licensing. And so this is
+where you design your product, and you
+give it to someone like Dennis, and you
+make it his problem, right?
+Uh, you'll avoid a lot of the mines if
+you can do this. And so when I first
+started hanging out with Joe Grant,
+hopefully everyone knows from last year,
+um, he was like, "Never make make make a
+product. Like manufacturing sucks. Like
+licensing is the way to go." He's like,
+"I never make anything. I always license
+it. It's just like too much of a pain."
+Um,
+one thing I just want to say too here,
+in in the money aspect, again, remember
+the support. If you're
+going to do the support yourself, it's
+going to take a lot of time. If you're
+not, if you want to hand that off to
+someone else, that's going to cost
+money. Staffing costs money, multiplies
+your staff.
+So support involves things like making
+the documentation, answering people's
+questions, packing and shipping the
+product, dealing with repairs or
+returns.
+Um
+are you going to do all of that stuff?
+If you're not, then you're going to have
+to staff up. Then you have to deal with
+payroll, wages. You might have to deal
+with regulations, right? You've got to
+like fill out different tax returns and
+stuff. So, that stuff gets complicated
+real fast. So, one quick anecdotal
+example of that, I have some friends who
+started a uh company making fireworks
+sequencing systems. So, these are uh
+wireless boxes that um
+you know, they fire the fireworks when
+they get when they get the signals.
+And it's just the two of them, and they
+said
+you know, they're always really worrying
+like, if we get too much business, then
+we're going to have to staff up. And
+as soon as they have to staff support,
+that's going to cost two salaries
+instead of one, because they're going to
+have to pay the person, and they're
+going to have to do all the um like
+extra stuff they have to do. So, they're
+going to have to double their revenue in
+order to add an extra staff member,
+basically. So, you got to keep that in
+mind.
+Anyway, so onto the examples. The first
+example, um I had an uh idea for a
+device. Um it ends up being called the
+Bee Sodomizer.
+Uh my idea was for a prank device,
+basically. So, a little tiny dongle that
+you could plug into a monitor, and it
+would
+at on some time or pop up a fake blue
+screen of death. So, something I thought
+it was it would be something like super
+super simple, just a fun little device.
+Um
+and so I mentioned it to my
+aforementioned good friend, Joe Grand.
+And he was like, "Oh, dude, that would
+be an awesome pen testing tool, right?
+Oh, we you know, you could put an IR
+sensor on it. You could trigger it from
+across the room, right? Like you you
+could and you could use it to prove that
+you were there, like when you when you
+broke into like a a building as a as a
+physical pen tester, you could say, 'I
+was definitely there because you know,
+the Bee Sodomizer's there.' So, uh you
+know, he he said like, 'Yeah, add the
+trigger mode and stuff.' And then we're
+like, 'Oh, you know,
+um
+as you remember, I said Joe said never
+manufacture your own products. So, of
+course,
+I got him to disregard his own advice
+and manufacture a product with me. So,
+we designed this and to present it and
+sell it at DEF CON.
+Um this was my first exam- experience
+manufacturing uh in quantity for anyone
+except myself.
+Um and so, we bootstrapped it. You know,
+this was just the two of us. We're like,
+"Oh, yeah, we'll build this thing.
+Uh we'll we'll put our own money into
+it, and then we'll sell them at DEF CON.
+[clears throat] It'll be awesome."
+So, uh we got the uh
+the you know, it's just a PCB with
+components. So, we got it fully
+manufactured and assembled in China. Um
+and uh
+you know, Joe at that time was doing the
+DEF CON badges. So, he knew the
+manufacturer of the DEF CON badges. He'd
+set that all up. So, we'll use the same
+manufacturer. Everything's going to be
+cool, right? They're super reliable.
+They're doing like uh you know, at that
+time, 10,000 DEF CON badges. What could
+go wrong, right?
+Um so, uh here's a little bit about the
+product. Um
+basically, it's uh the board had a
+little microcontroller on it, and it had
+a a video switcher, and some VGA
+connectors, and a battery, and so on.
+And so, for the microcontroller, we
+needed something that was fast enough to
+uh generate an XGA um video signal.
+So, Joe was like, "Oh, you know, at that
+time, uh a lot of microcontrollers
+weren't that fast uh first weren't fast
+enough to do it." He's like, "Oh, the
+Parallax Propeller can do it. We should
+use the Propeller." So, this is a a
+microcontroller maybe uh very few people
+um here would be familiar with. Uh
+certainly the first time I'd used it.
+Um it's a
+uh it was design- designed by Chip
+Gracey at Parallax, and um it was a
+naturally multiprocessor
+microcontroller. So, it had this uh
+inside it, it's got a bunch of little um
+basic CPUs that uh all run um in a in a
+cycle one after the other
+um
+in this in this uh sort of weird kind of
+round-robin arrangement.
+And it comes in these three form
+factors.
+Uh and we were going to use the smallest
+one, the QFM 44, um, for this for space
+reasons because we wanted to make this
+device as small as possible. So, here's
+a little internal schematic of the
+Propeller, and you can see all of these
+little tiny, um,
+uh, processing units that are called
+cogs, um, and it's programmed in this
+language called Spin, uh, and so
+you pass stuff off to these different
+these different cogs, and you can see in
+the lower right how, uh, the the, uh,
+sequencer,
+um, sends a timing signal to all of
+these cogs in order and and and sort of
+spins around, um, activating these
+little multi-processing units.
+So, here's the schematic of the Bisou
+Demizer, um, mostly the microcontroller,
+um, and the video switcher.
+And there's the bill of materials.
+And, uh, you know, there's no need to
+read through all this stuff. You can
+always go back to the the the DEF CON
+slides to to get those if you want, um,
+but key point here, the bill of
+materials cost of this whole thing,
+including the circuit board and
+everything, was about 50 bucks.
+Um, there's the there's the layout. Um,
+we wanted to get it as small as
+possible, so it had to be a ended up
+being a four-layer board, so you can see
+on the inner layer, basically, that's
+the that's the ground plane.
+Um,
+and, uh, we got it down to a little bit
+over, um,
+2 by 1 in in size. Uh, and there there's
+a photo of it, so it's really not much
+bigger than, um, the two connectors and
+the battery. So, really really got it
+pretty small.
+Um, that, uh, one on the lower left, um,
+is the, uh, little programming interface
+for the Propeller.
+So,
+where were the mines in this, uh,
+in this process?
+Well, first of all, the retail sales
+funding model. So, a good rule of thumb,
+um, for people who are making products
+for retail is your retail price should
+be about twice your bill of materials
+cost, right? Um,
+because all of the other stuff, uh, that
+you're going to have to take care of,
+plus your profit, right? So, when when
+go when you go like buy something from
+any of these like hobby electronics
+places, like it's usually costing them
+about half what you're paying for it. Um
+100 bucks was a little bit too much uh
+for this tool, right? Like uh this is
+just kind of a funny thing. It's not
+like uh yeah, it could it could be a pen
+testing tool, but it's definitely not
+like a critical pen testing tool. So,
+that's kind of a high price.
+Um
+so,
+uh we ended up uh not selling them all
+at 100 bucks. We only sold a few of them
+for their for their recommended retail
+price, and we unloaded them almost all
+of them at a loss to us.
+So, uh I you know, I ended up going back
+to multiple DEF CONs with these with
+these PISADMIZERS, and we ended up
+selling them basically at cost minus,
+promising we would give 10% of that as a
+donation to the EFF. So, we we we we
+basically took a took a bath on this
+product. Uh you know, a tuition payment,
+I would call it. We you know, we paid
+for what we learned.
+Um
+we
+made a you know, manufacturing run of
+100. So, like yeah, we didn't we didn't
+lose a huge amount of money, but um
+uh
+still took a long time to sell those
+100.
+Um
+we bought the parts in the US and then
+shipped them to China for the assembly,
+right? Cuz we're using this weird
+microcontroller. That's not something
+they're just naturally going to have in
+China.
+And those parts got stuck in customs
+until the next DEF CON. So, that is part
+of why we didn't sell a lot of them.
+Like pretty much I'm sure you know, we
+were sure, oh yeah, we can unload 100 of
+these at DEF CON, no problem, right? Um
+but we give this presentation, but
+sorry, we've only got like a few
+prototypes to show you. We don't have
+the one one that you can buy right now.
+By the time the next year comes around,
+um
+you know, people are not interested
+anymore. It's not it's not a new and
+exciting thing. So, that was, you know,
+a big part of the um of the financial
+risk there, too.
+Uh then, the other thing is, I remember
+I told you like, oh yeah, these guys are
+super reliable, right? They're doing the
+DEF CON badges.
+15 of those 100 came back
+non-functional, right? And so, this is
+something really to keep in mind. Just
+because you're going to some place that
+does assembly for a living, but it
+doesn't mean they always do it right. Um
+and if you're doing something in a small
+quantity, you're like not important
+enough to them to really care about it
+necessarily. So, we had a 15% assembly
+failure rate. So, just going back to the
+beginning, right? These came back and we
+tested them all and we're like, "Oh
+[ __ ] like we have to sell 60 of these
+at the retail price to even break even."
+Um so, you got to keep that kind of
+stuff in mind.
+Uh what failed, if anyone's interested,
+is mostly that QFN 44 uh propeller part.
+Um so, you know, it's a pretty pretty
+fine pitched part uh and because Joe is
+a soldering ninja, he actually managed
+to fix a few of them by hand, uh which I
+was very impressed with at the time.
+So, uh the second example is um
+a bit more involved because this is the
+the mechanical and electrical part. So,
+this is um
+a thing that uh we call the cam glide.
+This is another friend of mine that I
+worked with on a bunch of uh different
+things. You might, if you seen my talk
+uh from a few years ago, recognize his
+garage getting exploded by thermite. Uh
+so, he helped me out with my hard disk
+destruction.
+Um but uh
+he's a he's a TV guy and we had an idea
+for um a uh
+a camera slider that has like uh one
+degree of freedom uh camera robot
+basically, but has a bunch of like fine
+motor controls, like nice smooth ramps
+and stuff like that. Um and there's a
+there's a bunch of these on the market,
+you know, you can go out and buy a
+slider. Uh but this one uh is unique in
+a bunch of ways um
+by the the capabilities that it has,
+particularly being able to move a really
+big heavy camera in any angle.
+Um
+and uh
+so, we decided
+you know, we're not going to we're not
+going to sell these and have to deal
+with the whole support thing. We're
+going to try and um
+uh you know, have a different model for
+this. So, we went with an agency rental
+model. So, we went to an agency and we
+said, "We'll deliver a bunch of these
+for you to rent out and then we'll split
+uh the rental profits profits of these,
+and uh you'll do most of the support,
+and we'll like fix things if if they
+break.
+Um so, for the for the uh manufacturing
+aspect of this,
+um
+almost everything uh manufactured in the
+USA um
+uh for the for the parts, and then the
+assembly uh we did the assembly. Um so,
+uh you know,
+that's kind of like all up to us, but we
+then we had control of the process.
+So, here's a really quick uh video of um
+the system pulling a big camera up, and
+here's a couple of shots uh from it. Um
+just sort of showing like what it's used
+for.
+Just anytime you want the camera to move
+around, um people people strap it to the
+side of cars so that they can like, you
+know, go in and out of the window while
+the car's driving along. All kinds of
+all kinds of cool stuff has been done
+with this unit.
+But, uh like
+uh
+you know, the whole point of this of
+this talk is this was something that we
+designed for ourselves. You know, this
+is something that was like useful to my
+friend in his in his uh directorial
+work.
+Um and we just sort of built it the way
+the way we wanted it, and the initial
+prototype was just something that uh you
+know, he and his friends were using in
+house. So, here we are in in that famous
+uh garage um
+with a giant sandbag on the camera
+showing like this thing can move like a
+a 70-lb film camera even vertically. So,
+we have it set up there for vertical,
+um and uh
+the
+design evolved a lot as we were working
+on this because we designed it for
+ourselves. So, here is me doing the very
+first uh breadboard prototype um of the
+motor control system. So, it's got a
+bunch of buttons on the breadboard, and
+it has a little character display,
+right? Cuz it's just like, oh, you know,
+this is just something for us.
+Um but, you have to make a lot of
+changes if you're going to encou- if if
+you're going to give this to customers
+who are not hackers, right? And who
+don't want to like uh you know, know how
+lots of menu options and stuff work.
+Um,
+sort of sort of reminds me of, uh, you
+know, the Prusa printers and their
+little character display on the front
+versus, um,
+you know, some of the ones that have
+come along later, uh, that try to have a
+more, uh,
+simple novice interface. So, here's what
+the final thing ends up looking like,
+right? So, we ended up adding a
+touchscreen to it and then just having
+two basic physical controls, uh,
+a speed knob and a direction switch.
+So, just a sort of quick note, um,
+about
+like, uh, what what bits do you choose
+to make yourself versus sending out to
+some someone else? Um,
+you know,
+as hackers, we know that the problems
+that we have so much fun with are often
+when vendor vendors integrate other
+vendors' products, right? And those sort
+of gaps between the things, uh, that
+they've stuck together, that's where
+there's bugs and and interesting
+failures. Um, but
+you can't like really do it all
+yourself, at least not at a price point
+that, uh, makes a product, right? So, I
+put this line in cuz Al Cantara
+complained to me. He was like, uh, yeah,
+you totally can make it all yourself,
+dude. You know, that's the whole point
+of my talk. And I'm like, yeah, you can
+make a lot of stuff yourself, but, you
+know, if you really, you know, really
+drill down, like, are you going to go
+and like make a make a processor, right?
+No, you're going to you're going to buy
+one that someone else already made. Um,
+so, you have to depend on other
+manufacturers if you're going to sell
+things. Um,
+and what you're doing there is you're
+taking advantages of the economies of
+scale of other people that are that are,
+uh, concentrating on the on components.
+Um, so, what you're doing is you're
+buying yourself
+more time and effort that you don't have
+to spend on your product.
+Uh, but what you're paying is with
+control of those bits. So, the next set
+of things is like all the ways that we
+sort of cut corners by using other
+people's stuff and then, um, you know,
+then maybe encountered some control
+problems. So, I'm calling this sort of
+section living off the land, right? Like
+we're we're sort of hunting and
+gathering other things so that we can
+save stuff for ourselves. So, the first
+one is uh the motor controller. So, you
+know, we pulled this black box um
+brushless DC motor controller. When I
+say black box, it means there's a few
+ways that you can control what goes on
+in the motor controller, but you don't
+have that much control over how it
+works, right? Um
+So, uh uh uh
+it's just a thing and it does what it
+does for controlling a brushless DC
+motor.
+But, we decided like let's let's sort of
+make use of a bit more than they
+expected. So, we actually took their
+enclosure and we stuffed our own stuff
+inside it. So, we used their enclosure
+as support of our electronics and such
+screen. Um so, that way we didn't have
+to have any uh uh
+fasteners on the front panel. Um and we
+had this extra support for the screen to
+make the screen uh more protected
+because we knew that they were this you
+know, it's part of this is film
+equipment. It's going to be tossed
+around by these people. So, we we just
+wanted to to try and protect that screen
+as much as possible.
+Um
+we also got um an off-the-shelf uh
+brushless DC motor with a built-in
+planetary gearbox and Hall effect
+sensors so that the um motor controller
+could do some feedback control.
+Um and we decided when we moved from the
+character display to the touchscreen,
+we're like, "Why don't we get a
+touchscreen that's
+already pretty full featured?" So, we
+went with this 4D Systems uh resistive
+touchscreen that has a built-in graphics
+library and a serial API. So, you can
+just pop the screen and draw stuff on it
+and we didn't have to um
+you know,
+write a lot of that code ourselves.
+Um So, there's another shot um of our
+homebrew uh power supply attached to
+that um little touchscreen module.
+And uh one thing you'll probably notice
+uh there with the with our added
+electronics is that we were using
+Arduino Pro Mini. Um so, we started out
+prototyping with an Arduino Pro Arduino
+Pro Mini.
+Um and then we stayed with it because
+our initial production run was basically
+like, "Oh, here we have a prototype. Now
+we're going to get some contract people
+to copy the prototype exactly, right?"
+So, we sent that off and they basically
+built a bunch of the exact same thing.
+And, you know, then we had some
+institutional knowledge. So, we kind of
+stuck with that because people had
+problems with blown microcontrollers,
+and it was like really easy to buy
+another Pro Mini and just like drop it
+in there. And these things are super
+cheap, right? You can lay out all this
+stuff on a board yourself, but you
+actually can get a fully assembled Pro
+Mini for pretty much cheaper than you
+can make one for yourself because those
+guys in China who are selling it for
+less than five bucks,
+they're just getting these super cheap
+parts and putting them together really
+cheaply. So, you can you can buy these
+modules that are priced like compared to
+the price of this whole unit is just
+negligible. So, we just we just stuck
+with it, but it's not necessarily the
+decision that I would have made from the
+beginning. So, that's another thing to
+watch out with about how you get locked
+into decisions. And that's what this
+next thing is about, like these
+constraints of decisions that you make
+that lock you in. So, one thing that
+really locked us in, and I class this as
+a mine, is just the enclosure, right?
+When you make this when you make changes
+later on, everything still has to fit in
+the envelope that you designed. So, in a
+way, you designed an envelope before you
+knew what package you were sending out
+in it. Um, and so yeah, of course,
+starting from nothing, you might say
+like, "Yeah, it makes sense to design
+the insides first before you design the
+outside." That's just not how it
+normally works out. So, we had this
+enclosure for our initial system where
+everything like kind of worked the way
+we wanted it to. We made we made a whole
+bunch of them.
+Um,
+and then our available internal geometry
+was fixed. So, where the screen is,
+where the controls are, how much space
+there is, suddenly all these downstream
+changes that we had to make were
+affected by these enclosure constraints,
+right? So, what seemed like a
+essentially arbitrary decision at the
+beginning. So, we had to add an encoder.
+I'll get to that later.
+Um we had to design our own gearbox. Uh
+we had to do some acoustic isolation. Um
+we had to end up substituting the
+screen.
+Um
+and we had to redesign the power supply.
+So, all of these things now had to fit
+in that same enclosure, right? So, it
+can make you feel sorry, I guess, for
+people who work on you know, for cell
+phone companies and stuff like that
+where their industrial design is given
+them a given them a box and say fit
+everything in there.
+Um So, here's just a a quick note about
+the risk uh when you're selecting your
+run size. Like, okay, you're going to go
+manufacture a thing, you're going to
+send it out. How many do you make?
+Um a really small manufacturing run can
+cost almost the same as a larger one um
+because those later ones, you know, you
+get those economies of scale um
+and you get those price price breaks.
+So, in many cases, just going out and
+getting a single engineering
+verification prototype can be as
+expensive as doing a small manufacturing
+run, right? You go to a machine shop and
+say I want you to build this like uh
+little gearbox
+and they say you know, if you say I want
+one, if you say I want 10, it basically
+costs the same amount of money. Maybe
+like a small increment. Uh so,
+you know, if you if you make a few more,
+you might be spending a little bit more
+money
+um but also your risk of unusable parts
+is exactly the same, right? Like, you
+get your prototype back and it doesn't
+work. Uh so, there's a lot of temptation
+like, okay, I'm just going to send out
+and I'm going to get 10 or 100 um
+but then
+you know, there's the the same risk that
+it's not going to work. So, uh it's a
+it's a really tough choice to decide how
+many things you're going to make in a
+run.
+Um and so,
+going through that process, there's a
+really strong motivation not to go back
+and have to start from the beginning
+again, right? So, to live with what you
+got uh some medium-sized run and it's
+like, well, we already have these. Like,
+let's not go back and make small changes
+just because we have to stuff a little
+bit extra in there. Let's like work
+within that envelope and figure out a
+way to make it work.
+So, in this case, we had to do some
+hacks. And so, this is my least favorite
+hack. Um
+uh the connectors that went into this um
+went into this motor controller uh
+didn't fit in the enclosure in the way
+that they were originally supposed to
+go. So, we actually just cut the cut the
+cut the extra plastic off the connectors
+and flipped them around because that was
+uh you know an easier and cheaper hack
+than removing the connectors off the
+board inside this motor controller and
+putting our own connectors on or or like
+moving to a different mating connector.
+So, yeah, we just cut these down. Um
+on a small run, saved time and money. If
+we were making like
+a thousand of these, yeah, we wouldn't
+do that, right? But we weren't making
+that many.
+Um
+I really hate this, but I also couldn't
+argue with the with the mechanical with
+my friend who was doing the mechanical
+side of this. It's just like, yeah,
+okay, fine. I'll accept it. Um
+enclosures in general, they hide a lot
+of shortcuts, right? Like you can't see
+in the box. Um so, you know, like people
+are very brave when they make the
+transparent cases.
+Um but if you look inside lots of
+products, like that's a really
+interesting thing to do. Like look
+inside mass-market products and you'll
+see the shortcuts they take, right? Um
+I was just reading a a teardown of uh
+you know, the Unitree robots, right?
+They They cut every possible corner.
+Their actuators are super super cheap so
+they can hit the price point so they're
+hitting.
+Um
+Anyway, so uh here is a uh an example of
+a of a [ __ ] Um
+So, remember this is uh
+the uh
+you know, prototype edition of the uh
+control electronics, the control logic,
+and the 24-to-5-V power supply. Um and
+there's the first revision
+uh of the integrated board that I did.
+Um and the power supply didn't fit.
+Um
+It fit
+on the prototype, and I you know, it's
+hard to it's it can be hard measure this
+stuff. I actually made like a um a
+little 3D model of the electronics and
+stuck it in the in the case to make sure
+it worked, but I guess I [ __ ] it up
+cuz it didn't quite fit. So, these uh
+electrolytic caps vertically and the
+wire wound inductor, they just didn't
+fit. So, can I Can I please get a chance
+from the audience? You [ __ ] it up. 1 2
+Thank you. Thank you.
+>> [laughter]
+>> So, there then there was a second
+revision of the board and uh I lay the
+caps on their sides and I got an actual
+uh inductor and that one fit.
+But, um
+that um
+wasn't the end of the story there
+because
+when you buy stuff from other people,
+then you have vendor risks.
+So, this was a huge mine for us.
+Um
+we did a first manufacturing run and
+then the screen manufacturer
+end-of-lifed those particular screens
+and they replaced them with a new,
+exactly the same pixel count, exactly
+the same dimension screen,
+um
+but with the original,
+with the new one,
+different mount points,
+different pin outs.
+They changed the serial API, so I had to
+write I had to rewrite all the code.
+They changed uh the appearance of a lot
+of the built-in display functions. All
+the fonts were different sizes, so
+nothing None of the display looked quite
+right after that.
+Um
+initially at least.
+So, yeah.
+And this this this really [ __ ]
+sucked. Um
+and the worst part about it was the
+people who were funding it because we
+were doing this rental model, right? So,
+the rental agency uh is like is like
+funding um
+the replacement parts and stuff. So, we
+said to them, "They're end-of-lifing the
+screen module. There's like a hundred of
+them for sale right now. Can you just go
+and buy them?"
+You know, and they dithered about it.
+"Oh, well, do we really need those?" You
+know, like that's a lot of money. And
+they didn't buy them, and they all got
+sold, and then we had to we had to spend
+our time and energy like completely
+redesigning everything. So, um and it
+also meant that any of the old ones now
+couldn't be repaired because that screen
+is the most commonly broken part on the
+Cam-Slide, right? Like, you have all
+these these guys that are throwing
+around on film sets. The corner of some
+piece of equipment goes into it, or they
+put it in the case the wrong way around
+and just jump on the lid, right? And the
+screen breaks.
+I can't tell you how many of these
+screens got broken. Um
+and yeah, none of them are none of the
+original ones are repairable because the
+screens are different.
+So, this was extremely time and
+labor-intensive of a of a of a mistake.
+So, this like really really sucked. So,
+just
+you know, keep keep that in mind. Like,
+you're totally dependent on your vendors
+when you're when you outsource a part,
+and just make you know, make sure that
+you if you have the opportunity to to
+make have a supply of repair parts, like
+get it.
+Um another vendor risk, this is like a
+very small thing, but this this was a
+bad day um because we're putting
+together a bunch of these, and uh
+we got a bunch of 8 MHz
+a Pro Minis mixed up with a 16 MHz we're
+supposed to have. And so, it's like, oh,
+suddenly like it's just not working
+right. Like, what the [ __ ] is going on?
+Like, you know, this is really weird.
+Like, the encoder is not counting the
+right right number of pulses and stuff.
+Um and so, then just that took like a
+day of debugging to figure out like, oh,
+[ __ ] Like, these are just the wrong
+speed modules. They have the wrong
+crystal on them.
+Um another thing that was like really
+fun uh this year uh when we went back to
+to do a bunch of um
+uh revisions to the to the new model
+um is the software vendor, right? So, if
+you depend on a certain software, those
+[ __ ] at Autodesk end-of-lifed Eagle,
+and it's like, you might you know, I
+used Eagle because I um you know, came
+from the from back when it was like uh
+um you know, free and open source before
+Autodesk bought it, and
+you might think, oh, I still have the
+software installed. It's still going to
+work." No, they shut off the license
+server. So, it's like, "Fuck you." Like,
+wait, you know. So, these guys are
+[ __ ] [ __ ] Um and uh I had been
+meaning for a while to move to KiCad.
+So, that was my final impetus to get off
+my ass and do it. Um so, that was just
+like another migration that had to
+happen. It's actually KiCad is really
+good at doing Eagle imports. So, it
+wasn't uh as bad as I thought. Um it was
+pretty cool. There was just like a a few
+little weirdnesses, but um
+yeah, it was just like another thing
+that I didn't really need to do, right?
+Um so, again, like, make sure you're uh
+if you're if you're depending on
+software that's commercial, uh that's a
+risk. And don't think that free and open
+source is going to save you necessarily
+because
+big companies buy open source projects
+and [ __ ] them up all the time, right?
+Everyone, I'm sure in this room can
+think of an example. So, just as another
+another risk to keep in mind.
+Um
+so, here comes all the fun stuff about
+uh all the ways that we had to uh you
+know, live with that time with that
+enclosure uh dimensions with the
+post-deployment mechanical redesigns.
+So,
+um a big a big thing that uh came out
+once we got it out in the field. Like,
+once we
+you know, once you aren't the only
+person using a thing, you know,
+it might work for you perfectly or you
+might just train yourself to ignore the
+deficiencies of the thing that you
+built, right? Like, we're all uh good at
+working around issues. Um so,
+but once you get it out there in the
+world and people use things in ways that
+uh you didn't necessarily expect, um
+they're the hackers now, right? Um and
+you start to realize, "Oh, here's things
+that we could have done better." So, one
+problem we uh found was that the sound
+guys didn't like to use this unit like
+up close when they were recording
+dialogue. If you're on a big movie
+production or something like that,
+they're going to foley in that dialogue.
+They'll record it later, whatever. But,
+um you know, unlike when you're doing
+like TV shows and stuff that are low
+budget, they're recording the dialogue.
+And they didn't like it cuz it made
+noise. Um
+so,
+we ended up putting a lot of effort into
+doing this ex post facto acoustic
+isolation of the motor. So, we potted it
+in these uh in this polyurethane
+isolation material and uh you know, the
+same there. So, we have like the potted
+motor and gearbox then sitting in this
+floating potting. And that's that's
+where we really got constrained by the
+enclosure space, right? Now, we can't
+cast an unlimited size blob of acoustic
+isolation uh on this motor and gearbox
+combo. Uh but but it's not worth
+redesigning the whole system over.
+Um
+Another problem.
+Um
+so, you know, we mostly do these like
+continuous moves of medium speed. Um but
+if you want to move really really slow,
+then backlash in the planetary gearbox
+becomes a problem, especially if the
+camera if the camera glide is mounted
+vertically. So, you've got gravity
+pulling it back. So, you move it a
+little bit and then gravity pulls it
+back and reverses uh you know, like
+every time you try to move forward a
+little bit, you're taking up the
+backlash and then it slides back. Um or
+the whole camera when you turn it off,
+it just slides down under the whole
+force of gravity because the planetary
+gearbox is back-drivable.
+Um so, if you want to go speeds
+slower than the you can do with a static
+friction in the system or if you want to
+do time lapses, so you move a tiny
+little bit, you just couldn't do it uh
+with this planetary.
+So, it's like,
+"Oh, [ __ ] I guess we've got to design
+our own gearbox."
+So, we re- we redesigned the uh we
+replaced the planetary, re- designed our
+own gearbox to be a worm drive. Um
+nothing There was nothing out there that
+we could find that had the reduction we
+wanted um in a worm configuration. So,
+um
+we have this worm and on the right
+there's a bevel gear arrangement because
+in order to fit in the space we had
+available, we had to offset this at an
+angle. So, the the the transmission
+angle is not 90°. It's this weird angle.
+So, great.
+Um however, this also helped a lot with
+the acoustics. It turns out the
+planetary is really noisy and the worm
+is like really really quiet. So, that
+was great. We killed kind of two birds
+with one stone. If by killing two birds
+you mean like we chased a bird for
+months and eventually it died before we
+did.
+>> [laughter]
+>> Um
+>> [clears throat]
+>> That's right.
+Um
+Here's a problem, right? So, we have
+these uh mechanical limit switches. Um
+there it is on the ends of the travel.
+So, uh you start the sys- system up and
+you just can use it and if you ever run
+into the end stop, uh there's a
+mechanical limit switch and it stops uh
+stops the machine.
+Now, we know where those end points are.
+We don't drive the machine at maximum
+speed into the end stop, uh but other
+people out there, they just do that.
+They just like turn the speed up and
+they go to something else and it just
+like rams at full speed into the end and
+the mechanical limit switch, there's
+enough inertia in the system, it just
+cannot physically stop the um the the
+carriage with a camera on it before it
+runs into the end and breaks. So, you
+actually, you know, we anticipated this
+kind of thing happening once in a while.
+So, we have this um
+uh to the right of that where you can
+see the potted motor coming out, there's
+actually a mechanical uh breakaway
+linkage there. So, when you do run into
+the end, it only break breaks that link.
+Um doesn't really damage anything else,
+but um
+you know, that's a that's a
+time-consuming fix. You're out in the
+field on a shoot, you've rented this
+thing and [snorts] you run into the end
+and it breaks.
+Uh
+Okay, someone has to repair that, but
+it's no good for the rest of the day,
+probably, right? Unless they unless they
+take it back to the rental agency and
+swap it out whatever, but that that
+basically just killed your shoot. So, uh
+this
+uh film crews don't take kindly to this
+kind of thing. So, it doesn't matter if
+it was their own fault.
+They're just going to say, "Oh, that
+thing sucks, right? That thing breaks."
+So,
+um we needed to do something about these
+limit switches. We had basically made it
+had to make it so that you could never
+run into a limit um at full speed.
+So, that meant the system had to know
+where it was at all times. Um
+the uh you can't know for sure where the
+carriage is by counting the whole pulses
+because of the fact that um especially
+when you're moving slowly,
+you might uh the system doesn't
+necessarily move the number of pulses
+that it thought it moved. So, we had to
+add an encoder.
+Um so, there is the encoder. So, part of
+the gearbox redesign was putting a space
+for an optical encoder. And so, now the
+system, as soon as you hit an end
+switch, it knows where it is for all
+time. It doesn't know where it is on
+startup, but it doesn't matter. Uh it
+knows where it started up, and then you
+just like count pulses in both
+directions. And if you hit a end end
+stop, now you have an absolute
+positioning. Um but we
+uh we didn't want to use the mechanical
+uh end stops because of the uh you know,
+speed inertia problem. So, instead,
+like, oh, we're going to add some
+magnetic uh switches and move them
+inboard uh on the design. So, there's
+the uh Hall effect sensors. We had to
+mill a little channel in the bottom of
+the thing because um that was you know,
+they're small enough we can we can hide
+them inside this piece of piece of
+metal, which you couldn't do with a
+mechanical switch.
+Um but this led led to an awesome bug uh
+that uh consumed a lot of time and uh
+annoyance uh one time.
+Um we redesigned everything and got, you
+know, um this is what it was when I got
+the one set of new boards done. So,
+there was some some gap between testing
+the prototype and then assembling some
+units.
+And during that gap of time, you know,
+we put everything together, and it
+didn't work at all. It wasn't counting
+its position, uh couldn't find the end
+stops. It was like,
+"What the [ __ ] is going on? Like, I'm
+going through my code. I'm sure this was
+working, right? Like, I promise you this
+was working."
+Couldn't figure it out for a long time.
+Um this is the carriage uh that uh holds
+the the camera connector.
+Um and we mount we were mounting a
+little bit of uh magnetic tape along the
+bottom of there uh to hit those Hall
+sensors. And over a period of time, that
+magnetic tape just randomly demagnetized
+itself. So, it's like, you know, you
+have a problem like this, you're like,
+"I'm sure my code was working. I know
+the mechanical stuff was working. Like,
+what the electronics like are the whole
+sensors working? Like, what's going on?"
+The last thing you're going to think of
+is, "Oh, that [ __ ] magnet stopped
+working, right?" Yeah, but that's what
+happened.
+Um so, here's another edition of you
+[ __ ] it up. This is the gearbox
+edition. So, when we had fully
+designed that gearbox, that first one
+was a prototype that we made ourselves,
+but then it was like, "Oh, time to send
+these out to a machine shop for
+manufacturing." So, made a 3D model of
+it from the drawings. Um everything
+looked good. And uh got back the
+manufactured parts. So, this was like a
+quantity run. We were really really sure
+everything was perfect.
+Um but
+when we
+put the motor screw mounts in there, we
+looked at the vendor's data sheet for
+that motor.
+Uh but it turns out we had bought the
+motor with the gearbox attached. And you
+know, cuz we had a bunch of those, we
+pulled the gearboxes off them. And those
+ones with the gearboxes had different
+screw mount points. So, it was like,
+"Oh, [ __ ] All right. We have to redo
+those." So, please again, you [ __ ] it
+up.
+Yeah, so you can't always even trust the
+manufacturer data sheet, right? Um under
+certain circumstances.
+Um so, here is uh you know, the final
+PCB for that model of CamGlyde.
+Um question mark, you never know. Um so,
+this this one I got with the clear
+solder mask, so you can see all the see
+all the copper, see all the ground plane
+and everything. Um
+still
+uh
+So, this is the one that I sent uh
+off to finding this problem, but when
+when we were testing the prototypes,
+still had to do a few pin swaps because
+you know, we're still using this this
+Arduino.
+We're talking to the screen using a
+software serial, and we had this had
+this weird bug where we were missing
+encoder counts. And it turns out that
+the built-in Arduino software serial
+disables interrupts. So, we're using
+interrupts to you know so this is
+totally on me. I did not know that. Um
+and so you know I had to move to a
+different serial library, but that meant
+that we couldn't just use any old pin.
+We had to use the pins that the better
+serial libraries demand. Um so, had to
+do a little little little after market
+pin swaps, but I'm familiar with this
+kind of thing. So, I had already
+designed in some pin breakout rails
+because I anticipated something like
+this would happen. So,
+um
+you know always design some pin breakout
+arrays into your production PCBs if you
+can. If you got room for it, you know
+put some little hack things in there
+just in case it might help you. Might
+help a hacker down the track. Um that's
+that's my advice to you.
+So, uh
+here are here are my conclusions um
+from the manufacturing minesweeper.
+Um this is something that my friend says
+a lot like my cam glide friend. It's
+like
+the shittiest car that you can think of,
+right? Like whatever it is, you know,
+like
+people like people like to hate on hate
+on the Lada or the Trabant, right? Like
+back in make back in like uh
+you know communist times.
+It's still amazing, right? It [ __ ]
+works. The fact that it works at all is
+amazing, you know?
+Um as soon as you go and try to
+manufacture a thing, you realize that
+everything out there like
+it's really really hard to to make a
+good make a thing that that that doesn't
+suck. So, you know it's like if you if
+you went and tried to make a car, like
+yeah you probably could do it if you
+spend enough time time and energy on it,
+but uh
+you know the absolute shittiest one is
+still amazing. So, respect for people
+who manufacture stuff. Um
+it sucks, but money is is like really
+important, you know, it's going to drive
+a lot of decisions that you make and you
+wouldn't make those decisions if money
+was not important, but it is.
+Um and including like is it even worth
+it to do it or not, right? Um you know
+we we learned stuff on the Biesemeyer
+that probably, you know, it we we we we
+lost money on it and like probably we
+could have spent that money learning
+things other ways, right? So,
+you know,
+the amount you can make a thing for and
+sell it for that your your pricing power
+um and the timing determines if it's
+even worth it. Um and so sometimes uh
+when you
+uh you know, put a lot of work into
+designing a product uh and you go out
+and be like, all right, time to go and
+sell it. If the if if that wave of the
+market has passed, you know, maybe it's
+just not even worth it. Uh it's sad to
+say. So, you really got to look about
+like uh is the time right to sell this
+thing?
+Um
+If you
+pro tip uh that I learned from Joe, if
+you do license a thing out there, put a
+clause in the contract that if they
+don't end up making it, they have to pay
+you anyway because uh sometimes a big
+company, you know, they'll decide like,
+"Oh, don't
+you know, we're not going to make that
+thing. The timing's not right." But uh
+if you if you just have a percentage of
+of the sales of this thing, then you're
+going to be you're going to be screwed
+by that. So, make sure there's some
+uh clause where they have to pay you if
+they don't make it.
+Um
+Yeah, don't uh don't reinvent the wheel.
+Like figure out what's out there that
+you can use um and hack uh but beware of
+all those risks of doing so, right? Like
+think carefully about um
+the risks you're taking when you rely on
+vendors and other manufacturers.
+Um
+Definitely plan for way, way more
+changes than you expect, right? Like
+assume when these when these things uh
+hit the hit the testers and hit and hit
+the customers, like you're going to
+learn a lot about where you [ __ ] up.
+So, um plan to make a lot of changes,
+yeah, and really think ahead. Try to try
+to be playing multi-dimensional chess
+and thinking a few moves ahead.
+Um and then I don't know if how many
+people here have heard about uh the
+engineering factor of pi. That's
+something that uh was told to me and I
+think it's like very true. Like
+everything takes pi times as long to do
+as you think it will and when you're
+engineering something. And that's if you
+really know what you're doing, it's 2 pi
+if you don't. I think with manufacturing
+it's pi squared, right? Things take
+about 10 times as long to do and cost 10
+times as much as you think they will.
+So, you know, that's
+that's my exponent there is the is the
+is the squared and you can talk to other
+manufacturers and see if they agree.
+Uh but yeah, that's it and uh
+I came in about what I thought I would.
+So, I think we might have time for
+questions.
+>> [applause]
+[applause]
+>> Thank you very much.
+>> Thank you very much for presentation. It
+was amazing. Uh I have a question since
+we're talking about all these fuck-ups,
+but have you ever had the moment when
+you're like doing something and then
+like [ __ ] this [ __ ] I'm quitting. But
+how you motivate yourself to go back and
+continue doing it?
+>> Um I'm just a really stubborn person.
+>> [laughter]
+>> So, like I I spent like a lot of time
+soldering the smallest LED on the Volkan
+bag yesterday, right? Like cuz I was
+just like I [ __ ] can do this, right?
+>> You started it and then you stopped and
+you're like, "I'm doing it." And then
+you came back and you're like, "Now I
+got to finish it."
+>> Yeah, so like 2:00 in the morning last
+night I was working on it and El Kitaro
+was like, "You got to be kidding me,
+dude. It's 2:00 in the morning."
+Um yeah, so that's kind of it. I just
+don't like to give up. Um
+and also I don't know, like the whole
+for me the whole process of this was
+optional, right? Like um especially
+these two projects, you know, it was
+just like we didn't have to
+make this thing. It was just like, "Oh,
+this will be fun to do." You know, and
+in the case of the of the Cam-Slide like
+I never expected to make like a really
+any money at all from this project. You
+know, this was a this was a friend of
+mine's thing
+and he built a prototype and the
+original prototype he built himself. It
+just had the knob and the switch, right?
+There was no logic in it whatsoever and
+he knew that I'm a guy that can
+computerize things. So, he was like,
+"Can you do this?" And I was like,
+"Yeah, I can do it." So, then we just
+started working on it and it became a
+labor of love.
+So, um you know, it's just I guess it's
+just good to be in the position that I'm
+not like uh
+you know, if if if this product fails
+that I'm like can't can't feed my
+family, right? Cuz I don't I don't have
+a I don't have like a family to feed.
+So,
+uh that's just lucky, I guess.
+Um but I but maybe that also would be a
+motivation of its own. Like if if you uh
+like you know, you read about these
+inventors that spend like decades
+you know, getting a certain thing to
+work just right. Uh
+and
+you know, if your livelihood depends on
+it, that might might also be a
+motivation. I don't know.
+Me, it's just stubbornness. That's all.
+>> Thank you very much.
+>> Maybe I can ask you Mike, why did you
+use the Parallax in your prototype?
+>> Uh because yeah, it was it was part
+practical, like we needed an MCU that
+was fast enough to do the VGA signal and
+there just weren't a lot of options at
+that time. And then partly Joe was like
+really good friends with the Parallax
+people and he was like, "Oh, the
+Parallax Propeller can do this." Right?
+Um
+so,
+>> Yeah, because I'm sure that's big
+memory, but you use it in
+prototype this.
+>> Uh yeah, we used a lot of Parallax
+products in Prototype This because Joe
+um so, they were one of the people that
+Joe would license his designs to, right?
+So, that was why he already had a lot of
+experience licensing because he would
+design
+um he designed like uh RFID reader for
+Parallax and a bunch of stuff like that.
+So, he you know, they they gave us a lot
+of free basic stamps and stuff like that
+for Prototype This. Um so, we we did we
+did the Bisou de Misere while we were
+doing Prototype This.
+>> Yeah, I thought that I thought that Joe
+had like some of them laying around.
+>> [clears throat]
+>> I yeah, I think we I think we had to
+order the
+the Propellers. We didn't just have them
+lying around. But yeah, that's that's
+part of why he was like, "Oh, we could
+do that with a Propeller."
+Um and that'll be fun.
+>> Are there any more questions?
+>> Um,
+what time frame did you make the
+Cam-Glide? Like how long did it take
+from from start to like actually having
+someone use it?
+>> Uh, yeah. Well, this is the cool thing
+about the Cam-Glide and this is what I'm
+really proud of um is
+the first run of them that we did were
+in the field for 10 years, right? So,
+they got you know, some of them got
+repaired along the way with broken
+screens and stuff like that, but people
+used our stuff like day in and day out
+for 10 years and that was a super good
+feeling to me. I don't know how long it
+was between
+the just like garage prototype and then
+getting them out to the thing. It wasn't
+It wasn't super long. It was probably
+within a year um
+of and like we live on opposite coasts.
+So, I would just go out there for a week
+or something to work on it. Um, but
+yeah, um I was like super proud that
+like there's those the the rev one
+Cam-Glides are still out there. Like a
+couple of them are still are still out
+there. Um,
+obviously if those screens break then
+they're they're they're dead, but for
+now like there's a few out there and
+that's just like a super good feeling.
+It's like people use our stuff all the
+time and
+um you know, I said like sound guys
+complain, but we we met with camera
+operators um or DPs
+who rave about it because you know, they
+uh it's used a lot in what they call
+like food porn shows, right? Like so
+these cooking shows
+um
+you know, someone bakes a cake and then
+they take it to the DP and the DP has to
+get like seven or eight different shots
+of the cake and the whole set is waiting
+for him to to take those shots. And so,
+it's really important to be able to nail
+those shots bang bang bang bang bang get
+and and knock them out. And so, he was
+like, "Yeah, your your machine is better
+than anything else that's out there for
+doing that cuz it's super super fast and
+reliable. It just It just does
+basically one thing and one thing well."
+Um, yeah. So, so hopefully the the the
+new ones will be even more
+>> Uh,
+when you mentioned that the screens
+breaking, so I assume like this was a a
+a decent amount of time ago given it's
+like resistive touch screens and and
+everything.
+>> Uh these the the new the new version is
+still for sale. Um so
+>> resistive?
+>> Yeah, yeah, resistive touch is still a
+thing. Um
+you know, it it has its own advantages,
+you know, like if you're not doing
+multi-touch and if you're not doing like
+dragging stuff around, uh you don't you
+don't really need capacitive um
+And sometimes like
+not making changing settings by
+accidentally bumping things is a
+feature, right?
+>> Uh so, how do you ensure that the rental
+agency doesn't exactly screw you over?
+>> I I I have no idea, right? Yeah, it's
+I just don't care. That's how I do it
+like, you know, they they give me a very
+small royalty check once in a while and
+>> [clears throat]
+>> I'm just like, all right, whatever. I
+don't audit them. I I leave that to, you
+know, my my friend has a larger
+percentage than I do, so I just like
+leave it up to him. I don't really care.
+I did it cuz I thought it was
+interesting.
+>> Yeah, so you don't care about, you know,
+implementing some
+GPS location
+>> [laughter]
+>> tracking the devices.
+>> Yeah, I mean, you know, like again, if
+this was my main business, I I would
+probably care more, but this is just
+like a thing that I thought was cool.
+>> Thanks.
+How much money did you make?
+>> [laughter]
+>> Yeah, not not very much.
+>> I didn't make any money out of it.
+Needed it.
+>> Pro- probably if I subtract my plane
+tickets to fly out to LA, I'm probably
+still negative.
+>> Anything in the pipeline?
+>> Um
+No, not I mean, like
+there's a new model of Camglide that
+we're working on right now, but yeah,
+nothing not nothing that's like close
+enough for me to jinx it by talking
+about it now.
+>> [laughter]
+>> So, going to bring that next year for us
+to hack with it.
+>> Uh
+I'll think about it.
+>> Now, we have to
+>> [clears throat and cough]
+>> Okay. Well, thank you very much,
+everyone.
+>> [applause]
+[music]
+[music]
+[music]
+[music]

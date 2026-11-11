@@ -1,0 +1,53 @@
+ABOUT
+================================================================================
+Title: 10th Annual Boston Conference on Cyber Security
+Author/Channel: BC Law
+Channel URL: https://www.youtube.com/channel/UCHwpxEjxASLVaOQhWXKcvaw
+Video URL: https://www.youtube.com/watch?v=WO1lwxBboIs
+Video ID: WO1lwxBboIs
+Published: 2026-10-15
+Duration: 3:11:59
+Views: 54
+Likes: 1
+Comments: Unknown
+
+Description:
+BC Law and the FBI hosted the 10th Annual BCCS, a one-day event focused on AI, data privacy, and cyber and national security concerns.
+
+0:00 Welcome from MLS Director Kevin Powers
+
+5:50 Opening Remarks from Ted Docks, Special Agent in Charge, FBI Boston Division
+
+10:38 Introduction from BC Law Dean Odette Lienau
+
+15:27 Keynote Address from Jose Perez, Operations Director of the Criminal and Cyber Branch, Federal Bureau of Investigation 
+
+49:15 Panel Discussion on "Cybersecurity & AI Governance: Navigating the Threat Landscape and Staying Ahead of the Curve”
+
+2:01:22 Panel Discussion on “Cyber Attack Simulation: Resilient Incident Response in the Age of SI”
+
+3:08:04 Closing Remarks from Kevin Powers
+
+
+MACHINE PROCESSED DATA
+================================================================================
+OpenAI model: Not used
+
+[AI processing was not performed because no transcript was available.]
+
+
+TRANSCRIPT
+================================================================================
+Transcript source: Transcript lookup failed: 
+Could not retrieve a transcript for the video https://www.youtube.com/watch?v=WO1lwxBboIs! This is most likely caused by:
+
+Subtitles are disabled for this video
+
+If you are sure that the described cause is not responsible for this error and that a transcript should be retrievable, please create an issue at https://github.com/jdepoix/youtube-transcript-api/issues. Please add which version of youtube_transcript_api you are using and provide the information needed to replicate the error. Also make sure that there are no open issues which already describe your problem!
+
+[Transcript unavailable: Transcript lookup failed: 
+Could not retrieve a transcript for the video https://www.youtube.com/watch?v=WO1lwxBboIs! This is most likely caused by:
+
+Subtitles are disabled for this video
+
+If you are sure that the described cause is not responsible for this error and that a transcript should be retrievable, please create an issue at https://github.com/jdepoix/youtube-transcript-api/issues. Please add which version of youtube_transcript_api you are using and provide the information needed to replicate the error. Also make sure that there are no open issues which already describe your problem!]
