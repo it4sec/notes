@@ -1,0 +1,39 @@
+ABOUT
+================================================================================
+Title: Simeon Miteff - CrikeyCon 11 - Phoning it in: active scam tracking with a small-scale SMS honeypot
+Author/Channel: CrikeyCon
+Channel URL: https://www.youtube.com/channel/UC9HNBB8Ifvb3u69FCkUXEcA
+Video URL: https://www.youtube.com/watch?v=x8DzcNapKAo
+Video ID: x8DzcNapKAo
+Published: 2026-11-10
+Duration: 24:58
+Views: 49
+Likes: 2
+Comments: Unknown
+
+Description:
+No description provided.
+
+
+MACHINE PROCESSED DATA
+================================================================================
+OpenAI model: Not used
+
+[AI processing was not performed because no transcript was available.]
+
+
+TRANSCRIPT
+================================================================================
+Transcript source: Transcript lookup failed: 
+Could not retrieve a transcript for the video https://www.youtube.com/watch?v=x8DzcNapKAo! This is most likely caused by:
+
+Subtitles are disabled for this video
+
+If you are sure that the described cause is not responsible for this error and that a transcript should be retrievable, please create an issue at https://github.com/jdepoix/youtube-transcript-api/issues. Please add which version of youtube_transcript_api you are using and provide the information needed to replicate the error. Also make sure that there are no open issues which already describe your problem!
+
+[Transcript unavailable: Transcript lookup failed: 
+Could not retrieve a transcript for the video https://www.youtube.com/watch?v=x8DzcNapKAo! This is most likely caused by:
+
+Subtitles are disabled for this video
+
+If you are sure that the described cause is not responsible for this error and that a transcript should be retrievable, please create an issue at https://github.com/jdepoix/youtube-transcript-api/issues. Please add which version of youtube_transcript_api you are using and provide the information needed to replicate the error. Also make sure that there are no open issues which already describe your problem!]

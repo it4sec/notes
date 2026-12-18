@@ -1,0 +1,1366 @@
+ABOUT
+================================================================================
+Title: CXO Track: Beyond the Bug: The Reality of Cybersecurity Research
+Author/Channel: Nullcon
+Channel URL: https://www.youtube.com/channel/UCI85JnsJEiKnkGiGBkqvZXw
+Video URL: https://www.youtube.com/watch?v=eLZFqia41pE
+Video ID: eLZFqia41pE
+Published: 2026-12-15
+Duration: 54:44
+Views: 72
+Likes: 1
+Comments: Unknown
+
+Description:
+What does it really take to turn curiosity into impactful cybersecurity research?
+
+In this Nullcon Berlin 2026 fireside chat, Prof. Dr. Ing. Jiska Classen, Security Researcher at Hasso-Plattner-Institute, joins moderator Sebastian Neef, Security Researcher and Freelancer, for an open conversation about the realities of cybersecurity research beyond vulnerability discoveries and CVEs.
+
+The discussion explores how research ideas take shape, the challenges of vulnerability discovery and responsible disclosure, and the struggle for recognition, resources and real-world impact. They also examine how AI is changing security research, whether it can accelerate meaningful discoveries, and why human creativity and curiosity remain essential.
+
+Watch the conversation for an inside look at the persistence, experimentation and thinking that drive impactful security research.
+
+Explore more about Nullcon: https://nullcon.net/
+
+#NullconBerlin2026 #Nullcon #CybersecurityResearch #SecurityResearch #VulnerabilityResearch #ResponsibleDisclosure #ArtificialIntelligence #Hacking
+
+
+MACHINE PROCESSED DATA
+================================================================================
+OpenAI model: gpt-5.6-luna
+
+[Machine processing failed: OpenAI request failed: Error code: 429 - {'error': {'code': 'credit_balance_exhausted', 'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'param': None, 'type': 'insufficient_quota'}}]
+
+
+TRANSCRIPT
+================================================================================
+Transcript source: English transcript (automatically generated)
+
+I was told we can start. So, hello
+everyone. Welcome to the very last
+session of today's Nulcon. Um we are
+here for the panel on beyond the bug,
+the reality of cyber security research.
+My name is Sebastian, as you can see
+over here. Recognize with my nice beard,
+I hope, I guess, uh getting greyer and
+greyer by the day by doing all the
+research. And then we have lovely
+Jessica Clasen here, professor at HPI
+doing a lot of more research than I do.
+So, yeah, please welcome her for this
+panel today.
+All right, but why we are here? We are
+here to talk about cyber security
+research and we would like to cover like
+the whole life cycle of cyber security
+research. So, um usually or maybe a
+question for you in the audience first,
+who does cyber security research in some
+kind of sense?
+Yeah, raise your hand. Yeah, I guess
+most of you. Great. So, um the first
+question I would give to Jessica is how
+can or how do you come up with cyber
+security research ideas?
+>> Oh, that's like probably the the secret
+one, right? Um
+>> The best one.
+>> Yeah, the best one. I I feel like these
+days like having ideas is like the most
+important thing because with AI,
+probably once you have an idea, you can
+maybe do it.
+Yeah. Um
+So, like having ideas is a bit of the
+secret sauce, I would say. It also comes
+a lot with experience. So, what I
+usually see and also students I
+supervise is like usually when you start
+in your field, you will just be
+overwhelmed and you see talks and you're
+like, oh wow, how how did someone get
+this idea?
+Um and then there will be at some point
+some like you're reaching some point
+where you just come up with your own
+ideas and you start doing them
+and see it's successful.
+And the more you see of this, the more
+what works out, the more ideas you get,
+yeah? And then you have at some point so
+many ideas that you cannot do them
+anymore.
+Um you might have a lot of unfinished
+projects maybe. I see some some nodding
+faces here. So there's this thing where
+you have like super hyped about
+something but then you don't really
+finish it. Um and so you just have all
+all those ideas at some point.
+Um and maybe you are in a lucky position
+like me and you get a research group
+that is tendering the research with all
+the ideas you have. [laughter] Um and
+maybe even contributing their own ideas
+after like, you know, working a bit on
+it, they get their own ideas.
+Um So I think like getting good research
+ideas really just means you know your
+field and you know what's missing.
+You stay curious. You see something new,
+you don't know how it works, you ask the
+right questions.
+But for asking the right questions, you
+need to know actually a lot.
+Um And uh yeah, so it's just I would say
+yeah, just even if you in the beginning
+you're like, I have no idea what to
+research, just yeah, keeping keeping on
+it, staying motivated,
+staying curious,
+not getting demotivated just because
+someone else also did it. Just say, but
+I also did it. And maybe you were
+slower, that's normal if you're doing it
+for the first time. Yeah.
+>> Great.
+>> Yeah, how how is it for you? I think
+like So there's there is also something
+I've I've noticed because you're you're
+more into the CTF scene.
+>> Mhm.
+>> And like something I've noticed is like
+students play CTF, but like if they have
+to do a research project that's lasting
+long, it gets more difficult for them.
+Like staying on doing something, right?
+Like
+>> Yeah. Well, how does it work for me?
+Usually I get the best ideas when I go
+for a walk just to get my like head or
+some fresh air into my head and then let
+my thoughts play around.
+And also by reading through some other
+publications or work that others did
+because then you get like the context of
+all the knowledge and yeah, you might
+think about a few things. Why did they
+do it this way or this way? And then you
+might come up with some other ways and
+yeah. So reading some bug reports,
+write-ups and some RFCs as well, it's a
+good source like how should things be
+implemented? How are they really
+implemented? It's a good way to find
+nice bugs. Um but coming back to your
+question about the students, you're
+right. Um [laughter]
+So CTF challenges usually focus on one
+specific small problem.
+So it's quite easy or easier to
+implement than to go through like a huge
+research project that yeah, covers
+several steps like first doing your
+research, then figuring out the problem,
+then the methodology, doing the
+experiments, doing the writing up the
+results. So it's a whole longer process
+and I guess we'll talk about a bit of AI
+and security research later, but I guess
+this also plays a role like with all the
+TikTok and yeah, you know the fast
+scrolling content that maybe the
+attention span is not that long anymore
+in today's world.
+So yeah.
+>> Yeah, I I think there's another factor
+and like maybe AI is showing a bit of
+the counterproof here, but like when you
+have a CTF challenge, you know it's
+solvable and like the only the only
+problem why you didn't find the solution
+is you. So you are standing in your way,
+but you know like if you put more time
+into it, there is a solution. And having
+this confidence when you come up with
+your questions that it will be solvable
+even if you find out the first five ways
+did not work. Like this is probably the
+the thing that's also, you know, that's
+maybe difficult in in practice.
+>> Yes, obviously. Like for the online
+competition or CTF competitions, you
+know there is a flag somewhere and there
+is a way to get there. And as you said,
+if you don't find it or find the
+solution, you will be able to read the
+write up afterwards. So you can learn
+things afterward and then have the
+knowledge for next time. But yeah, I
+guess with um cutting edge research,
+especially in academia, you might not
+know whether there is a solution to the
+problem you're working on.
+So maybe this is another good question
+for you. Has there been any research or
+yeah, research projects, ideas where you
+in the end thought, well, this is going
+nowhere, like um I have to scrap the
+idea or maybe come to back it later.
+Like have there been any cases like
+that?
+>> Yeah, I think that's yeah, it happens
+like
+that's also a bit frustrating at times,
+yeah, because um you might come up with
+good tooling and then you just don't
+find the bugs with the tooling.
+Uh and it's like it's nicer to sell your
+tooling if it actually found bugs even
+if you say it's like academically a
+great idea.
+>> I I feel the pain. I had submitted a
+tool to a conference and they were like,
+no, you didn't find any CVEs, so this is
+not worth a paper.
+So yeah. Again, the question is whether
+this is like a good measure for the
+quality of research, but then again, for
+me, I also question myself,
+have I put all the thought into that
+problem, into the solution, to the way
+I'm trying to achieve something?
+Or maybe am I just like 5 to 10%
+not there? Like should I just invest one
+more day, one more week, one more month
+going this way to finally achieve my
+goal or is it just wasted time? So do
+you have any
+not sure recommendation tips on that
+maybe?
+>> I'm also questioning like, you know, is
+is research good if you find many CVEs?
+Like how do you measure if the research
+is good, if it is final, like?
+And I think now what what we've seen
+with AI is like people are just trying
+to get many CVEs because so there's
+there's a secret. Did you know that CVE
+stands for CV enhancer?
+>> Oh, yeah.
+>> Yeah. Yeah. CVE stands for CV enhancer.
+Good. So and so everyone wants CVEs on
+on on their CV. And so yes.
+And so the the the the big problem here
+is now that with AI, like people are
+just, you know, writing the worst bug
+reports created by whatever Claude or
+ChatGPT and whatnot, trying to get their
+first CV enhancer so that they will look
+like a person that could be hired.
+Um, yeah. And um I don't think they are
+good researchers.
+The problem is like in the past, if you
+had a bunch of CVEs, that really was
+okay, impressive.
+Luckily they have like a year number in
+their. So it's like but also makes it
+very difficult for people now entering
+the field if they want to become good
+and if they care about what they do and
+care about impact research.
+And I feel it's not the number of of
+CVEs, but like
+the impact. But how do you measure
+impact if not CVE?
+>> Yeah, good question.
+>> CVSS score.
+>> No, [laughter]
+I was just having an idea in my head. Uh
+maybe we should create some kind of
+database with CVEs before AI and after
+AI and then map to the different model
+versions that came out and then maybe
+some application processing system can
+then rate whether this is a good
+applicant or not. But maybe a question
+towards maybe the people more from the
+industry side.
+So what does you convince on a CV? Like
+does it play a role whether there are
+many CVEs on the application or um
+whether your researchers find CVEs or
+security bugs regularly or not?
+Anyone raise your hand if you have any
+comment on that.
+I'm looking for a job soon, so I would
+like to know.
+>> Or or maybe like just raise your hand
+like who would prefer hiring someone
+with like five CVs on their CV versus no
+CV?
+Huh? Yeah,
+some, yeah. Who thinks if it's even 20
+CVs, that's even better?
+Oh, okay. So quantity became maybe like
+not so much but like having CVEs is is
+still a thing probably.
+Having a CVE 2024 or older?
+[laughter]
+Yeah, yeah. Okay, so that's yeah, so
+it's it's changing, yeah. What what
+makes a good researcher is is really
+changing.
+>> And yeah, the other question is also
+tooling wise, what kind of tools do we
+use for research and how do you review
+research? I mean, we both know it from
+the academic field um with all these
+submissions and AI generated papers,
+publications, it have to be reviewed by
+I guess humans.
+Um
+>> It it just goes full cycle, right? So
+you write your research proposal with
+AI, then the research proposal is
+reviewed with AI, like DFG, like the
+German Research Foundation. Like, they
+are now allowing to to use AI for the
+review, even though, like, not forming
+your opinion. But, like, it's an
+institution that does a lot of reviewing
+of of research proposals and allows
+people to use AI in the review process.
+And so then, you get the AI to review
+your research proposal that was maybe
+also written with AI to then hire
+researchers, which will then write
+papers with AI, which will then be
+reviewed by people who are like swamped
+by the that there's so much research
+right now like both academic and
+non-academic conferences, so many
+submissions, like also at, uh, here like
+at Hardware and at NeurIPS, like there
+were so, so, so many submissions.
+Someone has to review them. Um I try to
+do this as a human, yeah? So it's like
+and I I just have so much more to review
+recently. It's just it's it's crazy,
+yeah?
+So I do it as a human. I just spend less
+time per thing that I review, which
+might mean that I oversee some of the
+nuances, which is also not good, but
+like at least I do it as a human.
+[laughter] But it's
+it's exhausting.
+And then the more papers you get
+accepted, the better you are in your
+field, the more research proposals you
+can write, the more grants you will get,
+the more papers you will write with AI.
+So it's like So we we finally did the
+the the full thing.
+>> So maybe one secret tip for everyone
+sitting here in the room, whenever you
+apply or submit a talk or whatever to a
+conference, uh write it yourself. Don't
+use AI. Um at least if you do, try to
+hide it or maybe just use it to polish
+uh your wording or whatever, but don't
+have half of the prompts in your
+submission.
+>> To polish the wording is exactly the
+point where I'm like, I'm not sure.
+>> Well, I mean it depends on how you
+polish it, right? Like
+>> Yeah.
+>> Um if maybe English isn't like your
+first language, mother tongue, then
+maybe it can help you to get a bit of
+better wording or at least fix the
+spelling and grammar mistakes.
+Um so this really helps. Good luck with
+uh the next submission. And but yeah, I
+wonder whether this also applies to
+vulnerability research. Like what is
+vulnerability research in the future?
+Like if we have AI and we just tell it,
+okay, go hunt for some uh
+vulnerabilities in, I don't know, mobile
+phones or something. We just saw the
+talk about the DMA after free and we
+just tell Claude or some uh Chinese
+model which does not have that many
+guard rails, go do the security
+research.
+Um
+Yeah, does is it really good or yeah, is
+it yeah, maybe the question is, is it
+really good research in the end or does
+it feel like doing research?
+>> I think you you know, like when you do
+it for the first time, then you're very
+like impressed by the model, what it
+comes up with and you end in this tunnel
+and you're like, okay, that was pretty
+cool.
+But in the long term, I think like, I
+know not everyone here is a German
+native speaker, but uh there is this
+research in in German it's called
+Wissenschaft. So you create knowledge.
+Knowledge creation is like research,
+word by word translation. And you do not
+create knowledge by prompting the AI.
+Here's the XNU kernel source.
+Find me a bug, make no mistake. Um yeah.
+[laughter]
+Make no mistake, yeah. And we've we've
+now seen like iOS releases where we had
+like like was it 27 O or like something
+around this where we had a kernel bug
+fix with a CVE with 20 collisions.
+Yeah? So probably 20 people thought
+about find me a kernel bug. Make no
+mistake, yeah? And just pasted the
+output.
+And like maybe there were even more
+collisions and just someone at the
+Google, no, no, Apple Apple bug bounty
+just, you know, they just maybe they
+didn't even acknowledge everyone. It's
+so many. Like how do you identify this?
+You get 20 different reports for the
+same kind of thing and like many people
+on on on social media are currently
+complaining that they are not being
+acknowledged in some security release
+notes. It's just it's it's a massive
+amount of reports, but it's not creating
+new knowledge.
+Um and so I think
+AI for research, if you want to do good
+research and create knowledge,
+it is
+actually it raises the bar. It is not
+just make no mistakes prompt, but it's
+like the bar for creating something new
+is much higher. And there's also another
+thing like not so much in cyber
+security, but you might have followed
+this whole like with the math problems,
+like 400 math problems that have been
+solved.
+Yeah. Um and now like talking to
+mathematicians, they are like yeah, but
+we cannot really follow the proofs. We
+we don't know if if the problems are
+solved or not.
+And also a lot of the community is about
+like having people who understood the
+problem, who can communicate it and by
+solving one problem, figure out what
+remaining problems in the field are. So
+their whole exchange about research in
+the field is like by jointly solving
+things and talking about things, coming
+up with new ideas.
+And now it's just an AI doing all of
+this. It's just, yeah, it's not leading
+really somewhere in at least the field
+of doing research that that creates
+knowledge.
+>> Yeah, I also talked to a few people and
+yeah, they also mentioned that AI leads
+to us humans being overloaded with
+whatever output it generates. So
+especially, oh yeah, I once met one
+person and I asked them, hey, do you
+have like a bug bounty or responsible
+disclosure program? Because it would be
+great if we researchers could
+communicate security issues to you.
+And they said, we had one, but we
+stopped now because we're getting just
+too many spam reports generated by AI.
+And yeah, I mean, on one hand, I was
+kind of sad because well, it's not the
+point um of not having a responsible
+disclosure program uh contact on your
+website.
+But on the other hand, I can understand
+that um being overwhelmed by yeah, bogus
+or false positive submissions um is also
+not a good way to handle things.
+>> Yeah, but like, you know, people send
+their back collision of 20 kernel CVEs
+on to to iOS or like what whatever,
+right? So there's these official bug
+bounty programs where they just collide
+and um and do not hear back with their
+sloppy reports. And there's actually
+something weird that happened to one of
+our like we have some software as well
+on on GitHub for some of the research
+projects and like there were people
+creating issues with like clearly,
+you know, AI based pen testing.
+And because they couldn't get a CVE in
+like a big thing, they just opened a
+like a report in our open source thing
+with like some nothing burger, yeah? So
+it's like even for for for us, it's like
+things that that happen. Um
+Yeah, just because there is like they
+have the the official bug bounty
+programs are are closing and uh yeah.
+>> So is it something that you in the
+audience experience as well? Like I'm
+not sure if you're working all in
+security or not, but maybe you talk to
+some of your security team people.
+Do they have the same issue of being
+overloaded by these security reports
+clearly generated with AI, not pro-read,
+not like checked by the researcher? So
+who has that? Maybe raise your hand.
+All right. Yeah. Uh I was talking to
+some other people and asking them
+whether they had an what could be done
+about that. And yeah, I don't think
+there's an easy solution to that, or
+maybe is there? I don't know.
+>> I'm not sure. I mean the easiest
+solution so to say would be now that the
+good models basically have some
+watermarking in it, you would at least
+see easily when something was written
+with AI. But also I as a human, I see
+when a text was written with AI and not
+not polished. I yeah, I just see it by
+now. The the thing is um like even if
+you get a bug report that was created by
+AI, it doesn't necessarily mean like
+it's it's not an issue.
+>> Yeah.
+>> And um so maybe going back to the
+example of having 20 collisions on one
+bug, but it's an actually serious bug,
+it is basically an O day, right?
+Because everyone who prompts find me a
+kernel bug, make no mistake, would get
+this bug. So everyone can write that
+prompt uh and so everyone can get the
+bug.
+And that means that that in that moment
+like it becomes an O day. Um
+yeah, and we we are seeing some like I'm
+not sure if there's any sys admins here,
+but I think you've had probably a bunch
+of sleepless nights uh
+>> yeah.
+>> Recently, and it's getting more uh and
+exhausting uh because yeah, there is all
+of these slop reports, but then there's
+also those really, really serious bugs
+being found with it that affect so many
+systems because we just before couldn't
+like effectively like review software,
+and now we can do it more like faster at
+least, yeah.
+I'm not sure if cheaper, it costs a lot
+of tokens, a lot of environmental costs,
+whatnot, yeah. But like you can do it
+faster and yeah, it it burns out people,
+I think.
+>> Yeah.
+>> So
+Yeah.
+>> wonder whether the whether there's like
+an incentive basically for new people to
+get involved and they're not try to
+understand so I'm making a open source
+project and so people bought CVEs that
+before people would have just fixed bugs
+and the CVE wouldn't have been noticed.
+We could have fixed uh put out CVEs, but
+the incentive seems kind of off now
+where we are so projects tons of CVEs
+because tons of people want to have CVEs
+assigned to them.
+>> Yeah.
+>> And that's important and this to
+distribute stuff, but it seems like the
+incentive like the CVE incentive like
+screwing us basically.
+>> No.
+>> Yeah. I do think it's it will become
+irrelevant at some point like a couple
+of years ago it was you were like the
+cool kid on the block if you were a
+hipster and then hipster means like
+being special person in some kind of
+way.
+And then I guess there was even a paper
+that said if everyone becomes a hipster,
+then nobody is a hipster because then
+being special is normal. And I guess it
+might be the same now that if everyone
+can get a CVE at some point, it just
+devalues whatever a CVE's value was in
+the past.
+Um
+so yeah, um
+good comment on that. I don't think or I
+have no idea how we can really handle
+that. I mean, even then communicating
+and creating, requesting and assigning
+those CVEs is also work. So um if that
+is done automatically in the end, um it
+just offloads all the AI the researcher
+that uses AI um recklessly without
+>> But you get closer to the
+>> Yeah, again, um then it just offloads
+the work onto other people who still do
+like human work as you would do with
+reviews. And yeah, I think we should
+think about whether this is a good
+direction where we go in.
+>> I would like to comment on that part
+that everyone requests I see. I think
+that's a good process because for
+example, if I am running your open
+source software and for for some
+instance there is a real security issue
+and if you just update your software, it
+doesn't mean that we updated as well.
+>> But if going that's the process that was
+built when you had like five CVs in a
+year, right? So your dependency tracker
+that alerted you what CVs.
+>> Yes.
+>> But now we have this inflation of like
+CV that like kind of like moderate CVs,
+right? I mean, people file moderate CVs
+five years ago as much as to I mean, so
+much.
+It's a lot. But like the whole ecosystem
+is built for that mechanism.
+>> Yeah, so yeah. So basically the when
+we're creating a CV, we are informed and
+another thing that maybe the process of
+evaluating of CV should be harder. Like
+not every CV is so critical. [laughter]
+And we need kind of in vulnerability
+management, we should consider it which
+CV is critical, which should be patched
+right now and so on, so on. So maybe
+that's the process that we need to have.
+>> And also to add that GitHub recently
+introduced this amount of CVs that one
+person can can do and then per day, per
+per week, you can you can specify that
+actually helps.
+But again, I just want my question was
+about the parallel between math and
+cyber security that was brought up. I
+think it was really good. I'm following
+what the math community are saying about
+this because the AI is really good at
+proving things, right? Quasi Riemann
+hypothesis and so on. And then the
+question was about do what what is a
+good mathematician then? I mean, is it
+like chasing the proof? Well, clearly
+not because AI is is better than anyone.
+So what's the how we incentivize people
+to enter into math? So it's basically
+maybe entertainment aspect of it,
+teaching aspect of it. You know, all
+this kind of extra curricular thing that
+was
+what was considered like extracurricular
+before, maybe it will become like a
+default. Maybe something similar might
+happen in like cyber security space when
+okay, so CV chasing CV is not a is not a
+like a goal, but what is like the the
+knowledge and community around it like
+explaining thing why this is high
+severity, why this is medium and so on,
+right? I don't know, this kind of
+thoughts like where like AI is like
+penetrating in every every field, maybe
+there are similarities between them.
+>> Yeah, like I wouldn't be how how should
+I say that? Like many people, if if you
+are like not as knowledgeable in a
+field, then it's very easy to be amazed
+what AI is doing. And you have to be
+really an expert in your field right now
+to be able to see what AI cannot do.
+Um and so the thing is uh we need people
+who will go through education
+like so through like all like so many
+years of through like just think of how
+old you are until you reach an education
+level where you can outperform the AI.
+Like it's pretty it's pretty crazy, but
+we need those people. We need very
+senior people who know everything
+in order to work with AI and debug what
+AI did wrong.
+We are still not at a point, and I'm not
+sure if you will get there, where AI can
+can do it. Um and so the the the
+question is like how do we keep young
+people motivated
+to learn, to think on their own, to not
+just like be like, I don't want to
+think. I just leave all the thinking to
+the AI and the AI will tell me what to
+do. That's very it's very comfortable,
+right? Um but instead just being curious
+yourself.
+And also, I think like, you know, CTF is
+also dying right now, like where people
+used to learn a lot and now it's just so
+convincing to just ask the AI.
+And you know, CTF is meant to be
+solvable in a limited amount of time and
+so the AI solves the thing, but then you
+didn't learn anything. Um so you just
+like it kills the whole learning
+process.
+And it also I'm not sure what it does
+mentally to people long term. Like, I'm
+a psychologist, but like just think
+about usually you have a hard problem
+and then you have sleepless nights
+trying to figure out thinking like
+you're still thinking in in your head
+like how could I solve this?
+And then at some point you have this
+moment where you just realize, okay,
+that's it. That's the thing. And this is
+the high after like being like very deep
+down and this is now missing. Like how
+like how what does it do to people if
+they're lacking this moment?
+Okay, now we have
+>> First.
+>> I was first. Okay. Uh so uh I want to
+come back to the part regarding the
+research. So to be honest, I'm more
+person who is an researcher than than
+CTFs because I have a lot of CTFs at my
+work. Anyway. Uh so the thing is, okay,
+so let's say I get some idea and I want
+to put it into research. I'm doing all
+the stuff and but what I see at the
+moment right now, um with the help of
+AI, uh I can get any paper, uh just get
+a bullet points, main information,
+extract extract the main information and
+so on.
+And the same basically I'm doing with AI
+to output my data, output my idea. And
+what I mean? So let's say I have some
+idea, I just put it in AI, generate kind
+of some paper, but this paper still kind
+of have some meaning so on inside it.
+Um however, it will be dropped by any
+security, but not by any, but but by
+some conferences because they saying
+that you shouldn't use you shouldn't use
+AI while writing. However, in my case,
+AI it just used as a tool to write a
+text because I don't want to, you know,
+write this abstract, introduction and so
+on because it's a routine work basically
+at the end of the day.
+>> Yeah, the problem is, right, like we
+have many, many submissions and so we
+have like just a few minutes to spend on
+a submission and decide like so if the
+text is sloppy
+we have to decide based on the text if
+also the research is sloppy or not. And
+that's that's the problem, right? So you
+don't know, especially for a talk
+submission. For research papers, it's
+more substantial, but there you spend
+more than a few minutes, hopefully,
+reviewing.
+Um, yeah.
+>> I also think that
+there is a risk of the AI losing the
+meaning or whatever information you
+wanted to convey.
+Like this is what I noticed when I like
+I write my papers by hand obviously
+because I want to do like good research.
+Um, but still like if you just give the
+AI your bullet points or give a
+paragraph and say to rephrase it or
+shorten it or whatever, it will mix up
+tiny details in whatever you wanted to
+convey with your text and then that this
+creates a different meaning of the text.
+And I guess this is also one reason why
+we as a research academic community are
+not that convinced of AI written texts
+because you cannot be sure that whatever
+was written is really what was or what
+was supposed to be conveyed like in a
+really truthful way.
+And
+yeah, as it also as you said, um
+especially for the CFP, when I saw these
+AI generated submissions, I do not know
+the person behind the submission. So I
+can hardly grade whether this will be a
+good presentation or whether the slides
+will be created by AI as well, whether
+the slide notes will be created by AI by
+AI as well, whether the person will
+actually put in some um thought or some
+effort into the presentation or not. And
+I think this is one of the reasons why
+AI is not that liked in these processes
+right now. But I do agree that AI is
+also just a tool. So you have to know
+how to use it as a tool, how to get
+there where you want to be. And
+There was one more point that I just
+forgot, but I think there was another
+hand raised earlier.
+>> So um following the talk up to this
+point, um I I kind of like um think it's
+like a scientific paradox we are heading
+to. Like you mentioned, uh you sky um
+you need like super niche experts who
+can counter check um the findings of the
+AI, the insights.
+But um you need to be like a super niche
+expert um who who knows the math, who
+knows the cyber everything to basically
+can check this AI.
+But um through AI and research, there's
+like this um explosion of uh of uh of
+insights that you have like maybe
+exponentially, I don't know, we will
+see.
+But it's like comparable to like the um
+to like the scientific revolution in the
+in the enlightenment period when a lot
+of people were
+were getting more like niche and um
+like with help of AI, you can create
+more problems, more questions and so
+forth. And it's like demotivating for
+new people to get into it.
+But like the paradoxes, it's a lot
+easier to get a grasp of it. But on the
+other hand, you you're not that
+motivated to think deeply. But on the
+other hand, on top of it, you need like
+super niche expert to check if these
+insights get to knowledge and what
+knowledge is. So um it's like an
+information explosion, but um like if
+this information turns into knowledge,
+this helps humanity and um
+um really solve these problems at us in
+this
+um way. I don't know what your guess on
+this if if I'm on the right track you
+like I I don't know in English a better
+term for paradox. I I don't need to
+think about it.
+>> Yeah. I think there's like kind of two
+factors to it. So one goes back to like
+an open source project getting many CVE
+reports. Which is like if you if you
+asked someone a few years ago like how
+do I step into cyber security?
+Um I mean you can study computer science
+and like as a university person I would
+probably recommend it to you but um
+there's also many people who didn't
+study and get into the field and are
+really really really good.
+Um and so it's really much more like you
+tell them do a research project and then
+publish about it. Make a blog post. Make
+a few blog posts.
+Do like go to a conference, talk about
+the research. This is what you would
+recommend people and this is like the
+very classic thing of get a CVE, write
+about it.
+And it's just now really really a lot of
+that that we are seeing because this is
+what we used to recommend people to do.
+Uh right now I feel like it's just
+there's so much out like you should have
+it like it's if you don't have it it's
+bad but like there's so many people who
+have it.
+I don't know.
+Um yeah, so that's that's one thing.
+Another thing is um Okay, I had I had a
+thought and was like
+um
+Oh, yeah.
+>> Yeah, maybe I can help out a bit.
+>> Yeah.
+>> Um so what I
+like about AI as a tool for
+vulnerability research is that
+it
+extends my capabilities. Like I'm more
+like of a web network kind of person
+doing that kind of stuff and I have done
+a bit of reverse engineering, binary
+exploitation, but just like on a basic,
+really basic level.
+>> Mhm.
+>> And now with AI, I have my own uh Qwen
+3.8 Flash next up liberated uncensored
+whatever model somewhere, uh which does
+not refuse any tasks, which is great and
+also a bit of scary.
+Um but I can just point it to some piece
+of software. Oh, is this being recorded
+or not?
+Uh whatever.
+Um I can just point it to some piece of
+software, binary software and tell it,
+okay, can you just uh create a no CD
+patch for my, I don't know, 26 year old
+game that I used to play as a kid?
+And it will just do all the reverse
+engineering for me of which I have no
+idea, no clue. And then in the end say,
+okay, I built this no CD.exe for you.
+You can just apply it. Um I have not
+tested it yet, but I am a bit confident
+that it will actually work. And if not,
+I just give it to it another round and
+it will figure out what it did wrong.
+So in that sense, I think it um enables
+us to have more capabilities in the
+vulnerability research area, which also
+makes things scary, as you said earlier.
+Like if uh like we saw with the uh
+vulnerabilities the last couple of
+weeks, um I think there was this issue
+that the uh PHP to shell patch and
+information was released like a few
+hours uh earlier than anticipated.
+And then all the bad guys using AI just
+pointed it to the diff and the
+information that was public and it
+developed the exploit.
+And this becomes or I assume that this
+will become much more frequent in the
+future that whenever there is a huge
+impact and severity security issue,
+people will be much, much faster with
+developing the exploit and then also
+exploiting it on a large scale.
+>> Yeah. I just came back to like you
+reminded me of of the thing that I
+wanted to say. So, there's like years
+ago or something like I I was giving a
+keynote at a conference and the main
+takeaway is basically that we're still
+or we're still in in computer science in
+like some kind of alchemist state uh
+where we have recipes
+on how to find bugs, but we don't have
+so much of like a foundation to building
+secure software at scale. Like we can
+prove for very small systems, but like
+and of course like in cryptography and
+so like we have a few parts where we
+have provable secure systems, but
+majority of systems we build uh it's
+just like you need some human staring
+onto code finding the same pattern again
+and again, yeah?
+In different constellations.
+Um and so we have recipes on finding
+types of bugs. We don't really know how
+to identify new types of bugs, how to
+look for them efficiently and so on.
+And I think that's why AI is now
+crashing cyber security that hard. Um
+because AI does not get tired when it
+looks for another buffer overflow, yeah?
+Um it's just doing it. Um and just
+because like we have not solved cyber
+security, we are just like it scales
+more.
+Uh maybe we get encouraged to finding
+actual solutions. Um But yeah, so it's
+like it's just because of the state that
+cyber security is in why AI has this big
+impact.
+>> Yeah, so what you just said about AI not
+being tired, uh, reminded me of one, uh,
+comment that I saw online about the open
+AI hacks that happened with with their
+agent swarms: that they weren't like
+intelligent in the sense of developing a
+super cool exploit, but what they
+actually did[] just brute forcing all
+the different exploit ways and then, by
+chance or whatever kind of intelligence
+that is, found the right one. So even we
+as humans would have found the correct
+way to get into all the different sides,
+but we would have taken a lot longer for
+that to find. But the question that
+remains is what do we do now? Like for
+the near future, how can we make
+vulnerability research better and how
+can we yeah, maybe also defend against
+this huge wave of new exploits that will
+be coming? Any ideas?
+>> Yeah, I think like this whole wave of
+exploits coming is maybe in terms of job
+security, not the worst news because we
+need people who who who work on on
+addressing them. Uh because I feel like
+before it was like no cyber can solve
+all the or AI can solve all the cyber
+problems, but actually no, we need
+humans who check the system still works
+uh are there.
+Um so yeah, maybe it's in in that sense
+not too bad, but it is really bad in
+what it means for society that right now
+every system can be hacked like in a
+movie, yeah?
+If you have to write AI. Um Also what
+scares me is that now you don't
+necessarily like have to be a government
+who has access to the best hackers and
+you still have to convince those best
+hackers that you are only using what
+they build ethically so that they will
+work for you. Now it's like you spend
+enough tokens, you get the exploit.
+Yeah? So these are like there's still
+some some scary parts in in in all of
+this.
+Um yeah, and it's just yeah, it's it's
+changing a lot in how we think and
+probably a bunch of things that I said
+today will be changing again in in a few
+weeks or months.
+Um so yeah, it's it's just causing
+change in the field very fast paced.
+Yeah. We have some more questions. Maybe
+you had a question. You have a question.
+Yeah.
+>> I had a point on the PHP exploits. How
+many of them were actually effective?
+There were loads generated, loads are
+put on GitHub. How many of them were
+actually effective?
+Because
+there weren't that many exploits in the
+wild that actually happening with that,
+except on Palato's firewalls because
+they were missing one key protection
+which the AI's didn't realize.
+>> I do not have any numbers on that. I do
+read as well that not of all of them
+were actually working or really
+exploitable, but I think there was this
+one challenge by was it Cloudflare or
+also some other people, um which got
+exploited in the end.
+>> But who was behind it? The human with
+the expertise who was behind it? Cuz I
+think that's still a really important
+thing is that you've got to have the
+human knowledge, the expertise in order
+to to write these exploits and to learn
+how to exploit them, utilize them
+properly, which I think is a positive
+thing for all of us in this room.
+>> Thanks.
+>> Yeah. So I wanted to ask if from your
+point of view, you see like an end to
+the explosion of CVEs, if whether at
+some point you think it will plateau?
+>> There was a really good blog post from
+from Google Project Zero a few days ago,
+uh where they compared um the
+performance of fuzzing versus uh finding
+bugs uh with AI for one particular
+subproject. So but I think um like
+because of the bug collisions, we can
+argue like with a simple prompt, AI will
+just find the same bugs. Like also with
+a simple fuzzing harness, you will find
+the same bugs. Um but it was that at
+least with fuzzing, when they were
+looking for high severe impact or high
+impact, fuzzing was actually
+outperforming the number of new bugs
+reported compared to AI. Even though the
+total amount of bugs reported, AI was
+higher. Um also because it can look at
+anything, doesn't need like a special
+harnessing. Um so, yeah, it's like maybe
+there will be kind of the some plateau
+or maybe it will just be like you need
+to write new prompts to find new bugs.
+It's not just like hey, give me a kernel
+CVE.
+>> The question is whether the code that is
+being generated by AI will be secure.
+And yeah, so this is actually also a
+super interesting research uh area, I
+believe. Um at least we are we applied
+for some funding. Let's see if we get
+it. And then I might be able to report
+something new next year. Um
+But yeah, I don't think I
+mean, it won't be as cheap for forever,
+but I think we will see a lot of more
+vulnerabilities being found, especially
+also in the AI generated code um over
+time, obviously.
+>> Uh just a comment about like uh maybe
+there are like more jobs today, but is
+is it like a short-term view that it's
+going to be lots of jobs for cyber
+security expert? But in the future, I
+imagine AI will do most of the things
+that uh we do today as humans, right?
+And uh and AI is really good at chaining
+things, right? I mean, it's like finding
+one exploit and so it doesn't lead to
+something exploitable, but maybe if it
+combines with something else like in 10
+in a row, okay, so that's a problem.
+And which is like, yeah, AI can
+autonomously do that. Um Yeah, what do
+you think about it? Is it like a
+short-term view or is it like we are
+okay for another 20 years?
+>> It depends a lot on how prices will
+evolve, I guess.
+Um and it also like that's just the the
+view on solving a thing. It's not the
+human view of you know, so I as a
+professor in my group, I could choose to
+like hire one less person and then
+instead buy some compute or something,
+right?
+Uh but the question is, is it kind of
+long-term sustainable? Because if I tell
+the AI, you just did that wrong, I will
+tell it five times, then it will write a
+memory and still do it wrong sometimes.
+Then I create skills and it might still
+do it wrong. So it's like, and it's it's
+so frustrating and like there's also
+frustration with with humans, but I feel
+it's like you you have like someone who
+actually like gains something from your
+criticism, hopefully, um versus
+versus you're just telling a machine
+you're doing it wrong. And like if you
+successfully tell the machine what it
+did wrong and it actually learns it,
+then you just become a meat proxy. It's
+like it's just so not satisfying um in
+in comparison.
+Um but that's maybe just my point of
+view. Yeah, probably everyone in this
+room who is using AI and allowing it to
+train from your inputs is contributing
+to AI becoming what you just described,
+yeah.
+So that's maybe the the other paradox,
+right? You feel pressed to use AI to
+create enough research and so then AI
+learns how you think.
+And the more and more you use AI, the
+more and more you become the meat proxy.
+>> Yeah, I still believe that AI or yeah,
+AI is just a tool. So for now, we or the
+people that know how to use that new
+tool um will survive. Obviously, there
+will be people who don adapt and maybe
+don't know how to use it or how to use
+it effectively.
+For them, there might
+not a nice foreseeable future, I guess.
+Um but I think this is what it always
+has been with all the different
+developments and tools.
+And I think there was a question in the
+back.
+>> Yeah. So uh regarding the question you
+had like about code generated by AI, not
+long ago, I have uh had a mission or
+a thing to work on, which was like to
+look into an application was which was
+heavily generated by AI. And it was also
+heavily used by people. And at first, as
+everyone, I launched my AI and told
+them, please find me vulnerabilities,
+don't take mistakes, don't make
+mistakes.
+And at the beginning, I couldn't find
+anything. All the DOM XSS, injections,
+SSRFs, all the normal injections were
+all like super secured because like they
+had like some skills that always looked
+into these kind of issues.
+But then I started like looking into it
+manually. And what I found out was that
+a lot of business issue uh issues were
+in the application that led to some
+insanely critical vulnerabilities like
+RCEs from prompt injections from some
+prompt that you can just give it to to
+to another victim.
+Which was like the thing was that AI has
+like a limited context in some ways. It
+forgets what it had already implemented
+and then it implements so many features
+that it forgot that they implemented the
+other ones.
+And it leads to some insane impact. But
+then my my idea was to try to convince
+my AI that this vulnerability like this
+application is vulnerable to something
+that leads to RCE. And then I gave it
+some hints, but for some reason it
+couldn't find it. So even with all the
+with some details at like because it was
+like a chain of many misconfigurations
+or many uh issues in or many features
+that looked like harmless, but then if
+you chained them, you couldn't because
+they had like a limited context.
+>> Yeah. I mean, it also depends on what
+kind of model you used for reviewing the
+code. I mean, we all know that uh
+Anthropic's Methos is apparently much
+more capable than all the other models.
+Um I have not used it, I can't tell, but
+I have heard some things. And this is
+also some another interesting point is
+what I also found out on some of my
+research is that obviously AI LLM models
+are non-deterministic. So if you just
+run it once on your codebase and tell it
+to find something, it might find nothing
+and then if you tell it to just run
+again with the same prompt, it might
+find something then again it won't find
+something and then it might find
+something. So again, um there's also the
+question how you do the security review
+with LMMs. Um running it once is not
+enough.
+>> Yeah, and it's not just the models, it's
+also like um you know, like learning
+about how to use the AI, like when to
+spawn some sub agent in order to like,
+you know, context window management
+basically. Like how do you deal with a
+large context? How do you make your AI
+not forgetting things and looking up
+things that a previous session had
+established? And there is a bunch of
+tools into this like
+I I agree that like, you know, it runs
+out of context in in some queries. Um
+but then it's really about how do you
+build a tool chain around this which can
+still manage to keep enough context um
+to to do it. So I I would be surprised
+if not with like a bunch of engineering
+and then you need to know what you're
+doing. You couldn't teach the AI to do
+this. It's just a lot of effort.
+>> Yeah, I think there was another one over
+there.
+>> We have seen again, everybody has seen a
+huge spike of bug bounty submissions. So
+if I can tell you stats, so our true
+positive rate is just on a single
+digits. So you can just see how worse
+the uh submission rate is. So then how I
+countering this is with the AI tooling
+which I have built on with my own
+context, with my own history, with my
+own dynamic triage model.
+So whenever any submission receives, it
+goes to my tooling. It follows all the
+triage process and it tells me, okay,
+hey, how much criticality this
+submission actually is? Because for
+researchers, everything is critical or
+high, right?
+That's the problem, right? So and they
+will they will write 15 steps. Out of 15
+steps, only one step is just a valid
+step and 14 steps are like nothing,
+right? So so AI can also help you to
+counter these kind of things. And I'm
+also in a process of uh reviewing the
+commercial uh vendor who also do the
+triage of this. Uh so after that I will
+be comparing my own model and the
+commercial vendor. So like again, there
+are solutions in a place in a market,
+but obviously it's we just always do and
+cat and mouse game, right? So somebody
+is just trying to find it internal
+security team is to fix it, right? So
+that's always a case. Uh second case is
+for the code security. Uh the code
+security the same example, we have built
+our own tooling goes to the entire
+codebase look for let's say a PHP issue,
+right? So go and scan all the repos,
+look for anything which is there and see
+if it's exploitable or not, which
+version and all supply chain is again a
+very same example.
+Uh based on that that tooling is going
+to see if it's a true positive, false
+positive. False positive will be closed.
+True positive will be sent to the
+engineers. But in this case, I see a
+problem the engineering fatigue, right?
+Because in that engineers or devs needs
+to fix it. Security is not fixing it.
+But devs and engineers are like every
+week you are coming to us with some new
+different security issues and when we
+are going to do our normal work, right?
+So that's what I see a two different
+problems and two different mechanisms.
+Yeah.
+>> Should we yes so yeah, so there yeah.
+>> Yeah, we are already a bit over time. Uh
+>> Yes, we are over time. Um Well yeah,
+thank you for all your questions. This
+was a really good discussion. Um yeah.
+>> Yeah, thank you for being here.

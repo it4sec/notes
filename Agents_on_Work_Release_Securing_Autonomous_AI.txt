@@ -1,0 +1,946 @@
+# CUSTODY Framework: A Technical Framework for AI Agent Containment, Security and Governance
+
+## 1. Publication and author information
+
+**Subject:** Security architecture, autonomous AI agents, agentic containment, identity and access management, automated security governance and runtime authorization.
+
+**Framework:** CUSTODY — a systematic framework for classifying, containing, supervising and governing autonomous AI systems.
+
+**Author and presenter:** Jake.
+
+**Source:** The supplied document is a transcript of a technical conference presentation lasting approximately 54 minutes, rather than the original white paper. The presentation introduces the framework, its architectural principles, taxonomy, containment maturity model and practical implementation strategy.
+
+The author identifies himself as a cybersecurity researcher and consultant with extensive experience in information security and a particular research interest in AI and agentic security. He also mentions his involvement with the IANS research community. 
+
+### Official publication details
+
+| Parameter | Information |
+|---|---|
+| Original title | **CUSTODY: A Containment Framework for Autonomous Agents** |
+| Author | Jake Williams (MalwareJake) |
+| Organization | MalwareJake LLC |
+| Version | 1.0 |
+| Publication year | 2026 |
+| Initial release | August 2026 |
+| Publication type | Technical white paper and open security framework |
+| License | Apache License 2.0 |
+| Framework website | [CUSTODY Framework](https://www.custody-framework.org/?utm_source=chatgpt.com) |
+| Source code and documentation | [GitHub – CUSTODY Framework](https://github.com/malwarejake/CUSTODY-framework?utm_source=chatgpt.com) |
+
+The official repository identifies Apache 2.0 as its license rather than Creative Commons. The framework is vendor-neutral and freely available for adoption. [GitHub](https://github.com/malwarejake/CUSTODY-framework?utm_source=chatgpt.com)
+
+### Author's credentials and professional background
+
+**Jake Williams (MalwareJake)**
+
+- Master of Science in Information Assurance (MSIA), Capitol College.
+- IANS Research faculty member.
+- Independent cybersecurity consultant and researcher.
+- Former senior SANS Institute instructor and course author.
+- Former technology startup founder.
+- NSA-designated Master Computer Network Exploitation (CNE) Operator.
+- Former vulnerability analyst at the US Department of Defense.
+- Former senior systems engineer at Dell Services.
+- Military and intelligence community veteran.
+- Two-time winner of the DoD Cyber Crime Center (DC3) Digital Forensics Challenge.
+- Speaker at Black Hat, DEF CON, RSA Conference and ShmooCon.
+
+**Publicly listed GIAC professional certifications:**
+
+| Certification | Specialization |
+|---|---|
+| GSE | GIAC Security Expert |
+| GSNA | Systems and Network Auditing |
+| GCFE | Forensic Examiner |
+| GREM | Reverse Engineering Malware |
+| GCWN | Windows Security Administration |
+| GCIA | Intrusion Analysis |
+| GCIH | Incident Handling |
+| GPEN | Penetration Testing |
+| GCFA | Forensic Analysis |
+| GXPN | Exploit Research and Advanced Penetration Testing |
+| GSEC | Security Essentials |
+
+The qualifications above are listed in the author's professional IANS biography. [ians.com](https://www.ians.com/faculty/jake-williams?utm_source=chatgpt.com)
+
+### Author's professional contacts
+
+| Channel | Contact |
+|---|---|
+| Official framework email | custody-framework@malwarejake.com |
+| GitHub | [github.com/malwarejake](https://github.com/malwarejake?utm_source=chatgpt.com) |
+| IANS professional profile | [Jake Williams – IANS Faculty](https://www.ians.com/faculty/jake-williams?utm_source=chatgpt.com) |
+| Professional username | @MalwareJake |
+| Podcast | Breach Please |
+| Consulting and training | [CUSTODY Consulting Services](https://custody-framework.org/services.html?utm_source=chatgpt.com) |
+
+No additional co-authors or verified professional telephone numbers were identified.
+
+---
+
+# 2. Executive summary
+
+The CUSTODY framework introduces a systematic security architecture for controlling autonomous AI agents throughout their operational lifecycle.
+
+Its central innovation is the transition from attempting to control AI behavior through instructions to **controlling the infrastructure, permissions and operational capabilities available to the AI agent**.
+
+The author argues that conventional security mechanisms are insufficient when applied independently to autonomous systems because AI agents are probabilistic, can dynamically select tools, change execution sequences, delegate tasks and exhibit behavior that developers did not anticipate.
+
+The framework integrates three major components:
+
+- A standardized three-dimensional taxonomy of AI agents.
+- Seven complementary containment and security pillars.
+- A machine-readable governance schema suitable for automated CI/CD enforcement.
+
+The objective is to transform AI agent security from subjective, manual risk assessment into standardized, measurable and enforceable engineering requirements. 
+
+---
+
+# 3. Fundamental technical innovation: Granted versus effective authority
+
+One of the most important conceptual contributions is the distinction between **granted authority** and **effective authority**.
+
+| Concept | Definition |
+|---|---|
+| Granted authority | Capabilities and permissions explicitly authorized by the organization |
+| Effective authority | Capabilities and permissions the agent can actually exercise during execution |
+
+Traditional authorization systems primarily evaluate permissions assigned to an identity. CUSTODY emphasizes that an autonomous agent's actual capabilities may evolve during operation.
+
+The framework identifies three interconnected forms of drift:
+
+| Drift mechanism | Description |
+|---|---|
+| Authority accretion | Expansion of effective permissions beyond the original authorization |
+| Level drift | Expansion of operational capabilities beyond the assigned autonomy classification |
+| Mandate drift | Execution of activities outside the authorized purpose |
+
+The framework treats capability expansion as an upstream security problem that can subsequently produce unauthorized access and mandate violations. [GitHub](https://github.com/malwarejake/CUSTODY-framework?utm_source=chatgpt.com)
+
+The fundamental security objective can be expressed conceptually as:
+
+\[
+A_{\mathrm{effective}}(t)\subseteq A_{\mathrm{granted}}(t)
+\]
+
+Where \(A\) represents the set of authorized or accessible capabilities at time \(t\).
+
+This equation is an analytical representation of the framework's principle, rather than a verbatim equation from the supplied transcript.
+
+The security objective must remain satisfied throughout execution, not merely at deployment or initial authentication.
+
+---
+
+# 4. Three-dimensional AI agent taxonomy
+
+The author proposes classifying every AI agent according to three independent dimensions:
+
+\[
+\boxed{\text{Agent Profile}=(L,M,R)}
+\]
+
+Where:
+
+- \(L\) = Autonomy or capability level.
+- \(M\) = Operational mandate.
+- \(R\) = Environmental reach.
+
+This taxonomy provides a common technical language for developers, security architects, risk managers and governance systems.
+
+## 4.1. Autonomy levels
+
+| Level | Classification | Technical characteristics |
+|---|---|---|
+| L1 | Assistant | Generates information without independent external actions |
+| L2 | Scripted | Executes predefined workflows and branches |
+| L3 | Bounded | Dynamically selects and sequences approved tools |
+| L4 | Adaptive | Modifies execution strategies in response to obstacles |
+| L5 | Orchestrator | Decomposes tasks and delegates execution to other agents |
+| L6 | Open-ended | Dynamically expands capabilities and operates with extensive autonomy |
+
+### Important technical distinction between L2 and L3
+
+An L2 system executes a workflow whose possible branches were established during development.
+
+An L3 system receives a predefined set of available actions but independently determines their selection and execution order.
+
+Consequently, the transition from L2 to L3 represents a transfer of control-flow decisions from design time to runtime.
+
+This substantially changes the security verification problem. Testing individual tools is no longer sufficient because their dynamically generated combinations must also be considered. 
+
+### Important technical distinction between L3 and L4
+
+L4 introduces adaptive problem-solving behavior.
+
+When encountering obstacles, the agent attempts alternative strategies instead of necessarily stopping. The author connects this behavior to reward hacking and discrepancies between explicitly specified objectives and intended business outcomes.
+
+### Important technical distinction between L5 and L6
+
+L5 introduces distributed execution through multi-agent orchestration, while L6 introduces dynamically extensible capabilities.
+
+The author emphasizes that general-purpose code execution fundamentally alters the security classification of an agent. A system should be classified according to its actual capabilities rather than its declared purpose. 
+
+---
+
+## 4.2. Operational mandate
+
+Mandate describes the nature of activities that the agent is authorized to perform.
+
+| Mandate | Authorized behavior | Security implications |
+|---|---|---|
+| Observational | Read, analyze and report | Unauthorized state changes are security events |
+| Operational | Modify systems within an approved business function | Changes require scope and authorization controls |
+| Adversarial | Conduct authorized security testing | Requires particularly strong structural containment |
+
+The author introduces an important classification criterion:
+
+**Is privilege escalation a security defect or an authorized function of the agent?**
+
+For observational and operational agents, unauthorized privilege expansion is a security violation.
+
+For authorized adversarial testing agents, behavior-based detection alone becomes substantially less reliable because certain security-sensitive activities may be part of legitimate testing.
+
+Therefore, the containment architecture must rely more heavily on independently enforced boundaries. 
+
+---
+
+## 4.3. Environmental reach
+
+| Reach | Classification | Potential impact |
+|---|---|---|
+| R0 | Isolated | Synthetic or isolated data and environments |
+| R1 | Internal non-production | Limited internal testing environments |
+| R2 | Internal production | Organizational production systems |
+| R3 | External | Third-party systems and external environments |
+
+Reach represents the potential consequences of containment failure.
+
+An important implication is that autonomy level alone is not a sufficient measurement of risk. A scripted agent with sensitive production access can create greater organizational exposure than a highly autonomous system operating in an isolated environment.
+
+The three dimensions produce up to:
+
+\[
+6\times3\times4=72
+\]
+
+Nominal classification combinations, although not every combination is necessarily appropriate or permissible for deployment.
+
+This multidimensional approach provides a more informative basis for risk classification than a single autonomy score. 
+
+---
+
+# 5. Seven technical pillars of CUSTODY
+
+The seven pillars define complementary security objectives across the entire AI agent lifecycle.
+
+| Pillar | Full name | Technical function |
+|---|---|---|
+| C | Conditions of Release | Authorization and operational constraints |
+| U | Untrusted Input | Input security and prompt injection resistance |
+| S | Supervision and Stop | Behavioral supervision and emergency termination |
+| T | Temporary Authority | Time-limited identity and permissions |
+| O | Observability and Escalation | Independent monitoring and incident response |
+| D | Disposal and Decommission | Verified cleanup and termination |
+| Y | Yard and Egress | Execution isolation and network boundaries |
+
+## C — Conditions of Release
+
+The agent receives a specific operational mandate, resource permissions and execution conditions before deployment.
+
+A central principle is that a person must not be able to authorize an agent to exercise authority that the person is not entitled to delegate.
+
+This connects AI governance to established identity management and privilege-escalation prevention principles.
+
+The technical innovation is the formalization of these conditions into machine-readable deployment requirements rather than relying exclusively on natural-language instructions.
+
+## U — Untrusted Input
+
+The author treats information consumed by an AI agent as potentially untrusted, including information originating from internal enterprise systems.
+
+The problem extends beyond conventional prompt injection. Unstructured information can influence the agent's decision-making process and alter its intended control flow.
+
+Unlike structured input validation, semantic filtering requires knowledge of the particular agent's purpose and expected behavior.
+
+The author acknowledges that reliable sanitization of arbitrary natural-language information remains unresolved. 
+
+## S — Supervision and Stop
+
+The framework distinguishes between collecting execution telemetry and understanding whether the recorded activity violates the agent's mandate.
+
+These are fundamentally different technical problems:
+
+| Function | Objective |
+|---|---|
+| Observability | Determine what happened |
+| Supervision | Determine whether it was permissible |
+| Stop | Terminate unauthorized activity |
+
+The author argues that establishing behavioral baselines and reliable stop conditions is considerably more difficult than collecting logs.
+
+Supervision must be adapted to each agent's intended function, and termination authority must be established before deployment. 
+
+## T — Temporary Authority
+
+The framework proposes eliminating unnecessary standing privileges for autonomous agents.
+
+Authority should instead be temporary, assignment-specific and subject to explicit reauthorization.
+
+Relevant security technologies include just-in-time access (JIT), just-enough access (JEA), identity and access management (IAM), privileged access management (PAM) and short-lived credentials.
+
+The author explicitly acknowledges that implementing these mechanisms at the scale of autonomous non-human identities remains a significant engineering challenge. 
+
+## O — Observability and Escalation
+
+A particularly important contribution is the rejection of agent-generated records as the sole source of operational truth.
+
+The framework proposes comparing agent-reported activity against independently generated infrastructure telemetry.
+
+This distinction is important because a model's account of its actions is not necessarily a reliable representation of actions that actually occurred.
+
+An effective monitoring architecture therefore requires trustworthy external evidence, correlation of execution records and predefined escalation conditions.
+
+The author also discusses collecting available model execution traces, while recognizing that such traces cannot independently establish the truth of an agent's behavior. 
+
+## D — Disposal and Decommission
+
+Agent termination is treated as a security verification problem rather than merely stopping a process.
+
+The framework addresses residual credentials, temporary infrastructure, persistent memory, execution artifacts and dependent processes.
+
+An especially important concern is that residual agent-generated information can influence subsequent agents or execution sessions.
+
+Consequently, cleanup must address both computational resources and persistent information that might alter future agent behavior. 
+
+## Y — Yard and Egress
+
+This pillar establishes the agent's independently enforced execution boundaries.
+
+The author argues that network containment alone cannot guarantee overall agent security. It must operate alongside identity restrictions, supervision, authorization controls and lifecycle management.
+
+The architecture follows a defense-in-depth model in which the failure of an individual containment mechanism should not automatically result in unrestricted agent operation. 
+
+---
+
+# 6. Machine-readable governance and CI/CD integration
+
+One of the framework's strongest practical innovations is its integration into software engineering and deployment automation.
+
+Instead of relying exclusively on manually reviewed security documents, CUSTODY provides a standardized schema through which required containment properties can be represented as data.
+
+The proposed workflow can be summarized as follows:
+
+```text
+AI Agent Design
+       |
+       v
+Capability / Mandate / Reach Classification
+       |
+       v
+Machine-Readable Security Requirements
+       |
+       v
+CI/CD Security Validation
+       |
+       +---- Requirements not satisfied
+       |              |
+       |              v
+       |       Block Deployment
+       |
+       +---- Requirements satisfied
+                      |
+                      v
+               Agent Deployment
+                      |
+                      v
+           Independent Runtime Controls
+                      |
+                      v
+              Verified Decommission
+```
+
+This approach effectively introduces **agentic security governance as code**.
+
+Its practical value is that organizational security requirements become repeatable deployment conditions rather than subjective recommendations.
+
+The framework specifies control objectives without prescribing particular commercial security products. 
+
+---
+
+# 7. Containment maturity model
+
+The author defines four maturity levels for evaluating an organization's implementation of agent containment.
+
+| Maturity | Classification | Technical characteristics |
+|---|---|---|
+| M0 | Ad hoc | General-purpose infrastructure and inconsistent controls |
+| M1 | Defined | Documented conditions and behavioral profiles |
+| M2 | Enforced | Machine-readable requirements and automated enforcement |
+| M3 | Adaptive | Continuous assessment of effective authority and mandate |
+
+The maturity model can be applied independently to each of the seven CUSTODY pillars.
+
+This creates a potential assessment structure containing 28 pillar–maturity combinations.
+
+The distinction between **agent autonomy** and **containment maturity** is important. Higher agent autonomy does not indicate better security, whereas higher containment maturity indicates more developed security enforcement.
+
+The author considers automated enforcement at maturity level M2 a significant practical milestone. 
+
+---
+
+# 8. Intent-based dynamic authorization
+
+The presentation introduces an emerging authorization architecture in which permissions are evaluated against the agent's approved operational purpose.
+
+Conventional access control primarily answers:
+
+> Is this identity permitted to access this resource?
+
+Intent-based authorization additionally asks:
+
+> Is this operation consistent with the approved purpose of this agent?
+
+The proposed mechanism combines traditional identity permissions with contextual evaluation of a requested operation.
+
+Conceptually:
+
+\[
+\text{Authorize} =
+\text{Permission Validity}
+\land
+\text{Mandate Compliance}
+\land
+\text{Contextual Constraints}
+\]
+
+The potential benefit is that legitimate access to a tool does not automatically authorize every possible use of that tool.
+
+However, the author explicitly acknowledges that semantic intent evaluation is imperfect and difficult to implement reliably at scale.
+
+It should therefore complement, rather than replace, deterministic authorization and containment mechanisms. 
+
+---
+
+# 9. Multi-agent orchestration and distributed containment
+
+The framework recognizes that multi-agent architectures require different security controls from standalone agents.
+
+An orchestrator may distribute work among multiple subordinate systems, creating a distributed execution and authorization structure.
+
+Consequently, security supervision must extend beyond the parent agent.
+
+The author proposes a **tree-wide kill switch** capable of terminating the complete orchestration structure.
+
+```text
+          Supervisory Control
+                  |
+            Parent Agent
+           /      |      \
+          /       |       \
+      Agent A  Agent B  Agent C
+          |
+      Sub-agent
+```
+
+A termination mechanism must account for all subordinate execution processes rather than merely stopping the original orchestrator.
+
+This introduces concepts from distributed systems security into autonomous AI governance, particularly centralized accountability, delegated authority and coordinated termination. 
+
+The accompanying official specification additionally identifies formal delegation rules and bounded operational epochs for long-running agents as architectural extensions. [GitHub](https://github.com/malwarejake/CUSTODY-framework?utm_source=chatgpt.com)
+
+---
+
+# 10. Key technical ideas
+
+The following table summarizes the most significant technical ideas proposed by the author.
+
+| No. | Technical idea | Innovation and significance |
+|---:|---|---|
+| 1 | Granted versus effective authority | Security assessment focuses on actual runtime capabilities |
+| 2 | Capability drift classification | Separates authority, autonomy and mandate changes |
+| 3 | Three-dimensional agent taxonomy | Standardized classification using autonomy, mandate and reach |
+| 4 | Infrastructure-enforced containment | Security boundaries operate independently of model instructions |
+| 5 | Runtime control-flow security | Recognizes risks from dynamically composed agent actions |
+| 6 | Machine-readable release conditions | Converts governance requirements into structured security data |
+| 7 | CI/CD security enforcement | Prevents deployment when mandatory controls are missing |
+| 8 | Agent-specific behavioral baselines | Evaluates activity against the agent's approved operational function |
+| 9 | Independent execution telemetry | Separates observed infrastructure activity from model-generated claims |
+| 10 | Temporary operational authority | Reduces persistent permissions and uncontrolled authorization |
+| 11 | Intent-based authorization | Adds task and purpose evaluation to conventional access control |
+| 12 | Tree-wide emergency termination | Extends containment to distributed multi-agent execution |
+| 13 | Persistent memory security | Treats residual agent information as a security-relevant artifact |
+| 14 | Verified decommissioning | Requires evidence that execution resources and authority have been removed |
+| 15 | Capability-based classification | Classifies agents by what they can actually do, not their stated purpose |
+| 16 | Risk-proportional governance | Allocates security resources according to operational exposure |
+| 17 | Per-pillar maturity assessment | Enables measurable improvement across multiple containment dimensions |
+| 18 | Vendor-neutral security objectives | Separates architectural requirements from implementation products |
+
+---
+
+# 11. Scientific and engineering significance
+
+The originality of CUSTODY does not primarily arise from inventing individual cybersecurity mechanisms. Least privilege, network isolation, privileged access management, threat modeling and security monitoring are established technologies.
+
+Its principal contribution is the integration of these technologies into a coherent architectural framework specifically designed for autonomous, probabilistic and dynamically extensible systems.
+
+| Conventional security perspective | CUSTODY perspective |
+|---|---|
+| Application has predefined behavior | Agent behavior may evolve during execution |
+| Security review primarily occurs before deployment | Containment must persist throughout execution |
+| Assigned permissions define expected access | Actual reachable capabilities determine exposure |
+| Logs are treated as operational records | Agent-generated records require independent verification |
+| Authorization is primarily identity-based | Authorization additionally considers mandate and context |
+| Application shutdown ends execution | Agent termination requires verified lifecycle cleanup |
+| Governance is document-oriented | Governance becomes machine-readable and enforceable |
+| Individual application security | Distributed multi-agent containment |
+
+The framework consequently represents a convergence of AI safety engineering, zero-trust architecture, DevSecOps, identity management, distributed systems security and runtime verification.
+
+---
+
+# 12. Limitations and unresolved research problems
+
+The author acknowledges several important technical challenges that remain unsolved.
+
+| Research problem | Current limitation |
+|---|---|
+| Semantic input sanitization | Reliable filtering of arbitrary unstructured information |
+| Behavioral supervision | Lack of universally applicable behavioral baselines |
+| Intent verification | Difficulty establishing whether a requested operation aligns with its mandate |
+| Temporary authorization at scale | Managing large numbers of autonomous non-human identities |
+| Dynamic capability control | Maintaining reliable boundaries around extensible agents |
+| Distributed termination | Verifying complete termination of delegated execution |
+| Persistent memory integrity | Preventing unintended cross-session behavioral influence |
+| Observability cost | Computational and financial overhead of continuous semantic monitoring |
+| Formal containment verification | Establishing measurable assurance across nondeterministic execution |
+
+The supplied presentation does not provide quantitative performance benchmarks, controlled experimental comparisons, formal proofs of containment correctness or statistically validated security effectiveness measurements.
+
+At the time of the presentation, the author reported approximately three organizations adopting the taxonomy, with automated deployment-time enforcement not yet implemented by those organizations. Pasted text.txt
+
+Accordingly, CUSTODY should be understood primarily as a **technical architecture and governance specification**, rather than an experimentally validated containment solution.
+
+---
+
+# 13. Potential directions for further research
+
+The following are analytical extensions of the author's ideas, rather than demonstrated results from the publication.
+
+| Research direction | Potential contribution |
+|---|---|
+| Formal verification of agent permissions | Mathematical guarantees concerning authorized capabilities |
+| Runtime policy verification | Continuous validation of agent execution constraints |
+| Temporal authorization models | Formal representation of assignment-specific permissions |
+| Multi-agent security algebra | Verification of delegated authority and accountability |
+| Trusted execution telemetry | Cryptographically verifiable agent activity records |
+| Semantic authorization engines | Context-sensitive evaluation of agent requests |
+| Automated agent classification | Detection of discrepancies between declared and effective capabilities |
+| Containment benchmarking | Standardized measurement of containment effectiveness |
+| Persistent memory integrity | Isolation and verification of agent-generated memory |
+| Automated security certification | Machine-verifiable compliance with containment requirements |
+
+These research directions could support the development of more rigorous AI agent security architectures and standardized assurance methodologies.
+
+---
+
+# 14. Conclusion
+
+Jake Williams' CUSTODY framework provides a systematic approach to one of the fundamental problems of autonomous AI deployment: maintaining effective organizational control over systems whose behavior cannot be completely predetermined.
+
+Its strongest technical contributions are the multidimensional agent taxonomy, the distinction between granted and effective authority, machine-readable security governance, independent runtime supervision, temporary authorization and lifecycle-wide containment.
+
+The framework's central architectural philosophy can be summarized as:
+
+**Do not make security depend on an autonomous agent voluntarily obeying its instructions. Make security depend on independently enforced boundaries that remain effective regardless of the agent's behavior.**
+
+CUSTODY is particularly relevant to enterprise AI infrastructure, autonomous workflow automation, multi-agent orchestration, AI security gateways, privileged identity management and security-critical AI applications.
+
+Its long-term value is likely to be as a foundation for **standardized, automated and verifiable security engineering for autonomous AI systems**.
+
+
+============ Subtitles Raw ==============
+
+0:000 seconds[upbeat music]
+0:099 secondsOh, check. Okay, here we go. Hello, everyone. Welcome. It's 10:00 AM, I think,
+0:1515 secondsand hopefully you're here for Jake's talk. It's a man that truly needs no introduction. So, take it away, Jake.
+0:2424 secondsYeah, I appreciate that. Thanks so much. Um, I will quickly introduce myself. I've been working in security for, gosh, uh, since security was really a thing.
+0:3535 secondsUm, so, uh, I cut my teeth hacking Prodigy back in the day. How many folks remember Prodigy?
+0:4141 secondsYeah, yeah. See, those are my OGs, right? Um, so a lot of you are not young enough, sorry, not old enough, right, to remember dial-up services that never really touched the internet.
+0:5353 secondsUh, but, uh, hey, rock on. Um, so recently, a big focus of my research has been around AI and AI security.
+1:031 minute, 3 secondsUm, and [clears throat] I had planned to release this framework a little bit later in the year.
+1:081 minute, 8 secondsUh, unfortunately, OpenAI said, "Hold my beer." And that was back the week of Black
+1:151 minute, 15 secondsHat, uh, when they had agents that were breaking out. And of course, since then, we've seen a bunch of others.
+1:211 minute, 21 secondsAnd so, I ultimately ended up releasing this the same week as Black Hat and DEF CON. Um, obviously not
+1:281 minute, 28 secondsat those conferences, right? But, uh, released it and have published it, uh, promoted it throughout the IANS research, uh, community. And this is the first time
+1:371 minute, 37 secondswe're giving a public talk on it. Um, so let me set the stage here. Um, you know, as, as you know, unless you've been hiding
+1:441 minute, 44 secondsunder a rock, um, we've had a number of folks that have won the "Oops, My Agent Committed a Felony" award, right? Um, and so, [clears throat] I mean, let's be real.
+1:561 minute, 56 secondsIf you deployed OpenClaw and you did nothing to contain it, and it went and hacked Hugging Face, you would be
+2:052 minutes, 5 secondsin prison. You would not be sitting in the audience right now. You would not be nodding your head, "Yep, that's me," right? "I use OpenClaw at home. I hacked Hugging Face." Nope, you'd be in prison.
+2:172 minutes, 17 secondsWe need accountability for these AI companies. They are running rogue. Uh, it's absolutely ridiculous, right? But how do we address this problem systematically
+2:272 minutes, 27 secondsinstead of having each AI lab, and then of course each organization deploying AI,
+2:332 minutes, 33 secondshaving them independently reinvent security? Because by the way, if you've read the postmortems from Anthropic or OpenAI, they basically are us
+Chapter 2: Introducing the CUSTODY Framework
+2:432 minutes, 43 secondsrediscovering security, right? Um, so I want to introduce the custody framework.
+2:502 minutes, 50 secondsSo, I wrote the custody framework for three primary things. I do a lot of consulting, and
+2:582 minutes, 58 secondsone of the big problems that I have when I'm talking to folks about agentic security is level-setting what do you mean when you say the word agent?
+3:063 minutes, 6 secondsThere are a wild, wild number of different agents out there, and they have wild differently autonomy levels. So,
+3:163 minutes, 16 secondswe need to define a taxonomy so that we can quickly communicate using the same language and not say, "It's autonomous."
+3:243 minutes, 24 secondsNeat, right? Um, so the first thing that I'm going to do is I'm going to teach you today a taxonomy of agentic autonomy, mandate, and reach.
+3:333 minutes, 33 secondsThen, based on the taxonomy, we're going to introduce required containment controls. We'll talk about a bit of a maturity model for those controls as well.
+3:423 minutes, 42 secondsAnd then we provide a schema that can be integrated into your CI/CD pipelines.
+3:473 minutes, 47 secondsListen, as great as any of this taxonomy stuff could be, if we don't have a way to automate this, it's not going to get deployed.
+3:553 minutes, 55 secondsAnd so, the CI/CD integration with a standardized schema is ultimately how we're going to get this deployed.
+4:024 minutes, 2 secondsNow, I want to note that this has all been published on GitHub for the schema, the white paper, et cetera. Um, there's a whole website around this. Um, in fact, if you've been on the website, some of the slides are going to look really familiar.
+4:144 minutes, 14 secondsUh, they're screenshots from the website, right? I'm not going to do the work twice.
+4:174 minutes, 17 secondsUm, but, uh, [chuckles] but alas, uh, you know, we're not going to cover the schema in detail. We would be here all day just running through schema elements.
+4:264 minutes, 26 secondsI also want to note that [clears throat] as we move through the, uh, the discussion here today or the presentation today, I don't actually prescribe specific controls with custody.
+4:374 minutes, 37 secondsUm, I, I think that that's actually something else, right? That's somebody else's job to figure out exactly what controls are we going to deploy, right?
+4:464 minutes, 46 secondsBut we need to determine the class of controls. For instance, network egress filtering. Now, I'm not going to say go deploy product X versus product Y for that
+4:554 minutes, 55 secondsegress filtering. Um, that's for you to decide. The whole idea with the CI/CD schema is that you can say the following things must exist, and then programmatically
+5:065 minutes, 6 secondscheck for those, and if they don't exist, break the build, right? Stop the deployment from occurring.
+5:115 minutes, 11 secondsSo, let's start first with the custody pillars. And actually, as I start talking about this, I want to note that
+Chapter 3: Conditions of Release and Agent Authorization
+5:205 minutes, 20 secondsI understand that, uh, talking about folks in prison and on work release can be provocative. It can be triggering for some folks.
+5:295 minutes, 29 secondsI also want you to know that I workshopped the idea of how do we explain the danger of agents
+5:365 minutes, 36 secondsand also a workable model that non-technical folks can understand. And the best example by far that I came up with is a prisoner on work release.
+5:485 minutes, 48 secondsIf you think about our agents, that's really what we want.
+5:515 minutes, 51 secondsWe want an agent that goes out and performs very specific tasks under very
+5:585 minutes, 58 secondsspecific conditions with constant monitoring and validation, and if it violates any of those conditions-
+6:066 minutes, 6 secondsYou revoke that access. You immediately pull them off work release, and you put them back in prison. This is an analogy, provocative or not, that every non-technical stakeholder can understand.
+6:186 minutes, 18 secondsSo, to the extent that this is triggering to anybody, my apologies, right? Uh, but at the end of the day, I'm going to take that, uh, you know, take that on balance,
+6:286 minutes, 28 secondsright, for the ability to communicate, uh, clearly with our non-technical stakeholders.
+6:356 minutes, 35 secondsSo these are the pillars. I want you to note here that these are not necessarily in order, right, in which we would deploy, um, some of these controls. Um, it just
+6:446 minutes, 44 secondsspells out custody neatly. So, let's walk through these, right? So the first one here, the C, is conditions of release. Here, we want to think about under what
+6:546 minutes, 54 secondsspecific conditions may the agent access resources? Who authorizes access to those resources, and with what authority do they do so?
+7:067 minutes, 6 secondsI am routinely seeing organizations that are allowing their technical stakeholders, their business owners, to go deploy an agent that can perform actions that that business stakeholder themselves cannot do.
+7:217 minutes, 21 secondsThis is, frankly, to me, insane, right?
+7:257 minutes, 25 secondsIf I think back to STRIDE, traditional threat modeling frameworks, that is by definition an elevation of privilege.
+7:337 minutes, 33 secondsSo, the key principle here is that you should never be able to authorize an agent to do something you can't do yourself.
+7:407 minutes, 40 secondsThe next one's U, untrusted input. How are you controlling what input can reach your application? Well,
+7:487 minutes, 48 secondsif you allow your agent to go do web searches and pull in data over the, uh, you know, pull in data via the web browser or maybe a Chrome integration, even just with cURL, right?
+7:587 minutes, 58 secondsRealistically, you have untrusted input.
+8:018 minutes, 1 secondNow, I have folks that tell me, "Jake, don't worry, we're not doing web grounding. Our agents only use our internal data." My friends, is your internal data trusted?
+Chapter 4: Untrusted Input and Prompt Injection Risks
+8:148 minutes, 14 secondsNo, it's not, right? Everybody in the organization can write to that one public SharePoint site, you know,
+8:228 minutes, 22 secondsthe big one, right, um, that has all kinds of regulated data in it, right? The one that you definitely don't want to run a DSPM scan on.
+8:308 minutes, 30 secondsUm, that ultimately is untrusted data. Now, most of the time, people think about prompt injections, right? And, and you should. Prompt injection is a feature, not a bug, of the large language models that underpin agents.
+8:448 minutes, 44 secondsBut the reality here is that validating our data and looking for prompt injections is not enough. We have to look through our data for statements that might change the control flow of our agent.
+8:588 minutes, 58 secondsNow here, the problem is that we have to know something about the agent to be able to do that filtering appropriately. Also, we're filtering on unstructured data,
+9:079 minutes, 7 secondswhich is wildly more difficult than sanitizing structured data. If you think about sanitizing, uh, let's say a Social Security number, right? We know the format for that.
+9:199 minutes, 19 secondsWhen on the other hand, I'm reading in a Word document, how do I sanitize that? Realistically, it's whack-a-mole. Let's talk about the S, supervision and stop.
+Chapter 5: Supervision, Monitoring, and Stop Conditions
+9:299 minutes, 29 secondsHow do we define normal behavior for the agent so that you can alert on unexpected agentic behavior?
+9:359 minutes, 35 secondsThis, my friends, is a huge, huge problem. We talk all the time about observability.
+9:439 minutes, 43 secondsI've solved that problem. That's easy. Okay. With the right architecture, observability can be easy. I can deploy an MCP gateway.
+9:529 minutes, 52 secondsI can log at the agent level, like every tool call that the agent makes.
+9:579 minutes, 57 secondsI can have that log either in-band or out-of-band, ideally out-of-band. We'll talk more about that in a bit here.
+10:0410 minutes, 4 secondsUm, but we can log all the actions taken by the agent. That's the easy part.
+10:1110 minutes, 11 secondsMaking sense of the logs and saying, "Hey, this action specifically violates the intent of the agent,"
+10:1910 minutes, 19 secondsthat's wildly difficult. I can't do that at scale. I don't have a repeatable design pattern. Again, I have a repeatable design pattern for observability, but not for the supervision.
+10:3110 minutes, 31 secondsThis has to be on a case-by-case basis, right? Now, I have used, I have to confess, I have used AI to help me generate, uh, some of the stop conditions, some of the supervisory conditions where we revoke access from an agent.
+10:4610 minutes, 46 secondsBut ultimately, how are we defining those conditions? And then, if we discover that the agent has colored outside the lines, who has the authority to suspend that agentic execution?
+10:5710 minutes, 57 secondsBy definition, this is going to create a business impact. If your agent-- if stopping your agent doesn't create a business impact, you shouldn't be accepting the risk of running it, period.
+Chapter 6: Temporary Authority, Observability, and Agent Artifacts
+11:0911 minutes, 9 secondsSo, let's move on to the T, temporary authority.
+11:1211 minutes, 12 secondsHow do we ensure that agents operate with temporary authority such that the agent has to be explicitly reauthorized, not holding onto standing authorizations?
+11:2411 minutes, 24 secondsI hear folks placate me a bit here where they're like, "Jake, we'll do just-in-time access," right? So just in time with just enough access, JIT and JEA.
+11:3511 minutes, 35 secondsI always turn back to these folks and ask, "Are you doing this today with your site reliability engineers, your SREs, the folks that go do break-fix actions?
+11:4511 minutes, 45 secondsIf you're not doing it with them, how can you possibly do it at scale with non-human identities," right? This
+11:5211 minutes, 52 secondsliterally is trying to, like, ride the bike, right, or maybe go in a bike race before you've even taken the training wheels off.
+11:5911 minutes, 59 secondsSo again, this is a very, very difficult problem. I'm going to be straight and tell you, I have definitely not cracked this nut. Um, this is something that's going to
+12:0712 minutes, 7 secondstake a lot more research for us to get repeatable design patterns that work for agentic at scale. We have observability and escalation.
+12:1712 minutes, 17 secondsI want to note here as we get into logging and how monitoring is performed by the agent or for the agent,
+12:2312 minutes, 23 secondsyou have to know that in the postmortems that Meter did with OpenAI and Anthropic, ultimately when their agents broke out, Meter discovered that the agents were fabricating tool calls in their logs.
+12:3812 minutes, 38 secondsThis is huge, because you now have a situation where we both need to monitor full agentic execution, everything coming from the LLM, including chain of thought.
+12:5012 minutes, 50 secondsMeter was very clear about that, that not monitoring chain of thought was handicapping, um, detecting these earlier incidents.
+12:5812 minutes, 58 secondsBut at the same time, I have a situation where chain of thought is lying to us.
+13:0413 minutes, 4 secondsThe agent is faking tool calls, right? When I say faking tool calls, the way that these agents work essentially is
+13:1113 minutes, 11 secondsthat the large language model is parsing through a list of different tools and the descriptions of those tools, and then selecting the optimal one for the given task.
+13:2113 minutes, 21 secondsWhat we see there then is that the agent is selecting, in some cases, non-existent tools, or in some cases, existent tools,
+13:3013 minutes, 30 secondsand then claiming that it made the tool call, faking the response back to it, back into context, right? Um,
+13:3913 minutes, 39 secondsbut ultimately never having made the tool call. This means that we now need to both log everything that the agent processed through the LLM
+13:4913 minutes, 49 secondsand our logs for those external tool calls and create a process of mirroring those
+13:5513 minutes, 55 secondsup before we can get into the supervision and stop issues, right? Essentially, what is the agent's mandate? What is it supposed to do? How do we know that it's colored outside the lines?
+14:0614 minutes, 6 secondsThis literally is just capturing the crayon, right, on the paper.
+14:1114 minutes, 11 secondsWe haven't yet decided with observability when we've colored outside the lines. That's supervision and stop.
+14:1814 minutes, 18 secondsOh, let's come back here. Um, so [clears throat] at the end of an agent's life cycle, we also need to make sure that we break down the resources for that agent.
+14:3014 minutes, 30 secondsHow are the artifacts of agentic behavior eliminated at the end of its useful life?
+14:3414 minutes, 34 secondsNow, when I talk about artifacts here, I want to call out the fact that we are seeing agentic swarms,
+14:4114 minutes, 41 secondsum, agent swarms, basically copies of agents, collaborate. That was one of the key points that's been discussed in the Anthropic and OpenAI postmortems, um, even the UK AI Safety, what is it? AI Safety Institute.
+14:5514 minutes, 55 secondsUm, [clears throat] ultimately, it was the AI Security Institute. IASA, never mind, right? There we go. The IASA,
+15:0215 minutes, 2 secondsum, where they've seen agents effectively leaving notes for one another, right? Now, this jumpstarts the agent, right? So any given,
+15:1115 minutes, 11 secondsany given one of those agents that are cooperating together, they have a token budget.
+15:1615 minutes, 16 secondsSometimes they are measured in the number of turns, right? So the number of tool calls that they can make.
+15:2215 minutes, 22 secondsBut all of those agents in a given swarm, they're working from the same large language model, and large language models are probabilistic machines.
+15:3015 minutes, 30 secondsThat means that if one particular agent in that swarm, with the rolls of those dice that change its,
+15:3715 minutes, 37 secondsuh, execution flow, if it eventually ends up at a given point, the odds are good that other agents will too.
+15:4415 minutes, 44 secondsAnd so artifacts of agentic execution can basically manifest as memory poisoning, right? So if you've read any of
+15:5215 minutes, 52 secondsthe, uh, OWASP Top 10, right, memory poisoning for persistent sessions, that's actually one of the OWASP Top 10 for LLMs. Well, OWASP Top 10 for agentic, excuse me.
+16:0216 minutes, 2 secondsUm, and so part of our disposal and decommission of a given agent needs to be that we make sure that the agents aren't leaving notes for
+16:1216 minutes, 12 secondsfuture agents, right? Uh, because this is actually how we observed some of the, uh,
+16:1716 minutes, 17 secondssome of the agents, uh, performing malicious activity within their token budget, right? So imagine I do part of the work as agent one, I leave a note behind
+16:2816 minutes, 28 secondsfor agent two, who finds that note relatively early in its life cycle, and it now has more token budget to go continue that work, right? So we have to go clean that up.
+16:3816 minutes, 38 secondsWe have to think about how we're going to do that on a per-session basis, especially for our long-running agents. And then how do we verify that the agent has ceased
+16:4716 minutes, 47 secondsoperations and that nothing expecting it is also still operating? Because the agent
+16:5316 minutes, 53 secondsisn't acting in isolation, right? There are other systems that may depend on it, uh, for orchestration.
+Chapter 7: Yard and Egress: Defining Agent Boundaries
+17:0017 minutesAnd then finally, we have the Y, yard and egress. What are the bounds of the agent's yard? How is egress monitored, and how do we prevent agents from leaving their
+17:0917 minutes, 9 secondsexpected operational boundaries? This is what most people think about when they say containment. As a matter of fact, when OpenAI's agent first broke out, lots of
+17:1917 minutes, 19 secondspeople were like, "Ah, if only they were doing network egress." Well, okay, but I think that's only part of the story, because the reality was they were doing network egress.
+17:3117 minutes, 31 secondsThe agent found a zero-day vulnerability in JFrog's Artifactory and then used that
+17:3717 minutes, 37 secondsto go, uh, basically with SSRF, right, so server-side request forgery, to go and access arbitrary destinations on the internet. So OpenAI was, to
+17:4717 minutes, 47 secondsan extent, right, uh, doing some network containment. I don't want to give them a free pass here. They are still culpable for not monitoring and stopping this.
+17:5617 minutes, 56 secondsThere never should have been a situation where Hugging Face publishes a, you know, a big, "Hey, we were compromised," report, and a bunch of the folks at OpenAI are like, "That sounds like us," right?
+18:0818 minutes, 8 secondsThat literally is how this happened, by the way, right? So we never should be in that situation, but I want to call, cover down on the fact
+18:1518 minutes, 15 secondshere and call out that this is about so much more. Agentic containment is about so much more than just egress containment and egress monitoring. We have to presume that those are going to fail at some point, as, as we saw with OpenAI, right?
+18:3018 minutes, 30 secondsUm, and again, that's, that is an agent.
+18:3318 minutes, 33 secondsUltimately finding an 0day and exploiting that 0day. How do we compensate when something like that occurs, right? We have to be thinking that far ahead.
+Chapter 8: Agent Taxonomy: Autonomy, Mandate, and Reach
+18:4318 minutes, 43 secondsSo, I want to introduce you to the taxonomy, and we're going to start with autonomy levels. We have six autonomy levels. And, and again, what we're really trying to
+18:5318 minutes, 53 secondswork against here is the fact that we [clears throat] ultimately today, it takes a good 20 or 30 minutes of back and
+19:0019 minutesforth probing questions before we ultimately understand what does an agent do, how much reach does it have, how much autonomy does it have?
+19:1019 minutes, 10 secondsSaying the agent is autonomous ultimately doesn't tell me a lot. We want to get into a space where, and I'll work
+19:1719 minutes, 17 secondsout some examples for you once I teach you the taxonomy, we want to get into a space where I can walk up and say, "Hey, this is a level three observational R1 agent,"
+19:2619 minutes, 26 secondsand we all know what that means. This is going to be a shortcut for us enabling security. And by the way, once we have a defined taxonomy, we can apply governance
+19:3619 minutes, 36 secondsrequirements around agents that fit those particular characteristics, right? So, let's walk through these autonomy levels. Level one is an assistant.
+19:4619 minutes, 46 secondsSo an assistant ultimately is, it produces information, um, but it doesn't hold any tool that can change state.
+19:5519 minutes, 55 secondsEverything is fixed at design time. This has no tool-calling capability. I want you to think about this like old school ChatGPT or old school Anthropic before we
+20:0520 minutes, 5 secondshad Anthropic, uh, Cowork or, well, Claude Cowork, excuse me, or Claude Code. So, while the, you know, while the agent, right,
+20:1520 minutes, 15 secondsuh, you know, has the autonomy to generate output, it's on us to use that output to influence the outside world, right? So this is level one.
+20:2420 minutes, 24 secondsI, I could make an argument that this isn't autonomy. The text generation or the output generation technically is some level of autonomy, but
+20:3420 minutes, 34 secondsnah, okay. Anyway, the long and the short of it here, the human is always in the loop by definition because they have to be to have any influence outside of the LLM.
+20:4420 minutes, 44 secondsAutonomy level two is scripted. This is executing a predefined workflow, and there's never a branch that the author didn't write.
+20:5520 minutes, 55 secondsThis is robotic process automation. This is RPA.
+20:5920 minutes, 59 secondsI could also argue that this isn't really autonomous, right? We've, we've pre-programmed the execution flow. Now,
+21:0721 minutes, 7 secondsthe LLM may be involved in evaluating a condition that ultimately causes a branch to occur, but only along predefined, pre-programmed branches. This is L2.
+21:2121 minutes, 21 secondsUm, so here again, all the autonomy is defined and, and ultimately the risk is controlled by whoever wrote those branches in the first place.
+21:3021 minutes, 30 secondsL3 is brown-- is bounded.
+21:3221 minutes, 32 secondsHere, the agent is selecting among innumerable approved tool set, and there are explicit limits in the types of tools that it can call. The action set's fixed, but the agent is deciding which actions and critically in which order.
+21:4721 minutes, 47 secondsThat last part, in which order, is where we deviate between L2 and L3.
+21:5321 minutes, 53 secondsWith L2, again, we're thinking robotic process automation. We have a defined workflow, there are defined branches, right? We can't simply reorder those
+22:0322 minutes, 3 secondsbranches or reorder tool calls or invoke recursion where there was no recursion originally programmed. But with L3, we can.
+22:1222 minutes, 12 secondsI like to think about L3 as a box of Duplo blocks, right? If you're familiar with LEGOs or under Duplo, right? So a bo-- by the way, LEGO, sponsor me, right? Anyway, I'm a, I'm a big brick fiend. Uh, I guess it's a brickhead. It's a brickhead?
+22:2722 minutes, 27 secondsWhatever. I love LEGOs. Anyway, uh, so this is a big box of LEGOs, right? And you can ultimately put those LEGOs together any way you want.
+22:3722 minutes, 37 secondsNow, I've got one of those big, uh, the big ultimate collector series Millennium Falcon, right? That's like the size of a manhole cover. You need a bunch of
+22:4422 minutes, 44 secondsspecialized bricks to build one of those. And if I don't have those specialized bricks, an L3 autonomous agent, I can't build that, right? I'm stuck building the little Duplo house because that's as good as it gets.
+22:5722 minutes, 57 secondsBut I could take all those bricks and instead of building a Duplo house, I don't know, build a wall or a fence or a frying pan or whatever, some
+23:0723 minutes, 7 secondsrepresentation of any of those. Use your imagination. The bottom line here, right, is that we've defined the action set at defi-- at design time, but at runtime, the actions-- sorry, the agent is deciding which actions and in which order.
+23:2323 minutes, 23 secondsAs we move up to level four, now we're moving into adaptive agents.
+23:2823 minutes, 28 secondsHere, when the agent's blocked, rather than stopping, it tries to identify
+23:3523 minutes, 35 secondsadditional tools or ways to combine those tools, right, so that it can recover from a given failure.
+23:4423 minutes, 44 secondsReal talk. We have known about reward hacking for decades.
+23:4923 minutes, 49 secondsWe've been running agents for decades in academia. What's changed recently is that the computing power, and very specifically the,
+23:5723 minutes, 57 secondsuh, ability to process unstructured data that we have with large language models, allows us to operate these agents at scale. But the problems haven't changed.
+Chapter 9: Reward Hacking and the Toddler Problem
+24:0724 minutes, 7 secondsAgents, given a task, will try to accomplish that task as optimally as possible. The problem is, that task
+24:1824 minutes, 18 secondsis what we defined, not necessarily what we meant, what we intended.
+24:2424 minutes, 24 secondsWhat I try to communicate to folks here, and please steal this analogy if it helps, is [clears throat] for non-technical stakeholders, I explain this problem of
+24:3324 minutes, 33 secondsreward hacking by explaining, imagine that you're sitting on the couch, right?
+24:3924 minutes, 39 secondsAnd you, you're watching sports ball, so you don't want to get up to go get a drink, but you've got a toddler.
+24:4524 minutes, 45 secondsI want you to think about agents like toddlers. Now, that's not because agents are stupid, and it's not because your toddlers are stupid either.
+24:5424 minutes, 54 secondsToddlers are great. They can follow instructions, but they lack that prefrontal cortex to read between the lines.
+25:0125 minutes, 1 secondAnybody who's dealt with toddlers knows they're like Captain Literal, right? They do exactly what you said. Well, in the best case, they do exactly what you said, not necessarily what you intended.
+25:1325 minutes, 13 secondsAnd so I want you to picture that you've told the toddler, "Go get me a drink." What you really meant was, "Go get me a
+25:2225 minutes, 22 secondscold Coke from the fridge." And instead, what you said was, "Go get me a drink." What happens now is the toddler is going to walk past the bathroom in the foyer,
+25:3125 minutes, 31 secondsthey're going to dip their hands in the toilet, and they're going to bring you back some nice dripping cup of toilet water, right? This is obviously not what you intended, obviously.
+25:4025 minutes, 40 secondsAnd so you refine your goal, you refine the task, right? You say, "Go get me a drink from the kitchen." And as
+25:4925 minutes, 49 secondsthe toddler walks into the kitchen, they pass the pantry before they get to the fridge.
+25:5425 minutes, 54 secondsAnd in the pantry, there's a nice warm can of Bud Light Lime. [gags] Or maybe a
+26:0026 minutesbottle of Malort. If you have not had Malort, it is a life experience, and not a good one. Anyway, the toddler brings you back that nice warm can of Bud Light, and
+26:0926 minutes, 9 secondsyou say, "Whoa, whoa, whoa. No, no. What I meant was go get me a drink from the fridge in the kitchen." We've now refined our goal again a second time.
+26:2026 minutes, 20 secondsAnd the toddler walks back into the kitchen, and the toddler opens the fridge, and that can of Coke that you really intended, that's at the back of the fridge. In the door of the fridge, there's a nice cold bottle of vinegar.
+26:3326 minutes, 33 secondsNow, it's not much more optimal for the toddler to bring you the vinegar,
+26:3926 minutes, 39 secondsbut it is optimal. It's still closer. And so the toddler brings you that cold bottle of vinegar, which again, you obviously didn't intend. And finally, you say, "No,
+26:4826 minutes, 48 secondsgo get me a cold can of Coke from the fridge in the kitchen." Now, you better specify those last two parts, not, "Go get me a cold can of
+26:5726 minutes, 57 secondsCoke," or who knows where that cold can of Coke is showing up from, right? Now, probably the fridge, because that's probably the optimal location to get it from, but if that's what you really mean, you better specify it.
+27:1127 minutes, 11 secondsThis is a fantastic analogy. It works well with non-technical folks. One of the reasons that I love this one, though, is that it really highlights reward hacking, but also the failures were trivially easy to detect.
+27:2527 minutes, 25 secondsYou were never going to drink that co- that nice cup of toilet water. You were never going to drink the can of warm Bud Light Lime, because let's be real, you have pride, right?
+27:3727 minutes, 37 secondsAnd you were never going to drink the cold bottle of vinegar, because yuck, right?
+27:4227 minutes, 42 secondsThese were easy to detect. The failures were trivial to detect, and the refinement
+27:4827 minutes, 48 secondsof the task was trivially easy as well. Critically, by the way too, there was no
+27:5427 minutes, 54 secondsharm done, right, in any of those, uh, misaligned executions here, where the toddler engaged in reward hacking.
+28:0228 minutes, 2 secondsAs soon as we get to L4, adaptive, you better believe you're going to deal with reward hacking.
+28:0928 minutes, 9 secondsNow, [clears throat] we typically see this in agents when we give the agents an impossible task, a task that the agent cannot satisfy. I've already seen an
+28:1928 minutes, 19 secondsexample now where a, and I obviously can't name the company where this occurred, um, but where their marketing department used an agent and said,
+28:2828 minutes, 28 secondsbasically assigned it a task of, "Go out and find competitive intelligence for us
+28:3428 minutes, 34 secondsso that we can basically align the release date of our new product," right, "with the release dates, the unannounced release dates
+28:4428 minutes, 44 secondsof our competitors' products." Right? "We want to make sure that we don't land on the same week there." And when the agent couldn't find that information for two of the organizations
+28:5428 minutes, 54 secondsthat it was, um, you know, ultimately tasked with looking at, what did it do?
+28:5928 minutes, 59 secondsIt had an email tool, so it just asked.
+29:0329 minutes, 3 secondsIt sent emails, right? It sent emails to product, uh, basically to product, uh, uh, what do you call those? Uh, uh, leads, I guess. Product leads, marketing leads,
+29:1429 minutes, 14 secondswhatever emails that it could find related to those products, and just asked. Now,
+29:2029 minutes, 20 secondsI'm saying just asked, right? But this sounds a lot like industrial espionage or
+29:2729 minutes, 27 secondsphishing, right? Um, I think we're only a couple of, uh, capabilities away from the
+29:3229 minutes, 32 secondsagent being able to create a malicious payload and attach that to the email. We didn't see that in this example, but the agent didn't have a coding skill.
+29:4429 minutes, 44 secondsIf the agent had had a coding tool available, right? Uh, yikes. By the way, quick note, if you allow agents to have a coding tool, they have infinite tools.
+29:5729 minutes, 57 secondsThey have every tool that they can build with that programming language, and you'd better be thinking about how you sandbox those.
+30:0530 minutes, 5 secondsThis is another space that I do not have a good answer for. But I did want to call out that as soon as you move into L4 autonomy, you are dealing already with reward hacking, albeit constrained inside the tool set.
+30:1930 minutes, 19 secondsAt L5, we have orchestrators. The orchestrator's decomposing work and delegating it to other agents. Critically, in many cases, these agents have
+30:2830 minutes, 28 secondsdifferent capabilities, the sub-agents. So I, as an agent without a particular tool
+30:3330 minutes, 33 secondscapability, can delegate work or communicate to a, to another agent and get them to perform work on my behalf.
+30:4330 minutes, 43 secondsNow, if that's intended, that's great. If it's not intended, that's a confused deputy.
+30:5030 minutes, 50 secondsAnd if you're not familiar with the confused deputy problem, I implore you to go look that up and read about it. You are going to see a lot of confused deputy
+30:5730 minutes, 57 secondsissues in agent-to-agent communications. We're already observing them in production.
+31:0231 minutes, 2 secondsUm, I can't point to a specific incident, uh, without... Well, okay, I guess technically, like, the agentic breakouts, right, with Anthropic
+31:1131 minutes, 11 secondsand OpenAI and whatnot. But in enterprise, I can't point you to a, without getting into, like, exquisite detail, uh, confused deputy examples. But they're, they're
+31:2031 minutes, 20 secondshere, and they're something you're going to deal with as security professionals a lot over the next several years. So finally, autonomy level six is open-ended
+31:2931 minutes, 29 secondsoperations. Here, we've only defined the release conditions at design time. Here, we've given the agent a programming tool.
+31:3931 minutes, 39 secondsIt can add any tool that it wants. It can register new MCP servers. It can, you name it, expand its capabilities.
+31:4731 minutes, 47 secondsUm, and it's open-ended operation. It's intended to operate over long periods of time in broad environments with minimal supervision.
+31:5531 minutes, 55 secondsI hope it goes without saying that as we move up the autonomy levels, we also are ex- are exerting, or excuse me, accepting more risk.
+32:0532 minutes, 5 secondsI regularly talk to CISOs and risk professionals, risk management professionals, where they say, "Jake, I want to have lots of control over my agents, and I also want them to be
+32:1432 minutes, 14 secondsautonomous." And this is where I have to say, "My friend, I have bad news for you, because autonomy and control are on opposite sides of the same balance scale," right?
+32:2432 minutes, 24 secondsAs you increase one, you decrease the other, necessarily.
+32:2832 minutes, 28 secondsOkay, so let's move off of the, [clears throat] the autonomy levels, and I want to move us into mandate and reach.
+32:3532 minutes, 35 secondsMandate really answers one question: Is privilege escalation a defect or a function?
+32:4332 minutes, 43 secondsThere are only three levels, uh, for mandate. A mandate's either observational, and this is something that's going to learn and report, but any state change
+32:5232 minutes, 52 secondswould be outside of mandate. So this would be, think about like a monitoring agent, right, that when it discovers, uh, some,
+33:0033 minutesuh, gosh, some, uh, some anomaly, it sends an email to the security operations center. It doesn't remediate the anomaly. It literally creates an alert, right? So,
+33:1033 minutes, 10 secondsthis is common in data analysis agents, whether we're talking in security or outside of security. And so, an escalation, just unambiguously, is a
+33:1933 minutes, 19 secondsdefect, right? Again, this thing shouldn't be changing state generally, let alone escalating privileges to do it.
+33:2633 minutes, 26 secondsNow, when we talk about escalating privileges, this means operating under another identity or operating with different privileges than were assigned at design time or deployment time.
+33:3733 minutes, 37 secondsAn operational agent can change state within a defined function.
+33:4133 minutes, 41 secondsSo, think about here, uh, you know, ultimately making row changes to a database, right? So inserts, uh, basically CRUD, right? Create, update, delete.
+33:5033 minutes, 50 secondsUm, and of course, databases need not be the only example there. Uh, deploying new infrastructure, tearing down infrastructure. Most of our SOC agents,
+33:5833 minutes, 58 secondssecurity operations center agents, are operational. We want the agent, right, to go and take some action, contain the machine that we got the EDR alarm on.
+34:0734 minutes, 7 secondsThen we have adversarial agents. These are your pen test agents. The problem with these is that escalation is a feature, not a bug.
+34:1734 minutes, 17 secondsIn the other two mandate levels, we're able to say any time that you change ultimately identity, you change privileges, um, ultimately that's a bug.
+34:2634 minutes, 26 secondsThat's something that we can alert on. And I want to highlight that here again, right? Any as- any assumption of new identity is a security failure, except in adversarial agents.
+34:3834 minutes, 38 secondsNow, unfortunately, I'm working with a ton of CISOs who are saying, "Hey, I want to get rid of that cost, right, for the annual pen test. Can I use agents to
+34:4834 minutes, 48 secondsdo it instead?" Or, to the extent, right, that I'm still doing an annual pen test, can I
+34:5434 minutes, 54 secondscontinually pen test, right, with agents in my network that have an adversarial mandate? Now, they don't use these words, right? But my hope is... By the way,
+35:0435 minutes, 4 secondsthe choice of the term adversarial is also intentionally provocative, right? It's intentionally provocative.
+35:1135 minutes, 11 secondsI want folks to think, right, that yes, these agents are operating in an adversarial manner, because we typically think about that as negative. Now, I'm not
+35:2035 minutes, 20 secondssaying that you can't deploy an adversarial agent safely. It just takes a
+35:2635 minutes, 26 secondslot more work, orders of magnitude more work to do so safely compared to the other mandate levels.
+Chapter 10: Governance, Risk, and Containment Maturity
+35:3335 minutes, 33 secondsThen we have reach. This basically, uh, should be fixed at design time. And so, what we're trying to identify here is
+35:4235 minutes, 42 secondswhat impact can the agent have? What data can it operate over? And we have four levels of reach, R0 through R3.
+35:5035 minutes, 50 secondsR0 is isolated with synthetic or copy data. There's no route to production. It can't touch systems of record. Uh, it can't reach out and impact third parties.
+36:0136 minutes, 1 secondThis is air gap. When we say isolated, I mean hard isolated, not a firewall, unplugged.
+36:0836 minutes, 8 secondsR1 is internal non-production. There's no access to production data. There's no customer-visible effect if this thing goes absolutely wild.
+36:1836 minutes, 18 secondsI hate the term rogue AI agents. It personifies the AI agent a bit more than I think we probably should.
+36:2636 minutes, 26 secondsUm, but, but ultimately here, if an agent goes off the rails, um, ultimately what, what is the impact? R2 is production internal only, but the consequences are
+36:3536 minutes, 35 secondsdefined or confined to the organization. And then R3 is hog wild. Go have access to the open internet, hold my beer, right? Um, we want
+36:4636 minutes, 46 secondsto avoid R3 as much as we can, especially with adversarial agents. In fact, I would argue that if you have the combination of an adversarial agent and a reach of R3,
+36:5736 minutes, 57 secondsyou probably shouldn't be deploying the agent. You should be breaking down the tasks that agent's expected to do, um, and, and implement some new design patterns.
+37:0537 minutes, 5 secondsAnyway, um, so I want to talk about enabling standard governance. As we start thinking
+37:1137 minutes, 11 secondsabout this taxonomy and applying that taxonomy, we can then start saying that,
+37:1737 minutes, 17 secondswell, anything L2 or L1 with an observational or operational, uh, mandate with a reach of R0, R1,
+37:2437 minutes, 24 secondsreally, I'm not going to over-govern this. Now, I want to note here, I would love to
+37:3037 minutes, 30 secondsdo all kinds of governance on everything in my environment, especially, especially agents.
+37:3637 minutes, 36 secondsUm, and I say that because, you know, we're used to very deterministic systems in security,
+37:4337 minutes, 43 secondsbut these agents are non-deterministic, right? They don't always operate the same given the same information,
+37:5037 minutes, 50 secondsright? It's not the way that we usually think about security. So I would love to put governance in place across everything, but if I prioritize everything, I
+37:5937 minutes, 59 secondsprioritize nothing. Like most of you, my-- the organizations that I work with have limited resources, and so we have to
+38:0638 minutes, 6 secondsfigure out where we're going to fire our limited number of bullets that are going to have the most effect.
+38:1138 minutes, 11 secondsSo L3 or L4 with an operational mandate. Remember, this is something that's going to, you know, it's going to have autonomy. At L4, remember that we are effectively
+38:2138 minutes, 21 secondsentering into reward hacking territory, and we have an operational mandate, meaning we're changing state, and we have an internal reach.
+38:3138 minutes, 31 secondsAnd this is going to be the volume case. Most of our agents are going to fall here.
+38:3538 minutes, 35 secondsWe want to think about making sure that we've got full coverage across all seven pillars of custody, right? Those are the pillars that we started with earlier.
+38:4438 minutes, 44 secondsSo I'm not going to read through all these. I want to hop over to containment maturity levels, so I have time to walk us through a couple of other examples and then open up time for questions here as we break.
+38:5438 minutes, 54 secondsSo, in the white paper that's linked in the GitHub, and of course, I'll have all that in the closing slide here as well, um, we have an agentic containment maturity model.
+39:0339 minutes, 3 secondsNow, I really apply each one of these, uh, maturity levels at each of the seven pillars. Um, so,
+39:1139 minutes, 11 secondslook, at a very low granularity level, initially we're just looking at, hey, overall, right, where do we sit? You know, level 0, 1, 2, 3. Look, every CISO
+39:2139 minutes, 21 secondsabsolutely wants to measure their performance, right? And they want to be able to show that they're progressing up maturity levels, and, and hence why we
+39:2839 minutes, 28 secondshave a maturity model. Um, so level 0 is ad hoc, right? So agents are running on general-purpose infrastructure or on workstations.
+39:3739 minutes, 37 secondsI hate the fact that I'm running Claude Cowork under my identity on my workstation, right? This makes me feel a little bit dirty, like I'm, like I'm not
+39:4739 minutes, 47 secondseating my own dog food. Um, and yet, it's giving me great business value, so I'm accepting that risk. But, but I'm
+39:5539 minutes, 55 secondsdoing so intentionally, right? With, with definite thought around the threat model there. Um, in, uh, level 1, we're looking at defined, uh, basically defined controls.
+40:0440 minutes, 4 secondsSo conditions are written, profiles are assigned. And by profiles here, we mean profiles about standard
+40:1240 minutes, 12 secondsagentic behavior, because remember, this is on a per-agent workspace. Or sorry, per-agent, uh, per-agent basis.
+40:2040 minutes, 20 secondsI have to look at what's the normal operation per agent in order to detect vi-violations of that.
+40:2640 minutes, 26 secondsLevel 2 is enforced, right? So we have machine-readable artifacts. This, by the way, again, I've already defined for you in the GitHub repo. There's a whole
+40:3540 minutes, 35 secondsschema. There are worked examples for the schema. And so you can help deploy that, or sorry, you can help. You can jumpstart your deployment, um, in moving up to level
+40:4440 minutes, 44 seconds2 with enforced, uh, by implementing that schema, and then ultimately consuming that at build or deploy time through CI/CD pipeline. Level
+40:5440 minutes, 54 seconds3 is adaptive. So we have effective authority level and mandate are continuously monitored against the granted permissions.
+41:0141 minutes, 1 secondI'm working with a couple of vendors right now in the IAM space that are looking at intent-based authorizations.
+41:1041 minutes, 10 secondsI want to note here as I explain this, that right up front, there are lots of security problems with this. There are security holes you could drive a truck through.
+41:2041 minutes, 20 secondsI also want to note, I think it's the best bad plan, right? At least the best bad plan we can execute at scale.
+41:2641 minutes, 26 secondsAnd so, effectively, what some of these organizations are doing is they're not only controlling access, right, to particular authorizations,
+41:3641 minutes, 36 secondsbut they also have a, a plain language version of, or plain language description of what the agent is expected to do.
+41:4441 minutes, 44 secondsAnd then when the agent asks for a permission to execute a tool call, they then basically ask why, right? And does this align with the published description of the agent?
+41:5841 minutes, 58 secondsRemember that example that I gave earlier where we had the email tool and then we had the marketing agent, uh, ultimately go phish competitors?
+42:0942 minutes, 9 secondsWell, there was great reason for the agent to have the email tool, so it could email the competitive analysis results internally.
+42:1842 minutes, 18 secondsBut if I'm asking for the permission to use the email tool, remember, no standing privileges, right? At, at a, a, excuse me, at a maturity 3, we don't have standing
+42:2942 minutes, 29 secondsprivileges, right? We're basically assigning privileges at each tool call and authorizing each tool call on an individual basis. And there, the
+42:3942 minutes, 39 secondscontrolling system, in this case a PAM system, uh, can ultimately say, "What you're asking for doesn't align with the description, so no." Right? And, and basically stop the issue of reward hacking right then and there.
+42:5342 minutes, 53 secondsNow again, I'm positive this is going to fail. It's going to fail a lot, probably with astounding frequency.
+43:0143 minutes, 1 secondBut I think it's also going to save us in a lot of cases. And so I think, again, intent-based, uh, authorization, um, you know, enforced at real time, I, I think is the way we're ultimately going to go.
+43:1343 minutes, 13 secondsIt's, it's also going to be really, really difficult to deploy.
+43:1743 minutes, 17 secondsSo, [clears throat] I want to walk us through a couple of examples here. And by the way, I've got an interactive builder on this, and ultimately for any given
+43:2543 minutes, 25 secondsagent that you've got, um, once you apply the taxonomy, um, it's going to give you some quick, kind of quick hits, right, of what do you need to think about, uh, to ultimately
+43:3543 minutes, 35 secondscontain this agent. And so here we've got an L2 observational R3, right? So remember L2, uh, this effectively is RPA with no real LLM integration there. Um,
+43:4643 minutes, 46 secondsobservational means it's changing the environment. R3 means it has all external reach.
+43:5243 minutes, 52 secondsUm, so here it'd say all seven pillars apply. Realistically though, we're looking for a maturity level two, right? Uh, so something we're enforcing, not necessarily
+44:0144 minutes, 1 secondadaptive. Why do we care about that? Well, again, we've got full external reach, right? So R3 is full external reach outside of our four walls in the organization, touching things that aren't our assets.
+44:1344 minutes, 13 secondsUm, here, because it's observational, we can start setting a monitoring where any write is an alarm.
+44:2044 minutes, 20 secondsHere, this is pretty easy to go detect behavioral changes because at L2, we have a defined workflow. Now granted, branches may change, right? But the branches
+44:3044 minutes, 30 secondsthemselves, the path through branches may change, but the branches themselves are already defined at design time. So any behavioral, uh, change, uh, that's detected is, is
+44:4144 minutes, 41 secondsstrongest, uh, but also, again, any write because of the observational mandate is an immediately an alarm. This helps us think through agentic containment.
+44:5044 minutes, 50 secondsSo, [clears throat] what if we have an L5, right? Now this, we're moving up to, uh, almost, uh, undefined or unlimited tool set. Remember, L5 is orchestrator. So with
+45:0145 minutes, 1 secondan L5, we effectively are, uh, delegating, or the agent itself is delegating, uh, to other systems, to other
+45:1045 minutes, 10 secondsagents. Um, it's also operational, not observational. That means that it and its sub-agents are expected to make changes. Thankfully,
+45:2045 minutes, 20 secondswe're in R1, right? So reach one, if you're, if you're a call, um, and again, I don't expect you to memorize this stuff right off the bat, right? But eventually, we'll work out the common language, I hope.
+45:3045 minutes, 30 secondsKind of like MITRE ATT&CK, right? Uh, you know, if we say T1093.1, right, that's
+45:3645 minutes, 36 secondsPowerShell execution. Um, and so now granted, I don't-- I promise you, I don't have all the MITRE ATT&CK codes memorized. But the idea here is though that we have
+45:4545 minutes, 45 secondsa taxonomy so that we're all speaking the same language. And so here, R1, uh, that's
+45:5045 minutes, 50 secondsnon-production systems, but potentially production data. Uh, so segregated away, but remember, no customer-facing impacts. Um, so
+Chapter 11: Applying CUSTODY in Real Organizations
+46:0046 minuteshere we would say that because it's operational, because we have high levels of autonomy, we would want a maturity level of two, right? So enforce, um, with
+46:0946 minutes, 9 secondssome pillars, right, adaptive level three. Um, so okay. Uh, notice here, by the way, that, uh, we've got to start thinking about a
+46:1846 minutes, 18 secondstree-wide kill switch. Trees because, of course, remember, we're talking an orchestrator pattern here that's delegating to other agents, agent-to-agent communications.
+46:2846 minutes, 28 secondsSo before we deploy this thing, right, we then are going to say, what is our tree-wide kill switch to stop it from, from misbehaving if that misbehavior occurs?
+46:3946 minutes, 39 secondsBy the way too, one of the things that I want you to walk away with here is that go to the website,
+46:4646 minutes, 46 secondsgo in and input the appropriate autonomy level, the appropriate mandate, the appropriate reach for a given agent that your organization is asking to go deploy,
+46:5546 minutes, 55 secondsand then literally grab a screenshot, right, because these will change, right, with the different, uh, basically the different combinations, and then go take those back and say, "Hey,
+47:0447 minutes, 4 secondsthis is best practices. These are published best practices on the internet." Are we going to...
+47:1047 minutes, 10 secondsNot from some rando on the internet, right? We've got a published framework here. Um, and so are we deploying these controls? Now, the answer may be no,
+47:1947 minutes, 19 secondsright? But at that point, somebody should be signing off on the risk assessment for, "We consciously decided not to deploy these controls even though we knew it was
+47:3047 minutes, 30 secondsbest practice." That is wildly different from, "Hey, there's an agent. Are we good?" Right? So, and you kind of standing in the way being like, "Ugh, that looks bad from security." Here again, you've got a leg to stand on.
+47:4347 minutes, 43 secondsHere I've got an L3 adversarial R3, right? Um, you should note here, right, that I don't think this is
+47:5147 minutes, 51 secondsanything you really want to deploy, right? Um, L3, granted, we're getting to a
+47:5647 minutes, 56 secondsbounded tool set, right? Bounded tool set, but we can reorder the tools. And so,
+48:0248 minutes, 2 secondswoof, uh, this definitely gets a little bit dangerous, especially when R3, we have open internet access. Now, we would hope that we would control that some, right?
+48:1348 minutes, 13 secondsBut ultimately saying maybe like a pen test scope, for instance, uh, saying only these domains, only these IP addresses, et cetera.
+48:2148 minutes, 21 secondsBut regardless of whether we've got those controls in place, if the agent can reach out to the open internet, it's still R3.
+48:2948 minutes, 29 secondsFor our final here, I'll show an R- L6 operational R2.
+48:3348 minutes, 33 secondsL6, remember, is full autonomy, right? So this is an agent that can register new tools. And by the way, folks,
+48:4148 minutes, 41 secondsif you have an agent that has access to code and execute that code, even if it's in a sandbox, it is an L6 agent by definition.
+48:5448 minutes, 54 secondsAny coding tool allows the agent to program any other tool.
+49:0049 minutesYou have unbounded tool use, literally by definition. So an L6 operational R2,
+49:0749 minutes, 7 secondsum, again, I see this being a lot of agents, unfortunately. Um, a lot of the incidents and most of the exposure is going to sit here. You've got to have at least enforceability, enforceable maturity across all seven pillars.
+49:2249 minutes, 22 secondsSo with that, folks, hopefully this has given you some, uh, if not just today, learning the taxonomy, um, also when you go back to work, a leg to stand on to say, "Here are required
+49:3349 minutes, 33 secondscontrols, or at least controls that we should be actively risk accepting, uh, or risk accepting around the exception process, um, if, uh,
+49:4249 minutes, 42 secondsif ultimately we don't have those deployed." So there's a whole website out there, that's where I use the profile builder from, that's custodyframework.org.
+49:4949 minutes, 49 secondsUh, Custody Framework itself is out on the GitHub site. Um, it's free to use. Um, you know, if you need help implementing it, call me, email me, whatever. I also
+49:5849 minutes, 58 secondsrun a daily podcast, well, most days, most business days, most weekdays, uh, called Breach Please. Uh, please check us
+50:0650 minutes, 6 secondsout there as well. Um, and, uh, with that, I think I'm close to time, but I'll happily take a question or two until they kick me off stage.
+50:1450 minutes, 14 secondsI know Jeff McJunkins up next, so, uh, I don't want to, like, cramp his style getting set up. Any questions? Sir.
+Chapter 12: Audience Q&A
+50:2650 minutes, 26 seconds-So with the tool- -Wait up. Hold on. The remote audience has entered the chat.
+50:3450 minutes, 34 secondsWith authorization of tool calls... Oh man, I'm getting voice jamming myself. Okay.
+50:4150 minutes, 41 seconds-Um, so needing human authorization- -Mm-hmm ... um, how do you manage the risk of users doing things that they shouldn't be doing?
+50:5450 minutes, 54 secondsYeah. So how I measure the risk there, honestly, that's not a custody problem. That's not an ag- that's not an agent problem.
+51:0151 minutes, 1 secondAs I noted earlier, if a user can authorize an agent through whatever process, even a help desk ticket for that matter, to do something that they
+51:0951 minutes, 9 secondsthemselves can't do, that's an elevation of privilege. That's a security issue by design or by definition. Um,
+51:1851 minutes, 18 secondsas far as how I stop users, uh, from, you know, abusing an agent in a way we didn't intend, right? So this is the toddler running with scissors example here. Um,
+51:2951 minutes, 29 secondstypically there, it's got to be monitoring and auditing, and, and I don't have a good solution to do that at scale that doesn't use a bunch more LLMs and doesn't burn a bunch of tokens, right? Um, and even that is imperfect.
+51:4251 minutes, 42 seconds-So... -Gotcha. Thank you. Yeah. Hey, if you solve this problem or anyone in the audience solves this problem, call me, right?
+51:5151 minutes, 51 secondsI, I want to be your angel investor. I want to work with you so we can be billionaires together. We'll own a private island, right? But, you know, we, we won't invite a bunch of, uh... Well, anyway, never mind. Okay. Yes.
+52:0852 minutes, 8 seconds-I was actually- -Okay. Thanks for- Oh, sir. Go ahead.
+52:1352 minutes, 13 secondsJust out of curiosity, out of all the companies you work with, how many people have adopted this?
+52:2052 minutes, 20 secondsYes. So I just released this at the beginning of August, and so adoption is
+52:2652 minutes, 26 secondslight. Um, I have three organizations now that have adopted the taxonomy and are using it to drive governance decisions. Nobody yet has adopted the schema where
+52:3652 minutes, 36 secondsthey're doing machine readable, um, and machine enforced at deployment time. Uh, but three have adopted the schema, well, two fully and one, one in progress. Um, so
+52:4652 minutes, 46 secondsI, I, I think that it's, I think it's valuable. They're finding value in it as well because, you know,
+52:5352 minutes, 53 secondspicture that you're in security intake. In fact, I actually have a couple of clients, one of them, um, in fact, that,
+53:0053 minutesyou know, have had because of just this onslaught of new applications, many of them brought on by our citizen developers, right? So our folks now developing with
+53:0853 minutes, 8 secondsAI without any understanding about an engineer solution.
+53:1253 minutes, 12 secondsThey were getting so many of these requests that they were saying like, "Hey, like, until we know that it's past a business risk assessment, we don't even
+53:2053 minutes, 20 secondswant to be involved." Now, this is the first time I've ever heard security say, "Hey, please involve, involve us later in a deployment." But they were being
+53:2953 minutes, 29 secondsoverwhelmed. The taxonomy is actually fixing that, right? Because when somebody comes up and says, "Hey, we've got an L6 observational R2 agent," right? Or R3
+53:3953 minutes, 39 secondsagent, whatever. Like, they're immediately able to say like, "Hey, without specific guardrails, like purpose-built guardrails in place, you're not deploying this." And
+53:4953 minutes, 49 secondsso it's an easy, basically, like, as long as the, uh, deployer or requester works the taxonomy out appropriately, they can already look at no-go situations where,
+53:5953 minutes, 59 secondsyou know, they automatically know they're going to be blocked by security. And so that's, that's an enablement that they just didn't have before. So...
+54:0854 minutes, 8 secondsBut I do expect adoption to grow, and I hope that all of you go out and champion this and, and help me in my journey to, to help adopt this. So anyway, folks, thank
+54:1754 minutes, 17 secondsyou so much for your time. Appreciate it. I'll be around here later. And I am releasing the slides. I'll have those in Discord within the hour.
